@@ -170,6 +170,15 @@ dialog::backdrop{background:rgba(5,3,10,.75)}
 .chip.rarechip{border-color:#f59e0b;color:#fcd34d}
 .chip.rarechip[aria-pressed=true]{background:linear-gradient(90deg,#f59e0b,#f43f5e);border-color:transparent;color:#fff}
 @media(prefers-reduced-motion:reduce){.r-myth .rar,.r-myth .ph::after,.r-leg .ph::after{animation:none}}
+.join{border-top:1px solid var(--line)}.join .wrap{padding-block:36px 40px;max-width:760px}
+.join h2{font-size:clamp(26px,3.6vw,40px);text-transform:uppercase;text-align:center}.join h2 em{font-style:normal;color:var(--violet)}
+.join .sub{color:var(--soft);text-align:center;margin:6px 0 14px}.join .sub a{color:var(--lime,#a3e635)}
+.srvs{display:grid;gap:10px}.srv{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.srv b{flex:1;font-size:17px;min-width:0}.srv button{flex:none;border:0;border-radius:10px;padding:10px 14px;font:700 14px Inter,sans-serif;background:var(--violet);color:#fff;cursor:pointer}
+.srv button.ok{background:#a3e635;color:#111}
+.steps{margin:18px 0 6px;padding-left:22px;display:grid;gap:8px;color:var(--ink)}
+.howjoin{display:inline-block;font-size:13px;color:var(--soft);margin-top:6px}
+select#cServer{width:100%;font:16px Inter,sans-serif;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-top:4px}
 .hall{margin:0;background:radial-gradient(90% 120% at 50% 0%,#3b1d6e 0%,var(--bg) 70%);border-top:1px solid var(--line)}
 .hall .wrap{padding-block:36px 40px}
 .hall h2{font-size:clamp(26px,3.6vw,40px);text-transform:uppercase;text-align:center}
@@ -238,7 +247,7 @@ footer .wrap{padding-block:22px 110px;display:flex;gap:16px;justify-content:spac
     <div id="items"></div>
     <div class="when no" id="when">Nenhum horário escolhido ainda.</div>
     <label for="cName">Seu nick no jogo</label><input id="cName" autocomplete="nickname" placeholder="Ex.: TriboDoNorte_Ana">
-    <label for="cServer">Servidor e mapa</label><input id="cServer" placeholder="Ex.: PvE 1234, The Island">
+    <label for="cServer">Servidor</label><select id="cServer"><option value="">Selecione...</option></select><a class="howjoin" href="#entrar">Como entrar no servidor?</a>
     <label class="check" for="cHall"><input type="checkbox" id="cHall" checked> Quero aparecer no Hall da Fama (só o nick, sem valores)</label>
     <label for="cPhone">Seu WhatsApp</label><input id="cPhone" inputmode="tel" placeholder="(42) 9 0000-0000">
     <div class="total"><span>Total</span><b id="total">R$ 0,00</b></div>
@@ -247,6 +256,13 @@ footer .wrap{padding-block:22px 110px;display:flex;gap:16px;justify-content:spac
   </aside>
 </main>
 
+<section class="join" id="entrar"><div class="wrap">
+  <h2>Como entrar no <em>servidor</em></h2>
+  <p class="sub">No ARK Mobile não existe link que entra direto. Copie o nome e procure no jogo:</p>
+  <div class="srvs" id="srvList"></div>
+  <ol class="steps"><li>Abra o <b>ARK Mobile</b> e toque em <b>Jogar</b>.</li><li>Entre na lista de <b>servidores online</b>.</li><li>Toque na busca, cole o nome do servidor e toque em <b>Entrar</b>.</li></ol>
+  <p class="sub">Não achou? <a id="joinHelp" target="_blank" rel="noopener">Chame no WhatsApp</a> que a gente ajuda.</p>
+</div></section>
 <section class="hall" id="hall"><div class="wrap">
   <h2>Hall da <em>Fama</em></h2>
   <p class="sub" id="hallSub"></p>
@@ -264,6 +280,8 @@ footer .wrap{padding-block:22px 110px;display:flex;gap:16px;justify-content:spac
 // CONFIGURAÇÃO DA LOJA: chave Pix (CPF só números, e-mail, +55 celular ou chave aleatória) e WhatsApp do dono (55 + DDD + número)
 const PIX = {key:'79003ffd-7b1a-4abb-b584-bd5b086f3ce5', name:'BR SERV PVE', city:'SAO PAULO'};
 const OWNER_WA = '5542984264786';
+// Servidores (nome exatamente como aparece no jogo)
+const SERVERS = ['Amber Brazil Full PvE','Amber Brazil PVX-Clock 24h'];
 // Endereço do App da Web da planilha de agenda (Apps Script). Vazio = agenda só neste navegador (modo teste)
 const AGENDA_URL = 'https://script.google.com/macros/s/AKfycbyeRCzWfyFWba-SA761rnwx6_dUiUwpJKiHB-d1amIyIrmSzxnXaEmpCL5bgQ4VpJbn/exec';
 // Horários de atendimento: 8h às 11h e 14h às 17h, entregas de 1 hora
@@ -478,5 +496,20 @@ $('payBtn').onclick=openPay;
 $('mobGo').onclick=()=>$('cart').scrollIntoView({behavior:'smooth'});
 all();
 if(AGENDA_URL){$('ownerBtn').hidden=true;syncAgenda();setInterval(syncAgenda,60000)}
+
+(function(){
+  const sel=document.getElementById('cServer'), list=document.getElementById('srvList');
+  SERVERS.forEach(n=>{
+    const o=document.createElement('option');o.value=n;o.textContent=n;sel.appendChild(o);
+    const d=document.createElement('div');d.className='srv';
+    const b=document.createElement('b');b.textContent=n;
+    const btn=document.createElement('button');btn.type='button';btn.textContent='Copiar nome';
+    btn.onclick=async()=>{try{await navigator.clipboard.writeText(n)}catch(e){const t=document.createElement('textarea');t.value=n;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(_){}t.remove()}
+      btn.textContent='Copiado ✓';btn.classList.add('ok');setTimeout(()=>{btn.textContent='Copiar nome';btn.classList.remove('ok')},1800)};
+    d.append(b,btn);list.appendChild(d);
+  });
+  if(SERVERS.length===1)sel.value=SERVERS[0];
+  document.getElementById('joinHelp').href='https://wa.me/'+OWNER_WA+'?text='+encodeURIComponent('Olá! Preciso de ajuda para entrar no servidor.');
+})();
 }
 </script>
