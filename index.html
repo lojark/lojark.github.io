@@ -184,6 +184,14 @@ select#cServer{width:100%;font:16px Inter,sans-serif;padding:10px 12px;border-ra
 .hall h2{font-size:clamp(26px,3.6vw,40px);text-transform:uppercase;text-align:center}
 .hall h2 em{font-style:normal;color:var(--amber)}
 .hall .sub{color:var(--soft);text-align:center;margin:6px 0 10px}
+.gifts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:760px;margin:0 auto 14px}
+.gift{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;text-align:center;display:flex;flex-direction:column;gap:6px;align-items:center}
+.gift b{font:800 13px "Exo 2",sans-serif;letter-spacing:.04em}.gift img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px}.gift span{font-size:13px;font-weight:700;line-height:1.25}
+.gift.g1{border-color:#f43f5e;box-shadow:0 0 0 1px #f43f5e,0 0 30px rgba(244,63,94,.45);background:linear-gradient(180deg,#2c0d18,var(--card) 60%)}.gift.g1 b{color:#fda4af}
+.gift.g2{border-color:#cbd5e1}.gift.g2 b{color:#e2e8f0}.gift.g3{border-color:#d97706}.gift.g3 b{color:#f0a35e}
+.gift .vch{font-style:normal;font:800 13px Inter,sans-serif;background:var(--lime);color:var(--limeink);border-radius:8px;padding:4px 8px;margin-top:auto}
+.brinde{max-width:560px;margin:0 auto 26px;text-align:center;background:var(--pixbg);border:1px solid var(--pix);border-radius:12px;padding:10px 14px}
+.cartgift{color:var(--pix);font-weight:700;font-size:14px;padding:8px 0;border-bottom:1px solid var(--line)}
 .prize{max-width:560px;margin:0 auto 26px;text-align:center;background:linear-gradient(90deg,#f59e0b,#f43f5e);color:#fff;font-weight:800;border-radius:12px;padding:10px 14px}
 .podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:end;max-width:760px;margin:0 auto}
 .pod{background:var(--card);border:1px solid var(--line);border-radius:16px;text-align:center;padding:18px 10px 14px;position:relative}
@@ -267,6 +275,8 @@ footer .wrap{padding-block:22px 110px;display:flex;gap:16px;justify-content:spac
   <h2>Hall da <em>Fama</em></h2>
   <p class="sub" id="hallSub"></p>
   <p class="prize" id="hallPrize"></p>
+  <div class="gifts" id="hallGifts"></div>
+  <p class="brinde" id="hallBrinde"></p>
   <div id="hallBody"></div>
 </div></section>
 <footer><div class="wrap"><span>LojARK · Br Serv PVE</span><span>Pagamento via Pix · Entregas todos os dias: 8h–11h e 23h30–2h; seg. a sex. também 14h30–16h30</span></div></footer>
@@ -357,12 +367,21 @@ function card(p){
   return `<div class="prod ${rr?rr.cls:''}"><div class="ph">${img}<span class="tag">${esc(TAGS[p.c]||'')}</span>${rr?`<span class="rar">${rr.label}</span>`:''}</div><div class="in"><h4>${esc(p.n)}</h4>${rr&&rr.hint?`<p class="hint">${rr.hint}</p>`:''}<p>${esc(p.d)}</p><div class="row"><span class="price">${brl(p.p)}</span><button class="add ${n?'on':''}" data-add="${p.id}">${n?'✓ '+n+' no carrinho':'Comprar'}</button></div></div></div>`;
 }
 // Hall da Fama mensal: texto do prêmio (mude aqui)
-const HALL_PREMIO = 'O 1º lugar do mês ganha um prêmio em itens ou um voucher de 40% de desconto!';
+const HALL_PREMIO = 'Os 3 maiores compradores do mês ganham um item + voucher de desconto!';
+// Prêmios do Hall (códigos dos itens): 1º super raro, 2º bom, 3º mais barato
+const HALL_PREMIOS = ['p5','p88','p74'];
+// Voucher de desconto que cada um ganha junto com o item (1º, 2º, 3º)
+const HALL_VOUCHERS = [40,20,10];
+// Brinde que TODO cliente ganha em qualquer compra
+const BRINDE = 'p102';
 function renderHall(){
   const now=new Date(),fim=new Date(now.getFullYear(),now.getMonth()+1,1),dias=Math.ceil((fim-now)/864e5);
   const mes=now.toLocaleDateString('pt-BR',{month:'long'});
   $('hallSub').textContent=`Ranking de ${mes}: quem mais compra no mês. Termina em ${dias} ${dias===1?'dia':'dias'} e zera no dia 1º.`;
   $('hallPrize').textContent=HALL_PREMIO;
+  const lbl=['1º LUGAR','2º LUGAR','3º LUGAR'],cls=['g1','g2','g3'];
+  $('hallGifts').innerHTML=HALL_PREMIOS.map(byId).map((p,i)=>p?`<div class="gift ${cls[i]}"><b>${lbl[i]}</b>${p.i?`<img src="img/${p.i}.webp" alt="">`:''}<span>${esc(p.n)}</span>${HALL_VOUCHERS[i]?`<em class="vch">+ voucher ${HALL_VOUCHERS[i]}% OFF</em>`:''}</div>`:'').join('');
+  const bz=byId(BRINDE);$('hallBrinde').innerHTML=bz?`🎁 <b>Toda compra ganha brinde:</b> ${esc(bz.n)}`:'';
   const crown='<svg viewBox="0 0 38 30"><path d="M3 24 1 6l10 8 8-12 8 12 10-8-2 18z" fill="#fbbf24"/><rect x="3" y="25" width="32" height="4" rx="2" fill="#f59e0b"/></svg>';
   const qt=n=>`${n} ${n===1?'compra':'compras'}`;
   if(!ranking.length){$('hallBody').innerHTML='<p class="hempty">Ninguém pontuou neste mês ainda. Faça seu pedido e saia na frente.</p>';return}
@@ -413,7 +432,7 @@ function renderCart(){
   const ids = Object.keys(cart).filter(k=>cart[k]>0);
   const tot = Math.round(ids.reduce((a,k)=>a+cart[k]*byId(k).p,0)*100)/100;
   const n = ids.reduce((a,k)=>a+cart[k],0);
-  $('items').innerHTML = ids.length? ids.map(k=>{const p=byId(k);return `<div class="item"><span>${esc(p.n)}</span><span class="qty"><button data-dec="${k}" aria-label="Menos">−</button>${cart[k]}<button data-inc="${k}" aria-label="Mais">+</button></span><span class="price">${brl(p.p*cart[k])}</span></div>`}).join('') : '<p class="empty">Seu carrinho está vazio.</p>';
+  $('items').innerHTML = ids.length? ids.map(k=>{const p=byId(k);return `<div class="item"><span>${esc(p.n)}</span><span class="qty"><button data-dec="${k}" aria-label="Menos">−</button>${cart[k]}<button data-inc="${k}" aria-label="Mais">+</button></span><span class="price">${brl(p.p*cart[k])}</span></div>`}).join('')+(byId(BRINDE)?`<div class="cartgift">🎁 Brinde grátis: ${esc(byId(BRINDE).n)}</div>`:'') : '<p class="empty">Seu carrinho está vazio.</p>';
   $('total').textContent = brl(tot);
   $('mobTotal').textContent = `${n} ${n===1?'item':'itens'} · ${brl(tot)}`;
   const w=$('when');
@@ -442,7 +461,7 @@ async function openPay(){
   const [rd,rh]=selSlot.split(' ');
   if(!again){
   const btn=$('payBtn');btn.disabled=true;$('why').textContent='Reservando seu horário...';
-  const res=await reservar({pedido:txid,data:rd,hora:rh,nick:$('cName').value.trim(),servidor:$('cServer').value.trim(),whatsapp:$('cPhone').value.trim(),hall:$('cHall').checked,itens:ids.map(k=>`${cart[k]}x ${byId(k).n}`).join('; '),total:tot});
+  const res=await reservar({pedido:txid,data:rd,hora:rh,nick:$('cName').value.trim(),servidor:$('cServer').value.trim(),whatsapp:$('cPhone').value.trim(),hall:$('cHall').checked,itens:ids.map(k=>`${cart[k]}x ${byId(k).n}`).join('; ')+(byId(BRINDE)?` + BRINDE: ${byId(BRINDE).n}`:''),total:tot});
   if(!res.ok){
     if(res.erro==='ocupado'){remote.ocupados.add(selSlot);selSlot=null;renderSlots();renderCart();$('why').textContent='Esse horário acabou de ser reservado por outra pessoa. Escolha outro.';$('agenda').scrollIntoView({behavior:'smooth'})}
     else{renderCart();$('why').textContent='Não foi possível reservar agora. Verifique sua internet e tente de novo.'}
@@ -465,7 +484,7 @@ async function openPay(){
     clearInterval(tick);
     const [d,h]=selSlot.split(' ');const dt=new Date(d+'T12:00');
     const nick=$('cName').value.trim(), srv=$('cServer').value.trim(), quando=`${dt.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})}, às ${h}`;
-    const lista=ids.map(k=>`${cart[k]}x ${byId(k).n}`).join('\n');
+    const lista=ids.map(k=>`${cart[k]}x ${byId(k).n}`).join('\n')+(byId(BRINDE)?`\n🎁 Brinde: ${byId(BRINDE).n}`:'');
     const msg=`Olá! Fiz o pedido ${txid} e paguei ${brl(tot)} no Pix.\n${lista}\nNick: ${nick}\nServidor: ${srv||'-'}\nEntrega: ${quando}\n(segue o comprovante)`;
     $('dlgBody').innerHTML=`<div class="ok"><svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="40" fill="var(--pix)"/><path d="M42 20v24l14 8" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg><h2 style="margin:10px 0 6px">Pedido reservado</h2><p id="okMsg"></p><p class="why">${AGENDA_URL?'O vendedor confere o Pix e confirma sua entrega.':'O vendedor confere o Pix e confirma o horário da entrega pelo WhatsApp.'} Envie o comprovante pelo WhatsApp para agilizar.</p><div class="btns"><a class="pay" id="wa" style="text-decoration:none" target="_blank" rel="noopener">Enviar comprovante no WhatsApp</a><button class="ghost" id="again">Fazer outro pedido</button></div><p class="why">WhatsApp do vendedor: +${OWNER_WA}</p></div>`;
     $('okMsg').textContent=`Valeu, ${nick}! Entrega ${quando}. Fique online nesse horário.`;
