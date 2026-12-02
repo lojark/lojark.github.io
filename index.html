@@ -140,6 +140,17 @@ dialog::backdrop{background:rgba(5,3,10,.75)}
 .dots{display:flex;justify-content:center;gap:6px;margin-top:4px}
 .dots i{width:6px;height:6px;border-radius:3px;background:var(--line);transition:width .2s,background .2s}
 .dots i.on{width:18px;background:var(--violet)}
+.rar{position:absolute;right:8px;top:8px;font:800 11px Inter,sans-serif;padding:3px 8px;border-radius:5px;letter-spacing:.04em;color:#120b00}
+.prod p.hint{font-size:12px;font-weight:700;margin:0;flex:none;display:block;overflow:visible}
+.r-rare{border-color:#2563eb}.r-rare .rar{background:#60a5fa}
+.r-epic{border-color:#a855f7;box-shadow:0 0 0 1px #a855f7,0 0 22px rgba(168,85,247,.35)}.r-epic .rar{background:#c084fc}.r-epic .hint{color:#d8b4fe}
+.r-leg{border-color:#f59e0b;box-shadow:0 0 0 1px #f59e0b,0 0 28px rgba(245,158,11,.45);background:linear-gradient(180deg,#2a1f0c,var(--card) 55%)}.r-leg .rar{background:linear-gradient(90deg,#fbbf24,#f59e0b)}.r-leg .hint{color:#fcd34d}
+.r-myth{border-color:#f43f5e;box-shadow:0 0 0 1px #f43f5e,0 0 34px rgba(244,63,94,.5);background:linear-gradient(180deg,#2c0d18,var(--card) 55%)}.r-myth .rar{background:linear-gradient(90deg,#fb7185,#f59e0b,#fb7185);background-size:200% 100%;animation:shine 3s linear infinite}.r-myth .hint{color:#fda4af}
+.r-myth .ph::after,.r-leg .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.22) 50%,transparent 65%);background-size:250% 100%;animation:shine 4s linear infinite;pointer-events:none}
+@keyframes shine{from{background-position:120% 0}to{background-position:-120% 0}}
+.chip.rarechip{border-color:#f59e0b;color:#fcd34d}
+.chip.rarechip[aria-pressed=true]{background:linear-gradient(90deg,#f59e0b,#f43f5e);border-color:transparent;color:#fff}
+@media(prefers-reduced-motion:reduce){.r-myth .rar,.r-myth .ph::after,.r-leg .ph::after{animation:none}}
 footer{border-top:1px solid var(--line);background:var(--bg2);color:var(--soft);font-size:14px}
 footer .wrap{padding-block:22px 110px;display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
 @media(max-width:900px){main.wrap{grid-template-columns:minmax(0,1fr)}aside{position:static;max-height:none}.mobbar{display:flex;position:fixed;left:0;right:0;bottom:0;background:#1d1631;border-top:1px solid var(--violet);color:var(--ink);padding:12px max(16px,env(safe-area-inset-left,0px)) calc(12px + env(safe-area-inset-bottom,0px));justify-content:space-between;align-items:center;gap:12px;z-index:5;font-weight:700}.mobbar button{background:var(--lime);color:var(--limeink);border:0;border-radius:10px;min-height:44px;padding:0 16px;font-weight:800;text-transform:uppercase}}
@@ -220,6 +231,14 @@ const HERO = [
   {tag:'CORES QUE MAIS SAEM',t:'Seu dino,',em:'sua cor',d:'Os casais de genética 100% vêm na cor que você pedir. Veja alguns que já entregamos.',img:['43ca2f6e-cf80-4e1b-974e-3ee05bba7db4','3b4567cb-1b45-4812-9de7-8cca10171556','6e3dbeef-140b-463f-ac8e-b991ef865c99'],btn:'Ver casais',cat:1,g:['#be185d','#3b0764']},
   {tag:'GIGANTE',t:'Baleia LVL 600',em:'montável',d:'Escolha a cor. Dropa muita carne.',img:['76bd4bb4-c664-4635-a801-d0570825c14e'],btn:'Comprar por R$ 9,99',add:'p88',g:['#1d4ed8','#172554']}
 ];
+// Raridade pelo preço: quanto mais caro, mais raro
+const RARITY = [
+  {min:29.99,cls:'r-myth',label:'★ MÍTICO',hint:'Topo absoluto da loja. O melhor que existe.'},
+  {min:14.99,cls:'r-leg',label:'★ LENDÁRIO',hint:'Nível lendário: o pacote mais completo.'},
+  {min:9.99,cls:'r-epic',label:'◆ ÉPICO',hint:'Escolha premium, acima da média.'},
+  {min:7.99,cls:'r-rare',label:'RARO',hint:''}
+];
+const rarity = p => RARITY.find(r=>p.p>=r.min);
 const TAGS = ['Ambers','100% genética','Aquático','Premium','Tek','Recursos','Bugado','Boss','Decoração'];
 
 const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -251,13 +270,14 @@ const $ = id => document.getElementById(id);
 const byId = id => P.find(p=>p.id===id);
 
 function renderCats(){
-  $('cats').innerHTML = `<input id="q" type="search" placeholder="Buscar item" value="${esc(q)}">` + [-1,...CATS.keys()].map(i=>`<button class="chip" data-cat="${i}" aria-pressed="${i===selCat}">${i<0?'Todos':esc(CATS[i])}</button>`).join('');
+  $('cats').innerHTML = `<input id="q" type="search" placeholder="Buscar item" value="${esc(q)}">` + [-1,-2,...CATS.keys()].map(i=>`<button class="chip ${i===-2?'rarechip':''}" data-cat="${i}" aria-pressed="${i===selCat}">${i===-1?'Todos':i===-2?'★ Mais raros':esc(CATS[i])}</button>`).join('');
   $('q').oninput=e=>{q=e.target.value;renderGrid()};
 }
 function card(p){
   const n=cart[p.id]||0;
   const img=p.i?`<img src="img/${p.i}.webp" alt="" loading="lazy">`:'?';
-  return `<div class="prod"><div class="ph">${img}<span class="tag">${esc(TAGS[p.c]||'')}</span></div><div class="in"><h4>${esc(p.n)}</h4><p>${esc(p.d)}</p><div class="row"><span class="price">${brl(p.p)}</span><button class="add ${n?'on':''}" data-add="${p.id}">${n?'✓ '+n+' no carrinho':'Comprar'}</button></div></div></div>`;
+  const rr=rarity(p);
+  return `<div class="prod ${rr?rr.cls:''}"><div class="ph">${img}<span class="tag">${esc(TAGS[p.c]||'')}</span>${rr?`<span class="rar">${rr.label}</span>`:''}</div><div class="in"><h4>${esc(p.n)}</h4>${rr&&rr.hint?`<p class="hint">${rr.hint}</p>`:''}<p>${esc(p.d)}</p><div class="row"><span class="price">${brl(p.p)}</span><button class="add ${n?'on':''}" data-add="${p.id}">${n?'✓ '+n+' no carrinho':'Comprar'}</button></div></div></div>`;
 }
 function renderHero(){
   $('htrack').innerHTML=HERO.map(h=>`<div class="hslide" style="--g1:${h.g[0]};--g2:${h.g[1]}"><div class="wrap"><div><small>${esc(h.tag)}</small><h2>${esc(h.t)} <em>${esc(h.em)}</em></h2><p>${esc(h.d)}</p><button class="cta" ${h.add?`data-add="${h.add}"`:`data-cat="${h.cat}"`}>${esc(h.btn)}</button></div>${h.img.length>1?`<div class="collage">${h.img.map(i=>`<img src="img/${i}.webp" alt="">`).join('')}</div>`:`<figure><img src="img/${h.img[0]}.webp" alt=""></figure>`}</div></div>`).join('');
@@ -274,6 +294,11 @@ function renderGrid(){
   renderDeals();
   const t=q.trim().toLowerCase();
   let shown=0;
+  if(selCat===-2){
+    const list=P.filter(p=>rarity(p)&&rarity(p).min>=9.99&&(!t||p.n.toLowerCase().includes(t))).sort((a,b)=>b.p-a.p);
+    $('catalog').innerHTML=list.length?`<div class="cat"><h3>Os mais raros da loja</h3><div class="grid">${list.map(card).join('')}</div></div>`:'<p class="none">Nenhum item encontrado.</p>';
+    $('count').textContent=`${list.length} itens`;return;
+  }
   $('catalog').innerHTML = CATS.map((c,i)=>{
     if(selCat>=0&&selCat!==i) return '';
     const list=P.filter(p=>p.c===i&&(!t||p.n.toLowerCase().includes(t)));
