@@ -199,6 +199,7 @@ dialog::backdrop{background:rgba(5,3,10,.75)}
 @media(prefers-reduced-motion:reduce){.r-myth .rar,.r-myth .ph::after,.r-leg .ph::after{animation:none}}
 .join{border-top:1px solid var(--line)}.join .wrap{padding-block:36px 40px;max-width:760px}
 .join h2{font-size:clamp(26px,3.6vw,40px);text-transform:uppercase;text-align:center}.join h2 em{font-style:normal;color:var(--violet)}
+.join .cad{display:grid;gap:6px;justify-items:center;text-align:center;background:var(--card);border:1px solid var(--violet);border-radius:16px;padding:18px 16px;margin:14px 0 18px}.join .cad b{font-size:18px}.join .cad span{color:var(--soft)}.join .cadbtn{margin-top:6px;background:var(--lime);color:var(--limeink);font-weight:800;text-decoration:none;border-radius:12px;padding:13px 22px;font-size:16px}
 .join .sub{color:var(--soft);text-align:center;margin:6px 0 14px}.join .sub a{color:var(--lime,#a3e635)}
 .srvs{display:grid;gap:10px}.srv{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
 .srv b{flex:1;font-size:17px;min-width:0}.srv button{flex:none;border:0;border-radius:10px;padding:10px 14px;font:700 14px Inter,sans-serif;background:var(--violet);color:#fff;cursor:pointer}
@@ -297,7 +298,8 @@ footer .wrap{padding-block:22px 110px;display:flex;gap:16px;justify-content:spac
 
 <section class="join" id="entrar"><div class="wrap">
   <h2>Como entrar no <em>servidor</em></h2>
-  <p class="sub">No ARK Mobile não existe link que entra direto. Copie o nome e procure no jogo:</p>
+  <div class="cad"><b>1º passo: faça seu cadastro</b><span>Para entrar nos servidores é preciso preencher o cadastro antes. É rápido.</span><a class="cadbtn" href="https://docs.google.com/forms/d/e/1FAIpQLSeLhaOsIUcL20Km4MicCi5SJYSkGn8ZJd7xJvYnJjgVraTb7w/viewform" target="_blank" rel="noopener">📝 Fazer cadastro</a></div>
+  <p class="sub"><b>2º passo:</b> no ARK Mobile não existe link que entra direto. Copie o nome e procure no jogo:</p>
   <div class="srvs" id="srvList"></div>
   <ol class="steps"><li>Abra o <b>ARK Mobile</b> e toque em <b>Jogar</b>.</li><li>Entre na lista de <b>servidores online</b>.</li><li>Toque na busca, cole o nome do servidor e toque em <b>Entrar</b>.</li></ol>
   <p class="sub">Não achou? <a id="joinHelp" target="_blank" rel="noopener">Chame no WhatsApp</a> que a gente ajuda.</p>
