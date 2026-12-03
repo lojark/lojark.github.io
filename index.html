@@ -199,6 +199,8 @@ dialog::backdrop{background:rgba(5,3,10,.75)}
 @media(prefers-reduced-motion:reduce){.r-myth .rar,.r-myth .ph::after,.r-leg .ph::after{animation:none}}
 .join{border-top:1px solid var(--line)}.join .wrap{padding-block:36px 40px;max-width:760px}
 .join h2{font-size:clamp(26px,3.6vw,40px);text-transform:uppercase;text-align:center}.join h2 em{font-style:normal;color:var(--violet)}
+#cart .req{color:#f43f5e}
+#cart .nickhint{display:block;color:var(--soft);font-size:12.5px;line-height:1.4;margin:6px 0 4px}#cart .nickhint.ok{color:var(--lime)}
 .join .cad{display:grid;gap:6px;justify-items:center;text-align:center;background:var(--card);border:1px solid var(--violet);border-radius:16px;padding:18px 16px;margin:14px 0 18px}.join .cad b{font-size:18px}.join .cad span{color:var(--soft)}.join .cadbtn{margin-top:6px;background:var(--lime);color:var(--limeink);font-weight:800;text-decoration:none;border-radius:12px;padding:13px 22px;font-size:16px}
 .join .sub{color:var(--soft);text-align:center;margin:6px 0 14px}.join .sub a{color:var(--lime,#a3e635)}
 .srvs{display:grid;gap:10px}.srv{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
@@ -286,7 +288,8 @@ footer .wrap{padding-block:22px 110px;display:flex;gap:16px;justify-content:spac
     </section>
     <div class="when no" id="when">Nenhum horário escolhido ainda.</div>
     <div class="step fin"><b>4</b><h2>Finalize</h2></div>
-    <label for="cName">Seu nick no jogo</label><input id="cName" autocomplete="nickname" placeholder="Ex.: TriboDoNorte_Ana">
+    <label for="cName">Seu nick no jogo <span class="req">*</span></label><input id="cName" autocomplete="nickname" placeholder="Ex.: TriboDoNorte_Ana" required><small class="nickhint" id="nickHint">Escreva <b>exatamente</b> como aparece no servidor. É com esse nick que você recebe a entrega e aparece no Hall da Fama.</small>
+    <label class="check" for="cNickOk"><input type="checkbox" id="cNickOk"> Confirmo que meu nick está igual ao do jogo</label>
     <label for="cServer">Servidor</label><select id="cServer"><option value="">Selecione...</option></select><a class="howjoin" href="#entrar">Como entrar no servidor?</a>
     <label class="check" for="cHall"><input type="checkbox" id="cHall" checked> Quero aparecer no Hall da Fama (só o nick, sem valores)</label>
     <label for="cPhone">Seu WhatsApp</label><input id="cPhone" inputmode="tel" placeholder="(42) 9 0000-0000">
@@ -499,10 +502,21 @@ function renderCart(){
   const w=$('when');
   if(selSlot){const [d,h]=selSlot.split(' ');const dt=new Date(d+'T12:00');w.className='when';w.textContent=`Entrega: ${dt.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})}, às ${h}`}
   else{w.className='when no';w.textContent='Nenhum horário escolhido ainda.'}
-  const name=$('cName').value.trim();
-  const miss = !ids.length?'Adicione pelo menos um item.':!selSlot?'Escolha um horário de entrega.':!name?'Informe seu nick no jogo.':'';
+  const name=nickVal();
+  const miss = !ids.length?'Adicione pelo menos um item.':!selSlot?'Escolha um horário de entrega.':!name?'Informe seu nick no jogo.':name.length<3?'O nick precisa ter pelo menos 3 letras.':!$('cNickOk').checked?'Confirme que o nick está igual ao do jogo.':'';
   $('payBtn').disabled=!!miss; $('why').textContent=miss||'Você paga pelo app do seu banco em segundos.';
   return {ids,tot};
+}
+function nickVal(){
+  const v=$('cName').value.trim().replace(/\s+/g,' ');
+  const k=v.toLowerCase().replace(/\s/g,'');
+  const hit=(ranking||[]).find(x=>String(x.nick||'').toLowerCase().replace(/\s/g,'')===k);
+  return hit?String(hit.nick):v;
+}
+function nickHint(){
+  const v=$('cName').value.trim(), n=nickVal(), h=$('nickHint');
+  if(v&&n!==v.replace(/\s+/g,' ')){h.className='nickhint ok';h.innerHTML='✓ Você já está no Hall da Fama como <b>'+esc(n)+'</b>. Vamos usar esse nick.'}
+  else{h.className='nickhint';h.innerHTML='Escreva <b>exatamente</b> como aparece no servidor. É com esse nick que você recebe a entrega e aparece no Hall da Fama.'}
 }
 function all(){renderCats();renderGrid();renderDays();renderSlots();renderCart()}
 
@@ -522,7 +536,7 @@ async function openPay(){
   const [rd,rh]=selSlot.split(' ');
   if(!again){
   const btn=$('payBtn');btn.disabled=true;$('why').textContent='Reservando seu horário...';
-  const res=await reservar({pedido:txid,data:rd,hora:rh,nick:$('cName').value.trim(),servidor:$('cServer').value.trim(),whatsapp:$('cPhone').value.trim(),hall:$('cHall').checked,itens:ids.map(k=>`${cart[k]}x ${byId(k).n}`).join('; ')+(byId(BRINDE)?` + BRINDE: ${byId(BRINDE).n}`:''),total:tot});
+  const res=await reservar({pedido:txid,data:rd,hora:rh,nick:nickVal(),servidor:$('cServer').value.trim(),whatsapp:$('cPhone').value.trim(),hall:$('cHall').checked,itens:ids.map(k=>`${cart[k]}x ${byId(k).n}`).join('; ')+(byId(BRINDE)?` + BRINDE: ${byId(BRINDE).n}`:''),total:tot});
   if(!res.ok){
     if(res.erro==='ocupado'){remote.ocupados.add(selSlot);selSlot=null;renderSlots();renderCart();$('why').textContent='Esse horário acabou de ser reservado por outra pessoa. Escolha outro.';$('agenda').scrollIntoView({behavior:'smooth'})}
     else{renderCart();$('why').textContent='Não foi possível reservar agora. Verifique sua internet e tente de novo.'}
@@ -544,7 +558,7 @@ async function openPay(){
   $('paid').onclick=()=>{
     clearInterval(tick);
     const [d,h]=selSlot.split(' ');const dt=new Date(d+'T12:00');
-    const nick=$('cName').value.trim(), srv=$('cServer').value.trim(), quando=`${dt.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})}, às ${h}`;
+    const nick=nickVal(), srv=$('cServer').value.trim(), quando=`${dt.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})}, às ${h}`;
     const lista=ids.map(k=>`${cart[k]}x ${byId(k).n}`).join('\n')+(byId(BRINDE)?`\n🎁 Brinde: ${byId(BRINDE).n}`:'');
     const msg=`Olá! Fiz o pedido ${txid} e paguei ${brl(tot)} no Pix.\n${lista}\nNick: ${nick}\nServidor: ${srv||'-'}\nEntrega: ${quando}\n(segue o comprovante)`;
     $('dlgBody').innerHTML=`<div class="ok"><svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="40" fill="var(--pix)"/><path d="M42 20v24l14 8" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg><h2 style="margin:10px 0 6px">Pedido reservado</h2><p id="okMsg"></p><p class="why">${AGENDA_URL?'O vendedor confere o Pix e confirma sua entrega.':'O vendedor confere o Pix e confirma o horário da entrega pelo WhatsApp.'} Envie o comprovante pelo WhatsApp para agilizar.</p><div class="btns"><a class="pay" id="wa" style="text-decoration:none" target="_blank" rel="noopener">Enviar comprovante no WhatsApp</a><button class="ghost" id="again">Fazer outro pedido</button></div><p class="why">WhatsApp do vendedor: +${OWNER_WA}</p></div>`;
@@ -571,7 +585,9 @@ document.addEventListener('click',e=>{
     renderSlots();renderCart()}
 });
 $('ownerBtn').onclick=()=>{owner=!owner;$('ownerBtn').setAttribute('aria-pressed',owner);$('ownerBtn').textContent=owner?'Sair do modo dono':'Modo dono: editar horários';$('app').classList.toggle('isowner',owner);renderSlots()};
-$('cName').oninput=renderCart;
+$('cName').oninput=()=>{nickHint();renderCart();store.set('nick',$('cName').value.trim())};
+$('cNickOk').onchange=renderCart;
+{const sv=store.get('nick','');if(sv&&!$('cName').value)$('cName').value=sv}
 renderHero();renderHall();
 {const t=$('htrack');let cur=0,deb;const go=d=>{const n=HERO.length;cur=(cur+d+n)%n;t.scrollTo({left:cur*t.clientWidth,behavior:'smooth'})};
 let hold=false,last=Date.now();
