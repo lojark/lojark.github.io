@@ -249,6 +249,11 @@ footer .wrap{padding-block:22px 110px;display:flex;gap:16px;justify-content:spac
 #cart #agenda{margin:18px 0 6px;padding-top:16px;border-top:1px solid var(--line)}
 #cart .step h2{font-size:22px}
 #cart .step.fin{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.hslide{position:relative;overflow:hidden}
+.hslide .wrap>div{position:relative;z-index:1}
+.hero .hfree{position:absolute;right:max(0px,calc(50% - 640px));top:4%;height:96%;width:auto;max-width:none;z-index:0;pointer-events:none;opacity:.95;filter:drop-shadow(0 0 40px rgba(245,158,11,.35));-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%,#000 88%,transparent 100%),linear-gradient(180deg,#000 70%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 30%,#000 88%,transparent 100%),linear-gradient(180deg,#000 70%,transparent 100%);mask-composite:intersect}
+@media(max-width:640px){.hero .hfree{height:100%;right:-40px;opacity:.7}}
+.hallpromo{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%),linear-gradient(180deg,#000 85%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%),linear-gradient(180deg,#000 85%,transparent 100%);mask-composite:intersect;display:block;width:min(300px,78%);height:auto;margin:4px auto 10px;filter:drop-shadow(0 12px 30px rgba(245,158,11,.45))}
 </style>
 
 <div class="trust"><div class="wrap"><span>⚡ Entrega no jogo</span><span>Pix na hora</span><span>Suporte no WhatsApp</span></div></div>
@@ -348,7 +353,7 @@ const CATS = DATA.cats, P = DATA.items;
 const DEALS = ['p6','p29','p47','p88','p74','p84','p81','p48','p89','p59'];
 // Banner de destaques (slides que passam sozinhos)
 const HERO = [
-  {tag:'🏆 HALL DA FAMA',t:'Seja o Top 1',em:'do mês',d:'Quem mais compra no mês ganha prêmio: 1º leva 1 Bilhão de amber + voucher de 40%, 2º a Baleia + 20% e 3º a Armadura TEK + 10%.',img:['08eecda7-c39b-480f-beb4-c350a60ed77c'],btn:'Ver ranking',go:'hall',g:['#b45309','#451a03']},
+  {tag:'🏆 HALL DA FAMA',t:'Seja o Top 1',em:'do mês',d:'Quem mais compra no mês ganha prêmio: 1º leva 1 Bilhão de amber + voucher de 40%, 2º a Baleia + 20% e 3º a Armadura TEK + 10%.',img:['hall-rei'],free:1,btn:'Ver ranking',go:'hall',g:['#b45309','#451a03']},
   {tag:'MAIS VENDIDO',t:'Ambers',em:'a partir de R$ 2,99',d:'Entrega direto na sua conta, com todas as skins de cortesia nos pacotes maiores.',img:['08eecda7-c39b-480f-beb4-c350a60ed77c'],btn:'Ver ambers',cat:0,g:['#6d28d9','#2e1065']},
   {tag:'TOP DINO',t:'Griffin',em:'3000% de imprint',d:'Personalizado, na cor que você escolher. Também em casal.',img:['6e3dbeef-140b-463f-ac8e-b991ef865c99'],btn:'Ver dinos bugados',cat:6,g:['#0e7490','#082f49']},
   {tag:'CORES QUE MAIS SAEM',t:'Seu dino,',em:'sua cor',d:'Os casais de genética 100% vêm na cor que você pedir. Veja alguns que já entregamos.',img:['43ca2f6e-cf80-4e1b-974e-3ee05bba7db4','3b4567cb-1b45-4812-9de7-8cca10171556','6e3dbeef-140b-463f-ac8e-b991ef865c99'],btn:'Ver casais',cat:1,g:['#be185d','#3b0764']},
@@ -455,7 +460,7 @@ function renderHall(){
     (rest.length?`<div class="hlist">${rest.map((x,i)=>`<div class="hrow"><b>${i+4}º</b><span>${esc(x.nick)}</span><small>${qt(+x.pedidos||0)}</small></div>`).join('')}</div>`:'');
 }
 function renderHero(){
-  $('htrack').innerHTML=HERO.map(h=>`<div class="hslide" style="--g1:${h.g[0]};--g2:${h.g[1]}"><div class="wrap"><div><small>${esc(h.tag)}</small><h2>${esc(h.t)} <em>${esc(h.em)}</em></h2><p>${esc(h.d)}</p><button class="cta" ${h.go?`data-go="${h.go}"`:h.add?`data-add="${h.add}"`:`data-cat="${h.cat}"`}>${esc(h.btn)}</button></div>${h.img.length>1?`<div class="collage">${h.img.map(i=>`<img src="img/${i}.webp" alt="">`).join('')}</div>`:`<figure><img src="img/${h.img[0]}.webp" alt=""></figure>`}</div></div>`).join('');
+  $('htrack').innerHTML=HERO.map(h=>`<div class="hslide" style="--g1:${h.g[0]};--g2:${h.g[1]}"><div class="wrap"><div><small>${esc(h.tag)}</small><h2>${esc(h.t)} <em>${esc(h.em)}</em></h2><p>${esc(h.d)}</p><button class="cta" ${h.go?`data-go="${h.go}"`:h.add?`data-add="${h.add}"`:`data-cat="${h.cat}"`}>${esc(h.btn)}</button></div>${h.free?`<img class="hfree" src="img/${h.img[0]}.webp" alt="">`:h.img.length>1?`<div class="collage">${h.img.map(i=>`<img src="img/${i}.webp" alt="">`).join('')}</div>`:`<figure><img src="img/${h.img[0]}.webp" alt=""></figure>`}</div></div>`).join('');
   $('hdots').innerHTML=HERO.map(()=>'<i></i>').join('');hdots();
 }
 function hdots(){const t=$('htrack'),i=Math.round(t.scrollLeft/(t.clientWidth||1));[...$('hdots').children].forEach((d,k)=>d.classList.toggle('on',k===i))}
