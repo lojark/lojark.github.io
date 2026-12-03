@@ -71,6 +71,13 @@ header p{margin:2px 0 0;color:var(--soft);font-size:14px}
 .cats input{flex:0 0 200px;margin:0;padding:9px 14px;border-radius:999px;background:var(--card)}
 .chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600;white-space:nowrap;cursor:pointer}
 .chip:hover{border-color:var(--violet)}
+.ftabs{display:flex;gap:8px;overflow-x:auto;padding:0 16px 10px;max-width:1200px;margin:0 auto;box-sizing:border-box;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.ftabs::-webkit-scrollbar{display:none}
+.fg{flex:none;display:flex;gap:6px;align-items:center;padding:4px 8px 4px 10px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.03)}
+.fg>span{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin-right:2px}
+.fchip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer}
+.fchip[aria-pressed=true]{background:var(--lime);border-color:var(--lime);color:var(--limeink)}
+.fclear{border-color:#f43f5e;color:#fda4af}
 .chip[aria-pressed=true]{background:var(--violet);border-color:var(--violet);color:#fff}
 main.wrap{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:28px;padding-block:24px 40px}
 section{margin-bottom:32px}
@@ -252,7 +259,7 @@ footer .wrap{padding-block:22px 110px;display:flex;gap:16px;justify-content:spac
   <div class="dots" id="dots"></div>
 </div></section>
 
-<nav class="cats"><div class="wrap" id="cats"></div></nav>
+<nav class="cats"><div class="wrap" id="cats"></div><div class="ftabs" id="ftabs" aria-label="Filtros"></div></nav>
 
 <main class="wrap" id="app">
   <div>
@@ -350,7 +357,27 @@ const store = {get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(
 const blocked = new Set(store.get('blocked',[]));
 const booked = new Set(store.get('booked',[]));
 const cart = {};
-let owner=false, selDay=null, selSlot=null, selCat=-1, q='';
+let owner=false, selDay=null, selSlot=null, selCat=-1, q='', selF='';
+const DIET={
+ carn:['p17','p20','p21','p22','p26','p27','p28','p29','p30','p31','p34','p36','p37','p42','p43','p44','p45','p46','p47','p49','p50','p52','p57','p58','p59','p60','p82','p83','p16','p18'],
+ herb:['p7','p8','p9','p11','p12','p13','p14','p15','p19','p23','p24','p33','p38','p39','p40','p41','p48','p51','p53','p54','p55','p56','p84','p87'],
+ omni:['p10','p25','p32','p35']};
+const AMBER=['p0','p1','p2','p3','p4','p5','p6'];
+const SKINS=['p1','p2','p3','p4','p5','p6','p86'];
+const FGROUPS=[
+ ['Raridade',[['r-myth','💎 Mítico'],['r-leg','★ Lendário'],['r-epic','◆ Épico'],['r-rare','Raro'],['r-com','Comum']]],
+ ['Dieta',[['carn','🥩 Carnívoros'],['herb','🌿 Herbívoros'],['omni','🍖 Onívoros']]],
+ ['Tipo',[['amber','🟠 Ambers'],['skins','🎨 Skins'],['outros','🧰 Demais itens']]]];
+const FLABEL=Object.fromEntries(FGROUPS.flatMap(g=>g[1]));
+function fpass(p){
+  if(!selF) return true;
+  if(selF.startsWith('r-')){const r=rarity(p);return selF==='r-com'?!r:!!r&&r.cls===selF}
+  if(DIET[selF]) return DIET[selF].includes(p.id);
+  if(selF==='amber') return AMBER.includes(p.id);
+  if(selF==='skins') return SKINS.includes(p.id);
+  if(selF==='outros') return [3,4,5,8].includes(p.c)||p.id==='p86';
+  return true;
+}
 const today = new Date(); today.setHours(0,0,0,0);
 const days = Array.from({length:14},(_,i)=>{const d=new Date(today);d.setDate(d.getDate()+i+1);return d});
 const key = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
@@ -377,6 +404,9 @@ const byId = id => P.find(p=>p.id===id);
 function renderCats(){
   $('cats').innerHTML = `<input id="q" type="search" placeholder="Buscar item" value="${esc(q)}">` + [-1,-2,...CATS.keys()].map(i=>`<button class="chip ${i===-2?'rarechip':''}" data-cat="${i}" aria-pressed="${i===selCat}">${i===-1?'Todos':i===-2?'★ Mais raros':esc(CATS[i])}</button>`).join('');
   $('q').oninput=e=>{q=e.target.value;renderGrid()};
+  const ft=$('ftabs'),sl=ft.scrollLeft;
+  $('ftabs').innerHTML=(selF?`<button class="fchip fclear" data-f="">✕ Limpar filtro</button>`:'')+FGROUPS.map(([g,opts])=>`<div class="fg"><span>${g}</span>${opts.map(([k,l])=>`<button class="fchip" data-f="${k}" aria-pressed="${k===selF}">${l}</button>`).join('')}</div>`).join('');
+  ft.scrollLeft=sl;
 }
 function card(p){
   const n=cart[p.id]||0;
@@ -426,17 +456,17 @@ function renderGrid(){
   const t=q.trim().toLowerCase();
   let shown=0;
   if(selCat===-2){
-    const list=P.filter(p=>rarity(p)&&rarity(p).min>=9.99&&(!t||p.n.toLowerCase().includes(t))).sort((a,b)=>b.p-a.p);
+    const list=P.filter(p=>rarity(p)&&rarity(p).min>=9.99&&fpass(p)&&(!t||p.n.toLowerCase().includes(t))).sort((a,b)=>b.p-a.p);
     $('catalog').innerHTML=list.length?`<div class="cat"><h3>Os mais raros da loja</h3><div class="grid">${list.map(card).join('')}</div></div>`:'<p class="none">Nenhum item encontrado.</p>';
     $('count').textContent=`${list.length} itens`;return;
   }
   $('catalog').innerHTML = CATS.map((c,i)=>{
     if(selCat>=0&&selCat!==i) return '';
-    const list=P.filter(p=>p.c===i&&(!t||p.n.toLowerCase().includes(t)));
+    const list=P.filter(p=>p.c===i&&fpass(p)&&(!t||p.n.toLowerCase().includes(t)));
     shown+=list.length;
     return list.length?`<div class="cat"><h3>${esc(c)}</h3><div class="grid">${list.map(card).join('')}</div></div>`:'';
   }).join('') || '<p class="none">Nenhum item encontrado.</p>';
-  $('count').textContent = `${shown} ${shown===1?'item':'itens'}`;
+  $('count').textContent = `${shown} ${shown===1?'item':'itens'}`+(selF?` · ${FLABEL[selF]}`:'');
 }
 function renderDays(){
   const isOpen=d=>OPEN.includes(d.getDay())&&!remote.dias.has(key(d));
@@ -519,7 +549,8 @@ document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.tar
 document.addEventListener('click',e=>{
   {const f=e.target.closest('.flip');if(f&&!e.target.closest('button')){f.classList.toggle('on');return}}
   const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.cat){selCat=+b.dataset.cat;renderCats();renderGrid();$('catalog').scrollIntoView({block:'start'})}
+  if(b.dataset.f!==undefined){selF=selF===b.dataset.f?'':b.dataset.f;if(selF)selCat=-1;renderCats();renderGrid();$('catalog').scrollIntoView({block:'start'})}
+  else if(b.dataset.cat){selCat=+b.dataset.cat;renderCats();renderGrid();$('catalog').scrollIntoView({block:'start'})}
   else if(b.dataset.add){cart[b.dataset.add]=(cart[b.dataset.add]||0)+1;b.classList.add('on');b.textContent='✓ '+cart[b.dataset.add]+' no carrinho';renderCart()}
   else if(b.dataset.inc){cart[b.dataset.inc]++;renderGrid();renderCart()}
   else if(b.dataset.dec){cart[b.dataset.dec]--;if(cart[b.dataset.dec]<=0)delete cart[b.dataset.dec];renderGrid();renderCart()}
