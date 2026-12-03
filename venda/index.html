@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0912">
+<title>Sua loja com Pix</title>
+<meta name="description" content="Loja online pronta: catálogo, agenda de entrega e Pix com um clique. Sem mensalidade. Promoção de final de ano 30% OFF.">
+<meta property="og:title" content="Sua loja online pronta, com Pix em 1 clique">
+<meta property="og:description" content="Catálogo, agenda de entrega, Pix com um clique e pedidos na sua planilha. Sem mensalidade. 30% OFF de final de ano.">
+<meta property="og:image" content="https://lojark.github.io/venda/img/loja-celular.webp">
+<link rel="icon" href="../img/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0912;--bg2:#13101f;--card:#181427;--card2:#211b36;--ink:#f3f0ff;--soft:#a79fc4;--line:#2c2545;--violet:#8b5cf6;--violet2:#c084fc;--lime:#a3e635;--limeink:#142200;--amber:#ffb43a;--wa:#25d366}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+h1,h2,h3{font-family:"Exo 2",Inter,sans-serif;font-weight:800;letter-spacing:-.01em;line-height:1.05;margin:0}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px;border-bottom:1px solid var(--line);background:var(--bg2)}
+.top a.back{font-size:14px;color:var(--soft);text-decoration:none}
+.top b{font-family:"Exo 2";font-size:20px;text-transform:uppercase}
+.top b em{font-style:normal;color:var(--lime)}
+.promo{display:inline-block;background:linear-gradient(90deg,#ef4444,#f97316);color:#fff;font-weight:800;font-size:13px;letter-spacing:.04em;padding:6px 14px;border-radius:999px;text-transform:uppercase}
+.hero{background:radial-gradient(110% 120% at 80% 0%,#4c1d95 0%,#1e1238 45%,var(--bg) 80%);padding:44px 0 36px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:32px;align-items:center}
+.hero h1{font-size:clamp(34px,5.4vw,60px);margin:14px 0 12px}
+.hero h1 em{font-style:normal;color:var(--lime)}
+.hero p{color:#d9d2f5;font-size:18px;margin:0 0 22px;max-width:32em}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.cta{display:inline-flex;align-items:center;gap:8px;text-decoration:none;border-radius:12px;padding:14px 22px;font-weight:800;font-size:16px;text-transform:uppercase}
+.cta.wa{background:var(--lime);color:var(--limeink)}
+.cta.ghost{border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink)}
+.phone{justify-self:center;width:min(260px,100%);border-radius:30px;padding:8px;background:#000;box-shadow:0 0 0 2px #3b2f66,0 30px 70px rgba(124,58,237,.45);transform:rotate(3deg)}
+.phone img{display:block;width:100%;border-radius:23px}
+section{padding:44px 0}
+.sec-h{font-size:clamp(26px,3.6vw,38px);margin-bottom:8px}
+.sec-h em{font-style:normal;color:var(--lime)}
+.sub{color:var(--soft);margin:0 0 24px}
+.feats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,42vw),1fr));gap:10px}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.feat b{display:block;font-size:16px;margin-bottom:2px}
+.feat span{color:var(--soft);font-size:14px}
+.feat i{font-style:normal;font-size:22px;display:block;margin-bottom:6px}
+.shot{margin-top:24px;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.shot img{display:block;width:100%}
+.plans{display:grid;gap:14px}
+.plan{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;align-items:end;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 24px}
+.plan.best{background:linear-gradient(135deg,#3b2a7a,#241a4a);border:2px solid var(--lime);margin-top:12px}
+.plan .flag{position:absolute;top:-14px;left:20px;background:var(--lime);color:var(--limeink);font-weight:800;font-size:13px;padding:4px 12px;border-radius:999px;text-transform:uppercase}
+.plan h3{font-size:28px}
+.plan p{grid-column:1/-1;margin:4px 0 0;color:#d9d2f5}
+.plan p b{color:#fff}
+.price{text-align:right;grid-row:1}
+.price s{display:block;color:var(--soft);font-weight:700;font-size:15px}
+.price strong{font-family:"Exo 2";font-size:clamp(34px,5vw,46px);color:var(--lime);line-height:1}
+.price strong small{font-size:.5em}
+.extras{text-align:center;color:var(--soft);margin:20px 0 0}
+.extras s{opacity:.8}
+.extras b{color:var(--lime)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;color:var(--soft);font-size:15px}
+.steps li::before{content:counter(s);display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--violet);color:#fff;font-weight:800;margin-bottom:8px}
+.steps li b{display:block;color:var(--ink);font-size:16px}
+.final{text-align:center;background:radial-gradient(100% 140% at 50% 0%,#3b0764,var(--bg) 75%);border-top:1px solid var(--line)}
+.final .btns{justify-content:center;margin-top:18px}
+footer{border-top:1px solid var(--line);padding:20px 0 90px;color:var(--soft);font-size:14px;text-align:center}
+.float{position:fixed;right:16px;bottom:16px;display:flex;align-items:center;gap:8px;background:var(--wa);color:#062b14;font-weight:800;text-decoration:none;border-radius:999px;padding:12px 18px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.float svg{width:22px;height:22px}
+.hphone{position:relative;aspect-ratio:390/780}
+.hphone img{position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);object-fit:cover;opacity:0;transition:opacity .7s}
+.hphone img.on{opacity:1}
+.telas{background:radial-gradient(90% 70% at 50% 40%,#2a1758,var(--bg) 75%)}
+.car{position:relative}
+.track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:10px calc(50% - 130px) 18px;overscroll-behavior-x:contain}
+.track::-webkit-scrollbar{display:none}
+.sl{flex:0 0 260px;margin:0;scroll-snap-align:center;transition:transform .35s,opacity .35s;opacity:.45;transform:scale(.9)}
+.sl.on{opacity:1;transform:scale(1)}
+.sl .phone{transform:none;width:100%}
+.sl figcaption{text-align:center;margin-top:14px}
+.sl figcaption b{display:block;font-family:"Exo 2";font-size:20px}
+.sl figcaption span{color:var(--soft);font-size:14px}
+.arr{position:absolute;top:42%;z-index:2;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(11,9,18,.7);color:#fff;font-size:26px;line-height:1;cursor:pointer}
+.arr[data-dir="-1"]{left:0}.arr[data-dir="1"]{right:0}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:8px}
+.dots i{width:8px;height:8px;border-radius:99px;background:#3b3360;transition:width .3s,background .3s;cursor:pointer}
+.dots i.on{width:22px;background:var(--lime)}
+.pdots{display:none}
+@media(max-width:720px){.plans{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:12px;padding:14px 16px 6px;margin:0 -16px}.plans::-webkit-scrollbar{display:none}.plan{flex:0 0 84%;scroll-snap-align:center;margin-top:0}.plan.best{margin-top:0}.pdots{display:flex}.arr{display:none}.sl{flex-basis:205px}.track{padding-inline:calc(50% - 102px)}}
+@media(max-width:720px){.hero{padding-top:28px}.hero .wrap{grid-template-columns:1fr}.phone{width:210px;margin-top:6px}.plan{grid-template-columns:1fr;padding:20px}.price{grid-row:auto;text-align:left}.cta{flex:1 1 100%;justify-content:center}}
+</style>
+
+<div class="top"><div class="wrap" style="display:flex;justify-content:space-between;align-items:center;width:100%"><b>Loj<em>ARK</em></b><a class="back" href="../">← Voltar para a loja</a></div></div>
+
+<div class="hero"><div class="wrap">
+  <div>
+    <span class="promo">🎁 Promoção de final de ano · 30% OFF</span>
+    <h1>Sua loja online pronta, <em>sem mensalidade</em></h1>
+    <p>Pare de perder vendas no chat. Seu cliente escolhe o produto, agenda o horário da entrega e paga no <b>Pix com um clique</b>, sozinho, 24 horas por dia.</p>
+    <div class="btns">
+      <a class="cta wa js-wa" target="_blank" rel="noopener">💬 Quero a minha</a>
+      <a class="cta ghost" href="https://lojark.github.io/demo/" target="_blank" rel="noopener">👀 Ver a demo</a>
+    </div>
+  </div>
+  <div class="phone hphone" id="hp"><img src="img/tela1.webp" alt="" class="on"><img src="img/tela3.webp" alt=""><img src="img/tela4.webp" alt=""><img src="img/tela5.webp" alt=""><img src="img/tela7.webp" alt=""><img src="img/tela2.webp" alt=""></div>
+</div></div>
+
+<section id="telas" class="telas"><div class="wrap">
+  <h2 class="sec-h">Veja a loja <em>por dentro</em></h2>
+  <p class="sub">Arraste para o lado ou use as setas. São as telas reais que o seu cliente vai usar.</p>
+  <div class="car">
+    <button class="arr" data-dir="-1" aria-label="Anterior">‹</button>
+    <div class="track" id="tt" tabindex="0" aria-label="Telas da loja"><figure class="sl"><div class="phone"><img src="img/tela1.webp" alt="Vitrine com destaques" loading="lazy"></div><figcaption><b>Vitrine com destaques</b><span>Carrossel no topo com promoções e o Hall da Fama.</span></figcaption></figure><figure class="sl"><div class="phone"><img src="img/tela2.webp" alt="Hall da Fama" loading="lazy"></div><figcaption><b>Hall da Fama</b><span>Ranking do mês com prêmios: o cliente volta pra comprar mais.</span></figcaption></figure><figure class="sl"><div class="phone"><img src="img/tela3.webp" alt="Catálogo com filtros" loading="lazy"></div><figcaption><b>Catálogo com filtros</b><span>Busca, categorias, raridade e tipo, tudo arrastando pro lado.</span></figcaption></figure><figure class="sl"><div class="phone"><img src="img/tela4.webp" alt="Detalhes do produto" loading="lazy"></div><figcaption><b>Detalhes do produto</b><span>Toque no cartão e ele vira, mostrando tudo sobre o item.</span></figcaption></figure><figure class="sl"><div class="phone"><img src="img/tela5.webp" alt="Carrinho + agenda" loading="lazy"></div><figcaption><b>Carrinho + agenda</b><span>O cliente escolhe o dia e um horário livre na mesma tela.</span></figcaption></figure><figure class="sl"><div class="phone"><img src="img/tela6.webp" alt="Nick conferido" loading="lazy"></div><figcaption><b>Nick conferido</b><span>Nick obrigatório e igual ao do jogo, sem nomes repetidos.</span></figcaption></figure><figure class="sl"><div class="phone"><img src="img/tela7.webp" alt="Pix com um clique" loading="lazy"></div><figcaption><b>Pix com um clique</b><span>QR Code e copia e cola com o valor certo, na hora.</span></figcaption></figure><figure class="sl"><div class="phone"><img src="img/tela8.webp" alt="Pedido reservado" loading="lazy"></div><figcaption><b>Pedido reservado</b><span>O comprovante vai pro seu WhatsApp e o pedido cai na sua planilha.</span></figcaption></figure><figure class="sl"><div class="phone"><img src="img/tela9.webp" alt="Em inglês também" loading="lazy"></div><figcaption><b>Em inglês também</b><span>Um toque e a loja inteira muda de idioma.</span></figcaption></figure></div>
+    <button class="arr" data-dir="1" aria-label="Próxima">›</button>
+  </div>
+  <div class="dots" id="td"></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2 class="sec-h">O que vem na <em>sua loja</em></h2>
+  <p class="sub">A mesma loja que você está vendo aqui na LojARK, com os seus produtos, sua logo e suas cores.</p>
+  <div class="feats">
+    <div class="feat"><i>🛍️</i><b>Catálogo com fotos</b><span>Busca, categorias e filtros para o cliente achar tudo rápido.</span></div>
+    <div class="feat"><i>⚡</i><b>Pix com um clique</b><span>QR Code e copia e cola gerados na hora, com o valor certo.</span></div>
+    <div class="feat"><i>📅</i><b>Agenda de horários</b><span>O cliente só vê os horários livres. Nada de marcar em cima de outro.</span></div>
+    <div class="feat"><i>📊</i><b>Pedidos na sua planilha</b><span>Cada pedido cai direto na sua planilha do Google, com status colorido.</span></div>
+    <div class="feat"><i>🏆</i><b>Hall da Fama</b><span>Ranking mensal de clientes com prêmios, que faz o cliente voltar a comprar.</span></div>
+    <div class="feat"><i>💬</i><b>WhatsApp e Discord</b><span>Botões de suporte e comprovante, sempre à mão.</span></div>
+    <div class="feat"><i>🌎</i><b>Português e inglês</b><span>Um toque e a loja inteira muda de idioma.</span></div>
+    <div class="feat"><i>📱</i><b>Perfeita no celular</b><span>Feita primeiro para o celular, e linda no computador também.</span></div>
+    <div class="feat"><i>🆓</i><b>Hospedagem grátis</b><span>Sem mensalidade de site. Você paga uma vez só.</span></div>
+  </div>
+  <div class="shot"><img src="img/loja-pc.webp" alt="A loja no computador, com catálogo e agenda lado a lado" loading="lazy"></div>
+</div></section>
+
+<section id="planos" style="background:var(--bg2);border-block:1px solid var(--line)"><div class="wrap">
+  <h2 class="sec-h">Escolha o seu <em>plano</em></h2>
+  <p class="sub">Pague uma vez só. Hospedagem grátis. No ar em até 48h.</p>
+  <div class="plans" id="pl">
+    <div class="plan">
+      <h3>Básico</h3>
+      <div class="price"><s>de R$ 97</s><strong>R$ 67<small>,90</small></strong></div>
+      <p>Loja com catálogo, carrinho, <b>Pix com um clique</b> e WhatsApp. Você coloca os produtos.</p>
+    </div>
+    <div class="plan best">
+      <span class="flag">⭐ Mais vendido</span>
+      <h3>Completo</h3>
+      <div class="price"><s>de R$ 197</s><strong>R$ 137<small>,90</small></strong></div>
+      <p>Tudo do Básico + <b>agenda de horários</b> + <b>planilha de pedidos</b> + Discord. Eu monto com seus produtos e sua logo.</p>
+    </div>
+    <div class="plan">
+      <h3>Premium</h3>
+      <div class="price"><s>de R$ 347</s><strong>R$ 242<small>,90</small></strong></div>
+      <p>Tudo do Completo + <b>ranking de clientes</b> (Hall da Fama) + <b>versão em inglês</b> + 30 dias de suporte.</p>
+    </div>
+  </div>
+  <div class="dots pdots" id="pd"></div>
+  <p class="extras">Extras com 30% OFF: ajuste depois da entrega <s>R$ 30</s> <b>R$ 21</b> · suporte mensal <s>R$ 29</s> <b>R$ 20,30/mês</b></p>
+</div></section>
+
+<section><div class="wrap">
+  <h2 class="sec-h">Como <em>funciona</em></h2>
+  <p class="sub">Simples, e tudo pelo WhatsApp.</p>
+  <ol class="steps">
+    <li><b>Chame no WhatsApp</b>Diga qual plano quer e o que você vende.</li>
+    <li><b>Mande seus produtos</b>Nomes, preços, fotos e sua logo.</li>
+    <li><b>Eu monto a loja</b>Com sua chave Pix e seus horários.</li>
+    <li><b>Loja no ar em até 48h</b>Você recebe o link e já começa a vender.</li>
+  </ol>
+</div></section>
+
+<section class="final"><div class="wrap">
+  <h2 class="sec-h">Bora colocar a <em>sua loja</em> no ar?</h2>
+  <p class="sub" style="margin:0">Promoção de final de ano com 30% OFF por tempo limitado.</p>
+  <div class="btns">
+    <a class="cta wa js-wa" target="_blank" rel="noopener">💬 Chamar no WhatsApp</a>
+    <a class="cta ghost" href="https://lojark.github.io/demo/" target="_blank" rel="noopener">👀 Ver a demo funcionando</a>
+  </div>
+</div></section>
+
+<footer><div class="wrap">LojARK · lojas online com Pix · <a href="../">Ir para a loja</a></div></footer>
+
+<a class="float js-wa" target="_blank" rel="noopener" aria-label="Chamar no WhatsApp"><svg viewBox="0 0 32 32" fill="currentColor"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.9 1 3.9.8a3.3 3.3 0 0 0 2.2-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4z"/></svg>Quero a minha</a>
+
+<script>
+// WhatsApp de quem vende as lojas (55 + DDD + número)
+const VENDEDOR_WA = '5542984264786';
+const MSG = 'Olá! Vi a página da LojARK e quero uma loja igual. Pode me passar os detalhes da promoção?';
+// Carrossel de telas: arrastar, setas, bolinhas e passa sozinho
+function carousel(track,dotsEl,opts={}){
+  const items=[...track.children];dotsEl.innerHTML=items.map(()=>'<i></i>').join('');const dots=[...dotsEl.children];
+  let cur=0,last=Date.now();
+  const center=i=>{const it=items[i];track.scrollTo({left:it.offsetLeft-(track.clientWidth-it.offsetWidth)/2,behavior:'smooth'})};
+  const upd=()=>{const mid=track.scrollLeft+track.clientWidth/2;let best=0,bd=1e9;items.forEach((it,i)=>{const d=Math.abs(it.offsetLeft+it.offsetWidth/2-mid);if(d<bd){bd=d;best=i}});cur=best;items.forEach((it,i)=>it.classList.toggle('on',i===cur));dots.forEach((d,i)=>d.classList.toggle('on',i===cur))};
+  track.addEventListener('scroll',()=>{last=Date.now();requestAnimationFrame(upd)},{passive:true});
+  dots.forEach((d,i)=>d.onclick=()=>{last=Date.now();center(i)});
+  const go=d=>{last=Date.now();center((cur+d+items.length)%items.length)};
+  track.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}});
+  let hold=false;['pointerenter','touchstart'].forEach(e=>track.addEventListener(e,()=>hold=true,{passive:true}));['pointerleave','touchend'].forEach(e=>track.addEventListener(e,()=>{hold=false;last=Date.now()},{passive:true}));
+  if(opts.auto&&!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if(!hold&&!document.hidden&&Date.now()-last>opts.auto)go(1)},1000);
+  upd();return go;
+}
+{const tt=document.getElementById('tt');const go=carousel(tt,document.getElementById('td'),{auto:4000});document.querySelectorAll('.arr').forEach(b=>b.onclick=()=>go(+b.dataset.dir))}
+{const pl=document.getElementById('pl');if(matchMedia('(max-width:720px)').matches){carousel(pl,document.getElementById('pd'));const b=pl.children[1];pl.scrollLeft=b.offsetLeft-(pl.clientWidth-b.offsetWidth)/2}}
+// Celular do topo: troca de tela sozinho
+{const ims=[...document.querySelectorAll('#hp img')];let k=0;if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if(document.hidden)return;ims[k].classList.remove('on');k=(k+1)%ims.length;ims[k].classList.add('on')},2800)}
+document.querySelectorAll('.js-wa').forEach(a=>a.href='https://wa.me/'+VENDEDOR_WA+'?text='+encodeURIComponent(MSG));
+</script>
