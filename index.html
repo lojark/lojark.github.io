@@ -79,7 +79,7 @@ header p{margin:2px 0 0;color:var(--soft);font-size:14px}
 .fchip[aria-pressed=true]{background:var(--lime);border-color:var(--lime);color:var(--limeink)}
 .fclear{border-color:#f43f5e;color:#fda4af}
 .chip[aria-pressed=true]{background:var(--violet);border-color:var(--violet);color:#fff}
-main.wrap{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:28px;padding-block:24px 40px}
+main.wrap{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:28px;padding-block:24px 40px}
 section{margin-bottom:32px}
 .step{display:flex;align-items:baseline;gap:10px;margin-bottom:14px}
 .step b{background:var(--violet);color:#fff;border-radius:8px;width:28px;height:28px;display:grid;place-items:center;font-family:"Exo 2";flex:none}
@@ -243,6 +243,9 @@ footer .wrap{padding-block:22px 110px;display:flex;gap:16px;justify-content:spac
 @media(max-width:900px){main.wrap{grid-template-columns:minmax(0,1fr)}aside{position:static;max-height:none}.mobbar{display:flex;position:fixed;left:0;right:0;bottom:0;background:#1d1631;border-top:1px solid var(--violet);color:var(--ink);padding:12px max(16px,env(safe-area-inset-left,0px)) calc(12px + env(safe-area-inset-bottom,0px));justify-content:space-between;align-items:center;gap:12px;z-index:5;font-weight:700}.mobbar button{background:var(--lime);color:var(--limeink);border:0;border-radius:10px;min-height:44px;padding:0 16px;font-weight:800;text-transform:uppercase}}
 @media(max-width:640px){.hero .wrap{grid-template-columns:minmax(0,1fr) 120px;padding-block:20px 56px}.hero figure,.collage{width:120px}.hero p{font-size:14px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cats input{flex-basis:150px}.trust .wrap{gap:12px;font-size:12px}.price{font-size:19px}}
 @media(prefers-reduced-motion:reduce){.prod{transition:none}.prod:hover{transform:none}}
+#cart #agenda{margin:18px 0 6px;padding-top:16px;border-top:1px solid var(--line)}
+#cart .step h2{font-size:22px}
+#cart .step.fin{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
 </style>
 
 <div class="trust"><div class="wrap"><span>⚡ Entrega no jogo</span><span>Pix na hora</span><span>Suporte no WhatsApp</span></div></div>
@@ -269,18 +272,19 @@ footer .wrap{padding-block:22px 110px;display:flex;gap:16px;justify-content:spac
       <div class="step"><b>1</b><h2>Escolha os itens</h2><span id="count"></span></div>
       <div id="catalog"></div>
     </section>
+  </div>
+  <aside id="cart">
+    <div class="step"><b>2</b><h2>Seu carrinho</h2></div>
+    <div id="items"></div>
     <section id="agenda">
-      <div class="step"><b>2</b><h2>Marque a entrega</h2></div>
+      <div class="step"><b>3</b><h2>Marque a entrega</h2></div>
       <div class="days" id="days"></div>
       <div class="ownerbar">Modo dono: toque num horário livre para bloquear, ou num bloqueado para liberar. Clientes só veem os livres.</div>
       <div id="slots"></div>
       <div class="legend"><span><i style="background:var(--pixbg);border:1.5px solid var(--pix)"></i>Livre</span><span><i style="border:1px solid var(--line)"></i>Já reservado</span><span><i style="border:1.5px dashed var(--soft)"></i>Bloqueado</span></div>
     </section>
-  </div>
-  <aside id="cart">
-    <div class="step"><b>3</b><h2>Seu carrinho</h2></div>
-    <div id="items"></div>
     <div class="when no" id="when">Nenhum horário escolhido ainda.</div>
+    <div class="step fin"><b>4</b><h2>Finalize</h2></div>
     <label for="cName">Seu nick no jogo</label><input id="cName" autocomplete="nickname" placeholder="Ex.: TriboDoNorte_Ana">
     <label for="cServer">Servidor</label><select id="cServer"><option value="">Selecione...</option></select><a class="howjoin" href="#entrar">Como entrar no servidor?</a>
     <label class="check" for="cHall"><input type="checkbox" id="cHall" checked> Quero aparecer no Hall da Fama (só o nick, sem valores)</label>
