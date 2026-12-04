@@ -65,7 +65,35 @@ h1 b{color:var(--lime)}
 .card .pic img{width:100%;height:100%;object-fit:cover}
 .card h2{font-size:24px}
 .card p{color:var(--soft);font-size:14px;margin:6px 0 16px}
-.card button{font:800 17px Inter,sans-serif;width:100%;min-height:50px;border:0;border-radius:12px;background:var(--lime);color:var(--limeink);cursor:pointer}
+.card button{font:700 16px Inter,sans-serif;width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--ink);cursor:pointer}
+.how{margin:0;padding:0;list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:8px}
+.how li{counter-increment:s;display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start;color:var(--soft);font-size:15px}
+.how li::before{content:counter(s);width:30px;height:30px;border-radius:50%;background:var(--card2);border:2px solid var(--lime);color:var(--lime);font:800 15px/26px "Exo 2";text-align:center}
+.how b{color:var(--ink)}
+.panel{width:min(440px,100%);max-height:calc(100svh - 32px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 20px 60px #000a}
+.panel h2{font-size:24px;margin-bottom:12px}
+.panel label{display:block;font-size:14px;font-weight:700;margin:14px 0 6px}
+.panel input,.panel select{width:100%;font:16px Inter,sans-serif;color:var(--ink);background:var(--bg2);border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;min-height:46px}
+.panel input:focus,.panel select:focus{outline:2px solid var(--lime);border-color:transparent}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--bg2);padding:4px;border-radius:12px}
+.tabs button,.chips button{font:700 14px Inter,sans-serif;color:var(--soft);background:transparent;border:0;border-radius:9px;min-height:42px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--lime);color:var(--limeink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{background:var(--bg2);border:1.5px solid var(--line);color:var(--ink);padding:4px 10px;min-width:56px;line-height:1.2}
+.chips button small{display:block;color:var(--soft);font-weight:600;font-size:11px}
+.chips button[aria-pressed=true]{border-color:var(--lime);background:#1d2a0a}
+.chips button:disabled{opacity:.35;text-decoration:line-through;cursor:default}
+.per{font-size:13px;color:var(--soft);margin:8px 0 4px}
+.err{color:#fda4af;font-size:14px;font-weight:600;min-height:1.2em;margin:12px 0 0}
+.go{width:100%;font:800 18px "Exo 2",Inter,sans-serif;min-height:52px;border:0;border-radius:12px;background:var(--lime);color:var(--limeink);margin-top:10px;cursor:pointer}
+.go:disabled{opacity:.6}
+.ghost{width:100%;font:700 15px Inter,sans-serif;min-height:46px;border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--ink);margin-top:8px;cursor:pointer}
+.hint{color:var(--soft);font-size:14px;margin:6px 0}
+.qr{background:#fff;border-radius:14px;padding:12px;width:220px;max-width:100%;margin:12px auto}
+.qr svg{display:block;width:100%;height:auto}
+.code{font:12px/1.4 ui-monospace,monospace;background:var(--bg2);border-radius:8px;padding:8px;overflow-wrap:anywhere;color:var(--soft);max-height:70px;overflow:auto}
+.card .ord{background:#0006;border-radius:10px;padding:8px 10px;font-size:13px;color:var(--ink);text-align:left;margin:0 0 12px}
+.card a.go{display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:16px;background:#25d366;color:#052e16;margin:0 0 8px}
 /* tabela */
 h2.sec{font-size:clamp(26px,4vw,34px)}
 .sub{color:var(--soft);margin:6px 0 18px}
@@ -97,15 +125,20 @@ footer{color:var(--soft);font-size:13px;text-align:center}
   <a class="back" href="../">← Voltar para a loja</a>
   <h1>Roleta <b>LojARK</b></h1>
   <p class="lead">Toque em girar: a luz corre pelos itens e para no seu prêmio. Quanto mais raro, mais difícil de sair.</p>
-  <span class="note">Prévia: giro de teste, ainda não vale prêmio.</span>
+  <span class="note" id="note" hidden>Prévia de teste: nada é salvo na planilha e o Pix não precisa ser pago.</span>
   <div class="game">
     <div class="ring" id="ring">
-      <div class="hub"><div><small>12 prêmios na roda</small><button class="spin" id="spin">GIRAR</button><small id="hubinfo">Itens trocam a cada giro</small></div></div>
+      <div class="hub"><div><small id="hubprice">R$ 1,99 por giro</small><button class="spin" id="spin">GIRAR</button><small id="hubtix">ou use seu voucher</small></div></div>
     </div>
     <div class="side">
+      <ol class="how">
+        <li><span><b>Pague <span class="pr">R$ 1,99</span> no Pix</b> ou use o voucher que vem em cada compra da loja.</span></li>
+        <li><span><b>Gire a roleta</b> e veja o prêmio na hora.</span></li>
+        <li><span><b>Receba no jogo</b> no dia e horário que você escolher.</span></li>
+      </ol>
       <h2>Raridades</h2>
       <div class="legend" id="legend"></div>
-      <h2>Últimos prêmios</h2>
+      <h2>Seus últimos prêmios</h2>
       <div class="hist" id="hist"><p class="empty">Nenhum giro ainda.</p></div>
     </div>
   </div>
@@ -113,6 +146,44 @@ footer{color:var(--soft);font-size:13px;text-align:center}
 
 <div class="win" id="win" hidden>
   <div class="card" id="card"></div>
+</div>
+
+<div class="win" id="sheet" hidden>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="shTitle">
+    <div id="step1">
+      <h2 id="shTitle">Antes de girar</h2>
+      <div class="tabs" role="tablist">
+        <button type="button" id="tPix" aria-pressed="true">Pagar <span class="pr">R$ 1,99</span></button>
+        <button type="button" id="tVou" aria-pressed="false">Tenho voucher</button>
+      </div>
+      <label for="fVou" id="lVou" hidden>Código do voucher (o número do seu pedido na loja)</label>
+      <input id="fVou" hidden placeholder="Ex.: PEDM9X2K4QZ" autocapitalize="characters" autocomplete="off">
+      <label for="fNick">Seu nick no jogo</label>
+      <input id="fNick" autocomplete="nickname" maxlength="40">
+      <label for="fSrv">Servidor</label>
+      <select id="fSrv"><option value="">Selecione...</option></select>
+      <label for="fWa">WhatsApp</label>
+      <input id="fWa" type="tel" inputmode="tel" placeholder="(42) 90000-0000" maxlength="20">
+      <label>Dia da entrega do prêmio</label>
+      <div class="chips" id="fDays"></div>
+      <label>Horário</label>
+      <div id="fSlots"></div>
+      <p class="err" id="err" aria-live="polite"></p>
+      <button class="go" id="next">Continuar</button>
+      <button class="ghost" id="close1">Cancelar</button>
+    </div>
+    <div id="step2" hidden>
+      <h2>Pague <span class="pr">R$ 1,99</span> no Pix</h2>
+      <p class="hint">Abra o app do banco, escolha Pix e escaneie o código, ou copie e cole.</p>
+      <div class="qr" id="qr"></div>
+      <div class="code" id="code"></div>
+      <button class="ghost" id="copy">Copiar código Pix</button>
+      <p class="hint">Cada giro fica registrado com o seu nick. O prêmio só é entregue depois que o Pix cair; giros sem pagamento são cancelados.</p>
+      <p class="err" id="err2" aria-live="polite"></p>
+      <button class="go" id="paid">Já paguei, girar!</button>
+      <button class="ghost" id="back2">Voltar</button>
+    </div>
+  </div>
 </div>
 
 <section class="band"><div class="wrap">
@@ -127,6 +198,7 @@ footer{color:var(--soft);font-size:13px;text-align:center}
 </div></section>
 <footer class="band">LojARK · Amber Brazil · As fotos são dos itens reais da loja.</footer>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script>
 {
 const IMG='../img/';
@@ -167,13 +239,96 @@ function fill(){
 fill();
 $('legend').innerHTML=TIERS.map(T=>`<span style="--tc:${T.c}">${esc(T.n)} ${pct(T.pct)}</span>`).join('');
 
-let pos=0,busy=false;const hist=[];
-$('spin').onclick=()=>{
-  if(busy)return;busy=true;$('spin').disabled=true;$('spin').textContent='...';
+// ===== CONFIGURAÇÃO DO GIRO =====
+const PRECO_GIRO=1.99;
+const PIX={key:'+5542998756173',name:'BR SERV PVE',city:'SAO PAULO'};
+const OWNER_WA='5542998756173';
+const SERVERS=['Amber Brazil Full PvE','Amber Brazil PVX-Clock 24h'];
+const AGENDA_URL='https://script.google.com/macros/s/AKfycbyeRCzWfyFWba-SA761rnwx6_dUiUwpJKiHB-d1amIyIrmSzxnXaEmpCL5bgQ4VpJbn/exec'; // vazio = prévia de teste (não salva nada)
+const MANHA=['08:00','08:30','09:00','09:30','10:00','10:30'],TARDE=['14:30','15:00','15:30','16:00'],MADRUGADA=['23:30','00:00','00:30','01:00','01:30'];
+const hoursFor=dk=>{const w=new Date(dk+'T12:00').getDay();const h={'Manhã':MANHA};if(w!==0&&w!==6)h['Tarde']=TARDE;h['Madrugada (até 2h do dia seguinte)']=MADRUGADA;return h};
+// =================================
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const key=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const slotKey=(dk,h)=>{if(h>='06:00')return dk+' '+h;const d=new Date(dk+'T12:00');d.setDate(d.getDate()+1);return key(d)+' '+h};
+const DOW=['dom','seg','ter','qua','qui','sex','sáb'];
+const today=new Date();today.setHours(0,0,0,0);
+const days=Array.from({length:10},(_,i)=>{const d=new Date(today);d.setDate(d.getDate()+i+1);return d});
+let remote={ocupados:new Set(),dias:new Set()},selDay=null,selSlot=null,mode='pix',pending=null,order=null;
+if(!AGENDA_URL)$('note').hidden=false;
+document.querySelectorAll('.pr').forEach(e=>e.textContent=brl(PRECO_GIRO));
+$('hubprice').textContent=brl(PRECO_GIRO)+' por giro';
+$('fSrv').insertAdjacentHTML('beforeend',SERVERS.map(s=>`<option>${esc(s)}</option>`).join(''));
+const me=store.get('roleta_me',{});$('fNick').value=me.nick||'';$('fSrv').value=me.srv||'';$('fWa').value=me.wa||'';
+async function sync(){if(!AGENDA_URL)return;try{const r=await fetch(AGENDA_URL);const j=await r.json();remote={ocupados:new Set(j.ocupados||[]),dias:new Set(j.diasFechados||[])};renderDays();renderSlots()}catch(e){}}
+function renderDays(){
+  const open=d=>!remote.dias.has(key(d));if(!selDay||remote.dias.has(selDay))selDay=key(days.find(open)||days[0]);
+  $('fDays').innerHTML=days.map(d=>{const k=key(d);return `<button type="button" data-day="${k}" aria-pressed="${k===selDay}" ${open(d)?'':'disabled'}><small>${DOW[d.getDay()]}</small>${d.getDate()}</button>`}).join('');
+}
+function renderSlots(){
+  $('fSlots').innerHTML=Object.entries(hoursFor(selDay)).map(([per,hs])=>`<p class="per">${per}</p><div class="chips">${hs.map(h=>{const k=slotKey(selDay,h);return `<button type="button" data-slot="${k}" aria-pressed="${k===selSlot}" ${remote.ocupados.has(k)?'disabled':''}>${h}</button>`}).join('')}</div>`).join('');
+}
+$('fDays').onclick=e=>{const b=e.target.closest('[data-day]');if(!b)return;selDay=b.dataset.day;selSlot=null;renderDays();renderSlots()};
+$('fSlots').onclick=e=>{const b=e.target.closest('[data-slot]');if(!b)return;selSlot=b.dataset.slot;renderSlots()};
+const setMode=m=>{mode=m;$('tPix').setAttribute('aria-pressed',m==='pix');$('tVou').setAttribute('aria-pressed',m==='vou');$('fVou').hidden=$('lVou').hidden=m!=='vou';$('next').textContent=m==='vou'?'Usar voucher e girar!':'Continuar para o Pix'};
+$('tPix').onclick=()=>setMode('pix');$('tVou').onclick=()=>setMode('vou');
+const showStep=n=>{$('step1').hidden=n!==1;$('step2').hidden=n!==2;$('sheet').querySelector('.panel').scrollTop=0};
+let busy=false;
+$('spin').onclick=()=>{if(busy)return;$('err').textContent='';$('err2').textContent='';pending=null;setMode(mode);renderDays();renderSlots();showStep(1);$('sheet').hidden=false;sync()};
+const closeSheet=()=>{$('sheet').hidden=true};
+$('close1').onclick=closeSheet;$('back2').onclick=()=>showStep(1);
+function check(){
+  const nick=$('fNick').value.trim(),srv=$('fSrv').value,wa=$('fWa').value.trim();
+  if(mode==='vou'){const v=$('fVou').value.trim().toUpperCase().replace(/\s/g,'');if(!/^PED[A-Z0-9]{5,}$/.test(v))return 'Digite o código do voucher (começa com PED, é o número do seu pedido).';if(store.get('roleta_vouchers',[]).includes(v))return 'Esse voucher já foi usado neste celular.'}
+  if(!nick)return 'Digite seu nick no jogo.';if(!srv)return 'Escolha o servidor.';if(wa.replace(/\D/g,'').length<10)return 'Digite seu WhatsApp com DDD.';if(!selSlot)return 'Escolha o horário da entrega.';
+  return '';
+}
+$('next').onclick=()=>{
+  const e=check();$('err').textContent=e;if(e)return;
+  store.set('roleta_me',{nick:$('fNick').value.trim(),srv:$('fSrv').value,wa:$('fWa').value.trim()});
+  if(mode==='vou')return commit($('err'));
+  const txid='GIRO'+Date.now().toString(36).toUpperCase();pending={txid,it:null};
+  const code=pixPayload(PRECO_GIRO,txid);$('code').textContent=code;
+  try{const q=qrcode(0,'M');q.addData(code);q.make();$('qr').innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true})}catch(x){$('qr').innerHTML='<p style="color:#333;margin:0">Use o copia e cola abaixo.</p>'}
+  $('copy').textContent='Copiar código Pix';showStep(2);
+};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('code').textContent);$('copy').textContent='Código copiado!'}catch(e){const r=document.createRange();r.selectNodeContents($('code'));getSelection().removeAllRanges();getSelection().addRange(r);$('copy').textContent='Selecionado: copie manualmente'}};
+$('paid').onclick=()=>commit($('err2'));
+async function commit(errEl){
+  const vou=mode==='vou'?$('fVou').value.trim().toUpperCase().replace(/\s/g,''):'';
+  if(!pending)pending={txid:'GIRO'+Date.now().toString(36).toUpperCase(),it:null};
+  if(!pending.it)pending.it=draw(); // o resultado é sorteado uma vez e não muda
+  const it=pending.it,T=TIERS[it[4]],[d,h]=selSlot.split(' ');
+  const info={pedido:pending.txid,data:d,hora:h,nick:$('fNick').value.trim(),servidor:$('fSrv').value,whatsapp:$('fWa').value.trim(),hall:true,
+    itens:`ROLETA ${vou?'(voucher '+vou+')':'(Pix '+brl(PRECO_GIRO)+')'}: ${it[1]} [${T.n}]`,total:vou?0:PRECO_GIRO};
+  const btns=[$('next'),$('paid')];btns.forEach(b=>b.disabled=true);errEl.textContent='Registrando seu giro...';
+  let res={ok:true};
+  if(AGENDA_URL){try{const r=await fetch(AGENDA_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(info)});res=await r.json()}catch(x){res={ok:false}}}
+  btns.forEach(b=>b.disabled=false);
+  if(!res.ok){
+    if(res.erro==='ocupado'){remote.ocupados.add(selSlot);selSlot=null;showStep(1);renderSlots();$('err').textContent='Esse horário acabou de ser reservado. Escolha outro.'}
+    else errEl.textContent='Não deu para registrar agora. Verifique a internet e tente de novo.';
+    return;
+  }
+  errEl.textContent='';
+  if(vou){const u=store.get('roleta_vouchers',[]);u.push(vou);store.set('roleta_vouchers',u)}
+  if(vou){$('fVou').value='';setMode('pix');updTix()}
+  const dt=new Date(d+'T12:00');
+  order={...info,vou,quando:`${dt.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})}, às ${h}`};
+  pending=null;closeSheet();spin(it);
+}
+const f=(id,v)=>id+String(v.length).padStart(2,'0')+v;
+const ascii=s=>s.normalize('NFD').replace(/[^\x20-\x7E]/g,'');
+function crc16(s){let c=0xFFFF;for(let i=0;i<s.length;i++){c^=s.charCodeAt(i)<<8;for(let j=0;j<8;j++)c=(c&0x8000)?((c<<1)^0x1021):(c<<1);c&=0xFFFF}return c.toString(16).toUpperCase().padStart(4,'0')}
+function pixPayload(valor,txid){const p=f('00','01')+f('26',f('00','br.gov.bcb.pix')+f('01',PIX.key))+f('52','0000')+f('53','986')+f('54',valor.toFixed(2))+f('58','BR')+f('59',ascii(PIX.name).slice(0,25))+f('60',ascii(PIX.city).slice(0,15))+f('62',f('05',txid))+'6304';return p+crc16(p)}
+
+let pos=0;const hist=[];
+function spin(it){
+  busy=true;$('spin').disabled=true;$('spin').textContent='...';
   const ring=$('ring');ring.classList.remove('dim');
   fill();
   // coloca o item sorteado numa casa da mesma raridade
-  const it=draw();const opts=SLOTS.map((t,i)=>t===it[4]?i:-1).filter(i=>i>=0);const slot=pick(opts);
+  const opts=SLOTS.map((t,i)=>t===it[4]?i:-1).filter(i=>i>=0);const slot=pick(opts);
   shown[slot]=it;const tiles=ring.querySelectorAll('.tile');
   tiles[slot].innerHTML=pic(it)+`<i>${esc(TIERS[it[4]].n.toUpperCase())}</i>`;tiles[slot].title=it[1];
   const N=SLOTS.length;const steps=reduce?((slot-pos+N)%N||N):N*3+((slot-pos+N)%N);
@@ -184,20 +339,27 @@ $('spin').onclick=()=>{
     if(k<steps){const f=k/steps;setTimeout(tick,reduce?20:40+Math.pow(f,3)*420)}
     else setTimeout(()=>land(it,tiles[pos]),350);
   };
+  ring.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});
   tick();
-};
+}
 function land(it,el){
   el.classList.remove('on');el.classList.add('won');$('ring').classList.add('dim');
-  const T=TIERS[it[4]];
+  const T=TIERS[it[4]],o=order;
+  const msg=`Olá! Girei a roleta da LojARK (pedido ${o.pedido}) ${o.vou?'com o voucher '+o.vou:'e paguei '+brl(PRECO_GIRO)+' no Pix'}.\nPrêmio: ${it[1]} (${T.n})\nNick: ${o.nick}\nServidor: ${o.servidor}\nEntrega: ${o.quando}${o.vou?'':'\n(segue o comprovante)'}`;
   setTimeout(()=>{
     $('card').style.setProperty('--tc',T.c);
-    $('card').innerHTML=`<div class="rays"></div><span class="rar">${esc(T.n.toUpperCase())}</span><div class="pic">${pic(it)}</div><h2>${esc(it[1])}</h2><p>Valor na loja: ${brl(it[2])} · chance deste item: ${pct(T.pct/byTier[it[4]].length)}</p><button id="ok">Pegar prêmio</button>`;
-    $('win').hidden=false;$('ok').focus();
+    $('card').innerHTML=`<div class="rays"></div><span class="rar">${esc(T.n.toUpperCase())}</span><div class="pic">${pic(it)}</div><h2>${esc(it[1])}</h2><p>Valor na loja: ${brl(it[2])} · chance deste item: ${pct(T.pct/byTier[it[4]].length)}</p><div class="ord">Pedido <b>${esc(o.pedido)}</b><br>Entrega: ${esc(o.quando)}<br>${o.vou?'Voucher '+esc(o.vou)+': o vendedor confere e entrega.':'O vendedor confere o Pix e entrega no horário.'}</div><a class="go" href="https://wa.me/${OWNER_WA}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${o.vou?'Avisar no WhatsApp':'Enviar comprovante no WhatsApp'}</a><button id="ok">Fechar</button><p style="margin:8px 0 0">WhatsApp do vendedor: +${OWNER_WA}</p>`;
+    $('win').hidden=false;
     $('ok').onclick=()=>{$('win').hidden=true;el.classList.remove('won');$('ring').classList.remove('dim');busy=false;$('spin').disabled=false;$('spin').textContent='GIRAR'};
     hist.unshift(it);if(hist.length>5)hist.pop();
     $('hist').innerHTML=hist.map(h=>`<div style="--tc:${TIERS[h[4]].c}">${pic(h)}<span><em>${esc(TIERS[h[4]].n)}</em>${esc(h[1])}</span></div>`).join('');
   },reduce?100:900);
 }
+renderDays();renderSlots();sync();
+const tixLeft=()=>{const u=store.get('roleta_vouchers',[]);return store.get('roleta_tickets',[]).filter(x=>!u.includes(x))};
+function updTix(){const t=tixLeft();$('hubtix').textContent=t.length?`🎟️ Você tem ${t.length} ${t.length>1?'giros grátis':'giro grátis'}`:'ou use seu voucher';if(t.length&&!$('fVou').value){$('fVou').value=t[0];setMode('vou')}}
+const vq=(location.hash.match(/^#voucher-(PED[A-Z0-9]+)$/i)||[])[1];if(vq){$('fVou').value=vq.toUpperCase();setMode('vou')}
+updTix();
 
 // Tabela
 $('tiers').innerHTML=TIERS.map((T,k)=>{const L=byTier[k];const each=T.pct/L.length;

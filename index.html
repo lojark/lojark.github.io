@@ -45,6 +45,7 @@ header h1{font-size:clamp(22px,3vw,30px);text-transform:uppercase}
 header h1 em{font-style:normal;color:var(--lime)}
 header p{margin:2px 0 0;color:var(--soft);font-size:14px}
 .owner{border-radius:999px;padding:8px 14px;font-size:13px;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--soft);font:inherit}
+.tix{display:inline-flex;align-items:center;gap:6px;border-radius:999px;font-size:13px;font-weight:800;padding:7px 12px;text-decoration:none;color:#fff;background:linear-gradient(90deg,#be123c,#7c3aed);white-space:nowrap;box-shadow:0 0 14px rgba(190,18,60,.45)}.tix b{background:#bef264;color:#142200;border-radius:999px;min-width:22px;padding:0 6px;text-align:center}
 .lang{border-radius:999px;font:inherit;font-size:13px;font-weight:700;padding:7px 12px;cursor:pointer;border:1px solid var(--violet);background:rgba(139,92,246,.15);color:#fff;white-space:nowrap}
 .owner[aria-pressed=true]{background:var(--amber);color:#1a1204;border-color:var(--amber)}
 .hero{margin:0;position:relative;border-bottom:1px solid var(--line)}
@@ -222,6 +223,7 @@ select#cServer{width:100%;font:16px Inter,sans-serif;padding:10px 12px;border-ra
 .gift.g2{border-color:#cbd5e1}.gift.g2 b{color:#e2e8f0}.gift.g3{border-color:#d97706}.gift.g3 b{color:#f0a35e}
 .gift .vch{font-style:normal;font:800 13px Inter,sans-serif;background:var(--lime);color:var(--limeink);border-radius:8px;padding:4px 8px;margin-top:auto}
 .brinde{max-width:560px;margin:0 auto 26px;text-align:center;background:var(--pixbg);border:1px solid var(--pix);border-radius:12px;padding:10px 14px}
+.vchip{display:block;margin:10px 0;padding:10px 12px;border-radius:12px;background:linear-gradient(90deg,#be123c,#7c3aed);color:#fff;text-decoration:none;font-weight:600;font-size:14px;line-height:1.4}.vchip b{font-family:ui-monospace,monospace;letter-spacing:.03em}.vchip span{display:block;font-weight:800;color:#bef264;margin-top:2px}
 .cartgift{color:var(--pix);font-weight:700;font-size:14px;padding:8px 0;border-bottom:1px solid var(--line)}
 .prize{max-width:560px;margin:0 auto 26px;text-align:center;background:linear-gradient(90deg,#f59e0b,#f43f5e);color:#fff;font-weight:800;border-radius:12px;padding:10px 14px}
 .podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:end;max-width:760px;margin:0 auto}
@@ -267,6 +269,7 @@ footer .wrap{padding-block:22px 110px;display:flex;gap:16px;justify-content:spac
 <header><div class="wrap">
   <img src="img/logo.jpg" alt="">
   <div class="t"><h1>Loj<em>ARK</em></h1><p data-en="Dinos, amber, TEK and resources for your server">Dinos, ambers, teks e recursos para o seu servidor</p></div>
+  <a class="tix" id="tixBtn" href="roleta/"></a>
   <button class="lang" id="langBtn" type="button"></button>
   <button class="owner" id="ownerBtn" aria-pressed="false">Modo dono: editar horários</button>
 </div></header>
@@ -364,6 +367,7 @@ const CATS_EN = ['Ambers','100% Genetics (no leveling needed)','AQUATIC 100% Gen
 const DEALS = ['p6','p29','p47','p88','p74','p84','p81','p48','p89','p59'];
 // Banner de destaques (slides que passam sozinhos)
 const HERO = [
+  {en:{tag:'🎰 PRIZE WHEEL',t:'Spin the wheel',em:'for R$ 1.99',d:'Win an item from the store, from amber to the LVL 600 Whale. Every purchase also gives you a free spin.',btn:'Spin now'},tag:'🎰 ROLETA LOJARK',t:'Gire a roleta',em:'por R$ 1,99',d:'Ganhe um item da loja, do amber à Baleia LVL 600. E cada compra dá um giro grátis.',img:['76bd4bb4-c664-4635-a801-d0570825c14e'],btn:'Girar agora',href:'roleta/',g:['#be123c','#3b0764']},
   {en:{tag:'🏆 HALL OF FAME',t:'Be the Top 1',em:'of the month',d:'The biggest buyers of the month win prizes: 1st gets 1 Billion amber + a 40% voucher, 2nd the Whale + 20% and 3rd the TEK Armor + 10%.',btn:'See ranking'},tag:'🏆 HALL DA FAMA',t:'Seja o Top 1',em:'do mês',d:'Quem mais compra no mês ganha prêmio: 1º leva 1 Bilhão de amber + voucher de 40%, 2º a Baleia + 20% e 3º a Armadura TEK + 10%.',img:['hall-rei'],free:1,btn:'Ver ranking',go:'hall',g:['#b45309','#451a03']},
   {en:{tag:'🛒 WANT A STORE LIKE THIS?',t:'Your own store',em:'with Pix',d:'Catalog, delivery schedule and one-click Pix, with no monthly fee. Year-end sale: 30% OFF.',btn:'See plans'},tag:'🛒 QUER UMA LOJA ASSIM?',t:'Tenha sua loja',em:'com Pix',d:'Catálogo, agenda de entrega e Pix com um clique, sem mensalidade. Promoção de final de ano: 30% OFF.',img:['venda'],phone:'venda/img/tela1.webp',btn:'Ver planos',href:'venda/',g:['#15803d','#052e16']},
   {en:{tag:'BEST SELLER',t:'Ambers',em:'from R$ 2.99',d:'Delivered straight to your account, with every skin as a bonus in the bigger packs.',btn:'See ambers'},tag:'MAIS VENDIDO',t:'Ambers',em:'a partir de R$ 2,99',d:'Entrega direto na sua conta, com todas as skins de cortesia nos pacotes maiores.',img:['08eecda7-c39b-480f-beb4-c350a60ed77c'],btn:'Ver ambers',cat:0,g:['#6d28d9','#2e1065']},
@@ -386,6 +390,8 @@ const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const brl = v => v.toLocaleString(LOC(),{style:'currency',currency:'BRL'});
 const DOW = ['dom','seg','ter','qua','qui','sex','sáb'], DOW_EN = ['sun','mon','tue','wed','thu','fri','sat'];
 const store = {get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+// Tickets da roleta: cada compra dá 1 giro grátis (guardado neste celular)
+function renderTix(){const used=store.get('roleta_vouchers',[]);const t=store.get('roleta_tickets',[]).filter(x=>!used.includes(x));const a=$('tixBtn');if(!a)return;a.href=t.length?'roleta/#voucher-'+t[0]:'roleta/';a.innerHTML=t.length?`🎟️ <b>${t.length}</b> ${t.length>1?L('giros grátis','free spins'):L('giro grátis','free spin')}`:`🎰 ${L('Roleta','Prize wheel')}`}
 // Idioma: 'pt' (padrão) ou 'en'. Também aceita ?lang=en no link
 let LANG = (/[?&]lang=en/.test(location.search)||store.get('lang','pt')==='en')?'en':'pt';
 const L = (pt,en) => LANG==='en'?en:pt;
@@ -553,7 +559,7 @@ function nickHint(){
   if(v&&n!==v.replace(/\s+/g,' ')){h.className='nickhint ok';h.innerHTML=L('✓ Você já está no Hall da Fama como <b>'+esc(n)+'</b>. Vamos usar esse nick.','✓ You are already in the Hall of Fame as <b>'+esc(n)+'</b>. We\'ll use that nick.')}
   else{h.className='nickhint';h.innerHTML=L('Escreva <b>exatamente</b> como aparece no servidor. É com esse nick que você recebe a entrega e aparece no Hall da Fama.','Type it <b>exactly</b> as it shows on the server. This is the nick that gets the delivery and shows in the Hall of Fame.')}
 }
-function all(){renderCats();renderGrid();renderDays();renderSlots();renderCart()}
+function all(){renderCats();renderGrid();renderDays();renderSlots();renderCart();renderTix()}
 
 // Pix "copia e cola" no padrão BR Code (EMV) do Banco Central, com CRC16
 const f=(id,v)=>id+String(v.length).padStart(2,'0')+v;
@@ -599,7 +605,9 @@ async function openPay(){
     const msg=`Olá! Fiz o pedido ${txid} e paguei ${tot.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})} no Pix.\n${lista}\nNick: ${nick}\nServidor: ${srv||'-'}\nEntrega: ${quando}${LANG==='en'?'\nIdioma do cliente: inglês':''}\n(segue o comprovante)`;
     $('dlgBody').innerHTML=`<div class="ok"><svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="40" fill="var(--pix)"/><path d="M42 20v24l14 8" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg><h2 style="margin:10px 0 6px">${L('Pedido reservado','Order booked')}</h2><p id="okMsg"></p><p class="why">${L((AGENDA_URL?'O vendedor confere o Pix e confirma sua entrega.':'O vendedor confere o Pix e confirma o horário da entrega pelo WhatsApp.')+' Envie o comprovante pelo WhatsApp para agilizar.','The seller checks the Pix payment and confirms your delivery. Send the receipt on WhatsApp to speed things up.')}</p><div class="btns"><a class="pay" id="wa" style="text-decoration:none" target="_blank" rel="noopener">${L('Enviar comprovante no WhatsApp','Send receipt on WhatsApp')}</a><button class="ghost" id="again">${L('Fazer outro pedido','Place another order')}</button></div><p class="why">${L('WhatsApp do vendedor','Seller\'s WhatsApp')}: +${OWNER_WA}</p></div>`;
     $('okMsg').textContent=L(`Valeu, ${nick}! Entrega ${quando}. Fique online nesse horário.`,`Thanks, ${nick}! Delivery ${quandoEn} (Brasília time). Be online at that time.`);
-    $('wa').href='https://wa.me/'+OWNER_WA+'?text='+encodeURIComponent(msg);
+    {const tk=store.get('roleta_tickets',[]);if(!tk.includes(txid)){tk.push(txid);store.set('roleta_tickets',tk)}renderTix()}
+    $('okMsg').insertAdjacentHTML('afterend',`<a class="vchip" href="roleta/#voucher-${txid}">🎰 ${L('Você ganhou 1 giro grátis na roleta! Seu voucher','You won 1 free spin on the prize wheel! Your voucher')}: <b>${txid}</b><span>${L('Toque para girar','Tap to spin')}</span></a>`);
+    $('wa').href='https://wa.me/'+OWNER_WA+'?text='+encodeURIComponent(msg+`\nVoucher da roleta: ${txid}`);
     $('again').onclick=()=>{Object.keys(cart).forEach(k=>delete cart[k]);selSlot=null;myRes=null;$('dlg').close();all()};
   };
   $('dlg').showModal();
@@ -625,7 +633,7 @@ $('ownerBtn').onclick=()=>{owner=!owner;$('ownerBtn').setAttribute('aria-pressed
 $('cName').oninput=()=>{nickHint();renderCart();store.set('nick',$('cName').value.trim())};
 $('cNickOk').onchange=renderCart;
 {const sv=store.get('nick','');if(sv&&!$('cName').value)$('cName').value=sv}
-renderHero();renderHall();
+renderHero();renderHall();renderTix();
 {const t=$('htrack');let cur=0,deb;const go=d=>{const n=HERO.length;cur=(cur+d+n)%n;t.scrollTo({left:cur*t.clientWidth,behavior:'smooth'})};
 let hold=false,last=Date.now();
 $('hPrev').onclick=()=>{last=Date.now();go(-1)};$('hNext').onclick=()=>{last=Date.now();go(1)};
