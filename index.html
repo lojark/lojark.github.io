@@ -215,6 +215,7 @@ select#cServer{width:100%;font:16px Inter,sans-serif;padding:10px 12px;border-ra
 .hall .wrap{padding-block:36px 40px}
 .hall h2{font-size:clamp(26px,3.6vw,40px);text-transform:uppercase;text-align:center}
 .hall h2 em{font-style:normal;color:var(--amber)}
+.hallart{display:block;width:min(420px,100%);aspect-ratio:704/1100;object-fit:cover;margin:6px auto 16px;border-radius:22px;border:2px solid #f59e0b;box-shadow:0 0 0 4px rgba(245,158,11,.15),0 24px 60px rgba(245,158,11,.3)}
 .hall .sub{color:var(--soft);text-align:center;margin:6px 0 10px}
 .gifts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:760px;margin:0 auto 14px}
 .gift{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;text-align:center;display:flex;flex-direction:column;gap:6px;align-items:center}
@@ -254,8 +255,8 @@ footer .wrap{padding-block:22px 110px;display:flex;gap:16px;justify-content:spac
 #cart .step.fin{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
 .hslide{position:relative;overflow:hidden}
 .hslide .wrap>div{position:relative;z-index:1}
-.hero .hfree{position:absolute;right:max(0px,calc(50% - 640px));top:4%;height:96%;width:auto;max-width:none;z-index:0;pointer-events:none;opacity:.95;filter:drop-shadow(0 0 40px rgba(245,158,11,.35));-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%,#000 88%,transparent 100%),linear-gradient(180deg,#000 70%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 30%,#000 88%,transparent 100%),linear-gradient(180deg,#000 70%,transparent 100%);mask-composite:intersect}
-@media(max-width:640px){.hero .hfree{height:100%;right:-40px;opacity:.7}}
+.hero .hfree{position:absolute;right:max(0px,calc(50% - 680px));top:0;height:100%;width:auto;object-fit:cover;object-position:center 30%;max-width:none;z-index:0;pointer-events:none;opacity:.95;filter:drop-shadow(0 0 40px rgba(245,158,11,.35));-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%,#000 88%,transparent 100%),linear-gradient(180deg,#000 70%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 30%,#000 88%,transparent 100%),linear-gradient(180deg,#000 70%,transparent 100%);mask-composite:intersect}
+@media(max-width:640px){.hero .hfree{width:64%;opacity:.75}}
 .hallpromo{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%),linear-gradient(180deg,#000 85%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%),linear-gradient(180deg,#000 85%,transparent 100%);mask-composite:intersect;display:block;width:min(300px,78%);height:auto;margin:4px auto 10px;filter:drop-shadow(0 12px 30px rgba(245,158,11,.45))}
 .hero a.cta{display:inline-block;text-decoration:none}
 .hero .hphone{position:relative;justify-self:end;width:min(190px,100%);border-radius:26px;padding:6px;background:#000;box-shadow:0 0 0 2px #3f6212,0 24px 60px rgba(163,230,53,.35);transform:rotate(4deg)}
@@ -285,6 +286,7 @@ footer .wrap{padding-block:22px 110px;display:flex;gap:16px;justify-content:spac
 <section class="hall" id="hall"><div class="wrap">
   <h2 data-en="Hall of &lt;em&gt;Fame&lt;/em&gt;">Hall da <em>Fama</em></h2>
   <p class="sub" id="hallSub"></p>
+  <img class="hallart" src="img/hall-dino.webp" alt="Rei montado num dinossauro ao lado do troféu Nº1" loading="lazy">
   <p class="prize" id="hallPrize"></p>
   <div class="gifts" id="hallGifts"></div>
   <p class="brinde" id="hallBrinde"></p>
@@ -367,7 +369,7 @@ const DEALS = ['p6','p29','p47','p88','p74','p84','p81','p48','p89','p59'];
 // Banner de destaques (slides que passam sozinhos)
 const HERO = [
   {en:{tag:'🎰 PRIZE WHEEL',t:'Spin the wheel',em:'for R$ 1.99',d:'Win an item from the store, from amber to the LVL 600 Whale. Every purchase also gives you a free spin.',btn:'Spin now'},tag:'🎰 ROLETA LOJARK',t:'Gire a roleta',em:'por R$ 1,99',d:'Ganhe um item da loja, do amber à Baleia LVL 600. E cada compra dá um giro grátis.',img:['76bd4bb4-c664-4635-a801-d0570825c14e'],btn:'Girar agora',href:'roleta/',g:['#be123c','#3b0764']},
-  {en:{tag:'🏆 HALL OF FAME',t:'Be the Top 1',em:'of the month',d:'The biggest buyers of the month win prizes: 1st gets 1 Billion amber + a 40% voucher, 2nd the Whale + 20% and 3rd the TEK Armor + 10%.',btn:'See ranking'},tag:'🏆 HALL DA FAMA',t:'Seja o Top 1',em:'do mês',d:'Quem mais compra no mês ganha prêmio: 1º leva 1 Bilhão de amber + voucher de 40%, 2º a Baleia + 20% e 3º a Armadura TEK + 10%.',img:['hall-rei'],free:1,btn:'Ver ranking',go:'hall',g:['#b45309','#451a03']},
+  {en:{tag:'🏆 HALL OF FAME',t:'Be the Top 1',em:'of the month',d:'The biggest buyers of the month win prizes: 1st gets 1 Billion amber + a 40% voucher, 2nd the Whale + 20% and 3rd the TEK Armor + 10%.',btn:'See ranking'},tag:'🏆 HALL DA FAMA',t:'Seja o Top 1',em:'do mês',d:'Quem mais compra no mês ganha prêmio: 1º leva 1 Bilhão de amber + voucher de 40%, 2º a Baleia + 20% e 3º a Armadura TEK + 10%.',img:['hall-dino'],free:1,btn:'Ver ranking',go:'hall',g:['#b45309','#451a03']},
   {en:{tag:'BEST SELLER',t:'Ambers',em:'from R$ 2.99',d:'Delivered straight to your account, with every skin as a bonus in the bigger packs.',btn:'See ambers'},tag:'MAIS VENDIDO',t:'Ambers',em:'a partir de R$ 2,99',d:'Entrega direto na sua conta, com todas as skins de cortesia nos pacotes maiores.',img:['08eecda7-c39b-480f-beb4-c350a60ed77c'],btn:'Ver ambers',cat:0,g:['#6d28d9','#2e1065']},
   {en:{tag:'TOP DINO',t:'Griffin',em:'3000% imprint',d:'Customized in the color you choose. Also available as a pair.',btn:'See bugged dinos'},tag:'TOP DINO',t:'Griffin',em:'3000% de imprint',d:'Personalizado, na cor que você escolher. Também em casal.',img:['6e3dbeef-140b-463f-ac8e-b991ef865c99'],btn:'Ver dinos bugados',cat:6,g:['#0e7490','#082f49']},
   {en:{tag:'MOST POPULAR COLORS',t:'Your dino,',em:'your color',d:'Our 100% genetics pairs come in the color you ask for. See some we have already delivered.',btn:'See pairs'},tag:'CORES QUE MAIS SAEM',t:'Seu dino,',em:'sua cor',d:'Os casais de genética 100% vêm na cor que você pedir. Veja alguns que já entregamos.',img:['43ca2f6e-cf80-4e1b-974e-3ee05bba7db4','3b4567cb-1b45-4812-9de7-8cca10171556','6e3dbeef-140b-463f-ac8e-b991ef865c99'],btn:'Ver casais',cat:1,g:['#be185d','#3b0764']},
