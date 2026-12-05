@@ -120,6 +120,32 @@ footer{color:var(--soft);font-size:13px;text-align:center}
 @media(max-width:720px){.game{grid-template-columns:minmax(0,1fr)}.tile i{font-size:7px}}
 @media(prefers-reduced-motion:reduce){.tile.won,.card,.rays{animation:none}}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style id="tema-azul">
+:root{--bg:#0c1620;--bg2:#112030;--card:#13243a;--card2:#1a2e48;--ink:#eaf6ff;--soft:#9fbcd4;--line:#2b4a68;--lime:#7dd3fc;--limeink:#062033}
+body{font-family:Barlow,Inter,system-ui,sans-serif;background-color:var(--bg);background-image:radial-gradient(circle at 20% 10%,rgba(125,211,252,.07),transparent 40%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .55 0 0 0 0 .75 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");background-attachment:fixed}
+h1,h2,.tname,.tpct,.spin,.go,.card .rar,.sim b,.how li::before{font-family:Teko,"Exo 2",sans-serif!important;letter-spacing:.02em}
+h1{font-size:clamp(44px,7vw,64px)}
+h1 b{color:#7dd3fc}
+.top{background:radial-gradient(120% 70% at 50% 45%,#1e4f7a 0,#10233a 55%,var(--bg) 100%)}
+.ring::before{border-color:#2f587a;box-shadow:0 0 60px rgba(56,189,248,.3) inset}
+.tile{border-radius:10px}
+.tile.on{border-color:#7dd3fc;box-shadow:0 0 0 3px #7dd3fc,0 0 28px #7dd3fc}
+.hub{background:radial-gradient(circle at 50% 35%,#1f3a58,#0a1522 75%);border-color:#5fa8d3}
+.spin,.go,.card button#ok{border-radius:8px!important}
+.spin{background:linear-gradient(180deg,#a5e4ff,#5cc3f2);color:#062033;box-shadow:0 5px 0 #1b6f9c,0 0 24px rgba(125,211,252,.4);font-size:clamp(24px,6vw,30px);padding-top:16px}
+.spin:active{box-shadow:0 2px 0 #1b6f9c}
+.go{background:linear-gradient(180deg,#a5e4ff,#5cc3f2);color:#062033;box-shadow:inset 0 -3px 0 rgba(0,0,0,.25),0 3px 0 #1b6f9c;font-size:22px}
+.how li::before{border-color:#7dd3fc;color:#7dd3fc;font-size:18px;line-height:28px}
+.tabs button[aria-pressed=true]{background:#7dd3fc;color:#062033}
+.chips button[aria-pressed=true]{border-color:#7dd3fc;background:#123a55}
+.panel input:focus,.panel select:focus{outline-color:#7dd3fc}
+.note{background:#112030;color:#9fd8f7;border-color:#2f587a}
+.panel,.tier,.prize,.test,.hist div{border-radius:10px}
+.note[hidden],.win[hidden]{display:none!important}
+.tname{font-size:24px}
+.tpct{font-size:28px}
+</style>
 </head>
 <body>
 <section class="band top"><div class="wrap">
