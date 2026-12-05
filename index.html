@@ -279,6 +279,58 @@ footer .wrap{padding-block:22px 110px;display:flex;gap:16px;justify-content:spac
 .hero .hphone .off{position:absolute;top:-12px;left:-18px;background:linear-gradient(90deg,#ef4444,#f97316);color:#fff;font-weight:800;font-size:14px;padding:6px 12px;border-radius:999px;transform:rotate(-8deg);box-shadow:0 8px 20px rgba(0,0,0,.4)}
 @media(max-width:640px){.hero .hphone{width:110px;border-radius:18px;padding:4px}.hero .hphone img{border-radius:14px}.hero .hphone .off{font-size:11px;padding:4px 8px;left:-14px}}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style id="tema-sobrevivencia">
+/* VOICE everyday: a game shop for survival players
+   IDEA a crafting/inventory screen from a survival game: carved stone, wood planks, torchlight, inventory slots
+   PICTURE the product grid drawn as inventory slots with rarity glow
+   COLOUR stone ground #0c1620, slate panels, bronze edges #5fa8d3, torch amber #7dd3fc, craft green #7dd3fc
+   TYPE Teko (display) + Barlow (text)
+   LAYOUT unchanged from the store, only the skin changes */
+:root{--bg:#0c1620;--bg2:#112030;--card:#13243a;--card2:#1a2e48;--ink:#eaf6ff;--soft:#9fbcd4;--line:#2b4a68;--violet:#38bdf8;--violet2:#7dd3fc;--lime:#7dd3fc;--limeink:#062033;--amber:#7dd3fc;--pix:#58c4a8;--pixbg:#16251f;--amberbg:#2e2210}
+body{font-family:Barlow,Inter,system-ui,sans-serif;background-color:var(--bg);background-image:radial-gradient(circle at 20% 10%,rgba(125,211,252,.07),transparent 40%),radial-gradient(circle at 80% 60%,rgba(123,179,66,.05),transparent 45%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .55 0 0 0 0 .75 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");background-attachment:fixed}
+h1,h2,h3,.price,.cathead .ct,.step b,.hero h2{font-family:Teko,"Exo 2",sans-serif!important;letter-spacing:.02em}
+h2,.hero h2{line-height:.95}
+.hero h2{font-size:clamp(40px,6vw,70px)}
+.step h2{font-size:34px}
+.price{font-size:28px!important;color:var(--amber)!important}
+.trust{background:linear-gradient(180deg,#173452,#0f2238);border-bottom:1px solid #2f587a;color:#eaf6ff}
+header{background:repeating-linear-gradient(90deg,#132840 0 120px,#10233a 120px 122px,#152b45 122px 240px,#0f2136 240px 242px);border-bottom:3px solid #2f587a;box-shadow:inset 0 -6px 12px rgba(0,0,0,.4)}
+header img{box-shadow:0 0 0 2px var(--amber)}
+header h1 em{color:var(--amber)}
+.lang{border-color:#5fa8d3;background:rgba(0,0,0,.35)}
+.tix{background:linear-gradient(180deg,#7dd3fc,#38bdf8);box-shadow:0 0 14px rgba(125,211,252,.4)}
+.tix b{background:#eaf6ff;color:#062033}
+.hero{border-bottom:3px solid #2f587a}
+.hero small{background:var(--amber);color:#062033;border-radius:3px;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%);padding-inline:14px}
+.hero .cta,.add,.go,.pay{border-radius:6px!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.25),inset 0 -3px 0 rgba(0,0,0,.35),0 3px 0 #1b6f9c;text-transform:uppercase;font-family:Teko,"Exo 2",sans-serif;font-size:21px!important;letter-spacing:.04em;line-height:1;padding-top:12px!important}
+.add{background:linear-gradient(180deg,#a5e4ff,#5cc3f2)!important;color:#062033!important}
+.add.on{background:linear-gradient(180deg,#7dd3fc,#38bdf8)!important;color:#fff!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.25),inset 0 -3px 0 rgba(0,0,0,.35),0 3px 0 #0e5a85}
+.hero figure{border-radius:8px;box-shadow:0 0 0 3px #5fa8d3,0 0 0 6px #1a2e48,0 24px 60px rgba(125,211,252,.25)}
+.cats{background:rgba(12,22,32,.94);border-bottom:2px solid #2b4a68}
+.cats input{border-radius:6px;background-color:#08111b;border:1px solid #2f587a}
+.chip,.fchip,.fbtn,.ftab{border-radius:6px!important}
+.fbtn{border-color:#5fa8d3;background:rgba(56,189,248,.18)}
+.ftablist{border-radius:8px;background:#08111b}
+/* cartões como espaços de inventário */
+.prod{border-radius:8px;border:2px solid #2b4a68;background:linear-gradient(180deg,#15283f,#0f1e30);box-shadow:inset 0 0 0 1px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.05)}
+.prod .ph{background:radial-gradient(circle at 50% 45%,#1f3a58,#0a1522 75%);border-bottom:2px solid #2b4a68;box-shadow:inset 0 0 24px rgba(0,0,0,.8)}
+.prod .ph img{opacity:.97}
+.prod .tag{border-radius:3px;background:#2f587a;color:#eaf6ff}
+.rar{border-radius:3px}
+.cathead{border-radius:8px;border-left-width:10px;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 6px 16px rgba(0,0,0,.35)}
+.cathead .ct{font-size:clamp(24px,3.6vw,32px)!important;font-weight:600}
+aside{border-radius:10px;border:2px solid #2b4a68;background:linear-gradient(180deg,#132840,#0e1c2d)}
+.step b{background:var(--amber);color:#062033;border-radius:4px;font-size:22px;padding-top:3px}
+.day,.slot{border-radius:6px!important}
+.hall{background:radial-gradient(ellipse at 50% 0,rgba(125,211,252,.16),transparent 60%)}
+.join{border-top:2px solid #2b4a68}
+footer{border-top:3px solid #2f587a;background:#08111b}
+.mobbar{background:linear-gradient(180deg,#132840,#0c1a2a)!important;border-top:2px solid #5fa8d3!important}
+.mobbar button{border-radius:6px!important;background:linear-gradient(180deg,#a5e4ff,#5cc3f2)!important;color:#062033!important;font-family:Teko,"Exo 2",sans-serif;font-size:22px!important;letter-spacing:.04em}
+.hslide{--g1:#1e4f7a!important;--g2:#0c1620!important}
+.hnav button{border-color:#5fa8d3!important;background:rgba(0,0,0,.4)!important}
+</style>
 
 <div class="trust"><div class="wrap"><span data-en="⚡ In-game delivery">⚡ Entrega no jogo</span><span data-en="Instant Pix">Pix na hora</span><span data-en="WhatsApp support">Suporte no WhatsApp</span></div></div>
 <header><div class="wrap">
