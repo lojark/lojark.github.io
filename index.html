@@ -726,11 +726,13 @@ $('cNickOk').onchange=renderCart;
 {const sv=store.get('nick','');if(sv&&!$('cName').value)$('cName').value=sv}
 renderHero();renderHall();renderTix();
 {const t=$('htrack');let cur=0,deb;const go=d=>{const n=HERO.length;cur=(cur+d+n)%n;t.scrollTo({left:cur*t.clientWidth,behavior:'smooth'})};
-let hold=false,last=Date.now();
+let hold=false,last=Date.now(),auto=false;
 $('hPrev').onclick=()=>{last=Date.now();go(-1)};$('hNext').onclick=()=>{last=Date.now();go(1)};
-t.addEventListener('scroll',()=>{last=Date.now();requestAnimationFrame(hdots);clearTimeout(deb);deb=setTimeout(()=>{cur=Math.round(t.scrollLeft/t.clientWidth)},180)},{passive:true});
-['pointerenter','touchstart'].forEach(e=>t.addEventListener(e,()=>hold=true,{passive:true}));['pointerleave','touchend'].forEach(e=>t.addEventListener(e,()=>{hold=false;last=Date.now()},{passive:true}));
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if(!hold&&!document.hidden&&Date.now()-last>5000)go(1)},1000);}
+t.addEventListener('scroll',()=>{if(!auto)last=Date.now();requestAnimationFrame(hdots);clearTimeout(deb);deb=setTimeout(()=>{cur=Math.round(t.scrollLeft/t.clientWidth)},180)},{passive:true});
+// Troca sozinho a cada 5 segundos; pausa só com o mouse em cima (no computador) ou enquanto o dedo arrasta
+t.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hold=true});t.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){hold=false;last=Date.now()}});
+t.addEventListener('touchstart',()=>{hold=true},{passive:true});t.addEventListener('touchend',()=>{hold=false;last=Date.now()},{passive:true});t.addEventListener('touchcancel',()=>{hold=false;last=Date.now()},{passive:true});
+setInterval(()=>{if(!hold&&!document.hidden&&Date.now()-last>=5000){auto=true;last=Date.now();go(1);setTimeout(()=>auto=false,900)}},250);}
 {const t=$('deals'),step=d=>{const w=t.children[0]?t.children[0].offsetWidth+14:240;t.scrollBy({left:d*w,behavior:'smooth'})};
 $('dPrev').onclick=()=>step(-1);$('dNext').onclick=()=>step(1);
 t.addEventListener('scroll',()=>requestAnimationFrame(dotsUpdate),{passive:true});
