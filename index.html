@@ -88,8 +88,10 @@ section{margin-bottom:32px}
 .step b{background:var(--violet);color:#fff;border-radius:8px;width:28px;height:28px;display:grid;place-items:center;font-family:"Exo 2";flex:none}
 .step h2{font-size:26px;text-transform:uppercase}
 .step span{color:var(--soft);font-size:14px}
-.cat h3{font-size:20px;margin:24px 0 12px;text-transform:uppercase;display:flex;align-items:center;gap:10px}
-.cat h3::before{content:"";width:6px;height:22px;border-radius:3px;background:var(--violet)}
+.cathead{margin:28px 0 14px;padding:14px 16px;border-radius:14px;background:linear-gradient(90deg,color-mix(in srgb,var(--kc) 34%,var(--card)),var(--card) 85%);border:1px solid color-mix(in srgb,var(--kc) 60%,transparent);border-left:8px solid var(--kc)}
+.cathead h3{font-size:clamp(20px,3vw,26px);margin:0;text-transform:uppercase;display:flex;align-items:center;gap:10px;line-height:1.15}
+.cathead h3 span{font-size:1.15em}
+.cathead p{margin:6px 0 0;font-size:15px;line-height:1.45;color:var(--ink);font-weight:500}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
 .prod{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,border-color .15s}
 .prod:hover{border-color:var(--violet)}
@@ -396,6 +398,18 @@ let LANG = (/[?&]lang=en/.test(location.search)||store.get('lang','pt')==='en')?
 const L = (pt,en) => LANG==='en'?en:pt;
 const LOC = () => LANG==='en'?'en-US':'pt-BR';
 const tx = (p,k) => (LANG==='en'&&EN_ITEMS[p.id]&&EN_ITEMS[p.id][k])||p[k];
+// Faixa de cada categoria: [cor, ícone, explicação PT, explicação EN]
+const CAT_INFO = [
+  ['#f59e0b','💎','Amber colocado direto na sua conta, via token. Os pacotes "+ Skins" já vêm com todas as skins do jogo.','Amber added straight to your account via token. "+ Skins" packs come with every skin in the game.'],
+  ['#22c55e','🧬','Casal com genética 100%: não precisa upar os 60 níveis. Chega pronto para cruzar, na cor que você pedir.','Pair with 100% genetics: no need to level up the 60 levels. Ready to breed, in the color you ask for.'],
+  ['#0ea5e9','🌊','Casal aquático com genética 100%, sem precisar upar. Para dominar o mar.','Aquatic pair with 100% genetics, no leveling needed. Rule the sea.'],
+  ['#a855f7','⭐','Itens especiais: artefatos, chaves e troféus de masmorra e kibble.','Special items: artifacts, dungeon keys and trophies, and kibble.'],
+  ['#14b8a6','⚙️','Equipamentos e estruturas TEK, e elemento para usar com eles.','TEK gear and structures, plus element to power them.'],
+  ['#94a3b8','📦','Materiais para construir e criar, sem perder tempo farmando.','Materials to build and craft without wasting time farming.'],
+  ['#ec4899','🐞','Dinos especiais que não saem assim no jogo: imprint de 3000%, peso extra, nível alto e cores personalizadas.','Special dinos you cannot get like this in the game: 3000% imprint, extra weight, high level and custom colors.'],
+  ['#ef4444','👑','Chefes do jogo para ter na sua base. Montável: dá para montar. Não montável: só de coleção.','Game bosses for your base. Rideable: you can ride it. Not rideable: collection only.'],
+  ['#eab308','🏰','Peças raras para enfeitar sua base e mostrar seu poder.','Rare pieces to decorate your base and show your power.']
+];
 const catName = i => LANG==='en'?CATS_EN[i]:CATS[i];
 const rl = r => LANG==='en'&&r.en?{label:r.en[0],hint:r.en[1]}:r;
 const ORD = n => LANG==='en'?n+(['th','st','nd','rd'][n]||'th'):n+'º';
@@ -517,7 +531,7 @@ function renderGrid(){
     if(selCat>=0&&selCat!==i) return '';
     const list=P.filter(p=>p.c===i&&fpass(p)&&match(p,t));
     shown+=list.length;
-    return list.length?`<div class="cat"><h3>${esc(catName(i))}</h3><div class="grid">${list.map(card).join('')}</div></div>`:'';
+    return list.length?`<div class="cat"><div class="cathead" style="--kc:${CAT_INFO[i]?CAT_INFO[i][0]:'#8b5cf6'}"><h3>${CAT_INFO[i]?`<span>${CAT_INFO[i][1]}</span>`:''}${esc(catName(i))}</h3>${CAT_INFO[i]?`<p>${esc(L(CAT_INFO[i][2],CAT_INFO[i][3]))}</p>`:''}</div><div class="grid">${list.map(card).join('')}</div></div>`:'';
   }).join('') || `<p class="none">${L('Nenhum item encontrado.','No items found.')}</p>`;
   $('count').textContent = `${shown} ${shown===1?'item':L('itens','items')}`+(selF?` · ${flabel(selF)}`:'');
 }
