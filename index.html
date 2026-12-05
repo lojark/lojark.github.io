@@ -342,10 +342,14 @@ footer{border-top:3px solid #2f587a;background:#08111b}
 .prod .row{gap:4px;margin-top:4px}
 .prod .price{font-size:15px!important}
 .prod .add{font-size:12px!important;min-height:30px;padding:6px 2px!important;letter-spacing:0;white-space:normal;line-height:1}
-.back .bh img{width:30px;height:30px}
-.back h4{font-size:11px}
-.back .full{font-size:10.5px}
-.back .uso{font-size:10px}
+.back .in{height:100%;display:flex;flex-direction:column;gap:4px;padding:5px!important}
+.back .bh{flex-direction:column;align-items:stretch;gap:4px}
+.back .bh img{width:100%;height:auto;aspect-ratio:2/1;border-radius:5px}
+.back .bh h4{font-size:11px;line-height:1.2;min-height:0;-webkit-line-clamp:2}
+.back .rar2{font-size:8px;padding:1px 5px;margin-top:2px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.back .uso{display:none!important}
+.back .full{font-size:10px;line-height:1.35;color:var(--soft);flex:1;min-height:0;overflow:auto;padding-right:0}
+.back .full .real{display:none}
 }
 </style>
 
