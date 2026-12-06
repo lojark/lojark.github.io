@@ -633,13 +633,13 @@ function renderGrid(){
   const t=q.trim().toLowerCase();
   let shown=0;
   if(selCat===-2){
-    const list=P.filter(p=>rarity(p)&&rarity(p).min>=9.99&&fpass(p)&&match(p,t)).sort((a,b)=>b.p-a.p);
+    const list=P.filter(p=>rarity(p)&&rarity(p).min>=9.99&&fpass(p)&&match(p,t)).sort((a,b)=>a.p-b.p);
     $('catalog').innerHTML=list.length?`<div class="cat"><h3>${L('Os mais raros da loja','The rarest in the store')}</h3><div class="grid">${list.map(card).join('')}</div></div>`:`<p class="none">${L('Nenhum item encontrado.','No items found.')}</p>`;
     $('count').textContent=`${list.length} ${L('itens','items')}`;return;
   }
   $('catalog').innerHTML = CATS.map((c,i)=>{
     if(selCat>=0&&selCat!==i) return '';
-    const list=P.filter(p=>p.c===i&&fpass(p)&&match(p,t));
+    const list=P.filter(p=>p.c===i&&fpass(p)&&match(p,t)).sort((a,b)=>a.p-b.p); // do mais barato pro mais caro
     shown+=list.length;
     const open=openCats.has(i)||selCat===i||!!t||!!selF;
     return list.length?`<div class="cat"><button type="button" class="cathead" data-acc="${i}" aria-expanded="${open}" style="--kc:${CAT_INFO[i]?CAT_INFO[i][0]:'#8b5cf6'}"><span class="ct">${CAT_INFO[i]?`<span>${CAT_INFO[i][1]}</span>`:''}${esc(catName(i))}</span><span class="cn">${list.length} ${list.length===1?'item':L('itens','items')} <i aria-hidden="true">▾</i></span>${CAT_INFO[i]?`<span class="cd">${esc(L(CAT_INFO[i][2],CAT_INFO[i][3]))}</span>`:''}</button>${open?`<div class="grid">${list.map(card).join('')}</div>`:''}</div>`:'';
