@@ -193,11 +193,11 @@ h1 b{color:#7dd3fc}
     <div class="spinbar">
       <button class="spin" id="spin"><span>GIRAR</span><em id="hubprice">R$ 1,99</em></button>
       <label class="skip"><input type="checkbox" id="skip"> Pular animação</label>
-      <small id="hubtix">ou use seu voucher</small>
+      <small id="hubtix">ou use seu ticket</small>
     </div></div>
     <div class="side">
       <ol class="how">
-        <li><span><b>Pague <span class="pr">R$ 1,99</span> no Pix</b> ou use o voucher que vem em cada compra da loja.</span></li>
+        <li><span><b>Pague <span class="pr">R$ 1,99</span> no Pix</b> ou use o ticket que vem em cada compra da loja.</span></li>
         <li><span><b>Gire a roleta</b> e veja o prêmio na hora.</span></li>
         <li><span><b>Receba no jogo</b> no dia e horário que você escolher.</span></li>
       </ol>
@@ -219,9 +219,9 @@ h1 b{color:#7dd3fc}
       <h2 id="shTitle">Antes de girar</h2>
       <div class="tabs" role="tablist">
         <button type="button" id="tPix" aria-pressed="true">Pagar <span class="pr">R$ 1,99</span></button>
-        <button type="button" id="tVou" aria-pressed="false">Tenho voucher</button>
+        <button type="button" id="tVou" aria-pressed="false">Tenho ticket</button>
       </div>
-      <label for="fVou" id="lVou" hidden>Código do voucher (o número do seu pedido na loja)</label>
+      <label for="fVou" id="lVou" hidden>Código do ticket (o número do seu pedido na loja)</label>
       <input id="fVou" hidden placeholder="Ex.: PEDM9X2K4QZ" autocapitalize="characters" autocomplete="off">
       <label for="fNick">Seu nick no jogo</label>
       <input id="fNick" autocomplete="nickname" maxlength="40">
@@ -345,7 +345,7 @@ function renderSlots(){
 }
 $('fDays').onclick=e=>{const b=e.target.closest('[data-day]');if(!b)return;selDay=b.dataset.day;selSlot=null;renderDays();renderSlots()};
 $('fSlots').onclick=e=>{const b=e.target.closest('[data-slot]');if(!b)return;selSlot=b.dataset.slot;renderSlots()};
-const setMode=m=>{mode=m;$('tPix').setAttribute('aria-pressed',m==='pix');$('tVou').setAttribute('aria-pressed',m==='vou');$('fVou').hidden=$('lVou').hidden=m!=='vou';$('next').textContent=m==='vou'?'Usar voucher e girar!':'Continuar para o Pix'};
+const setMode=m=>{mode=m;$('tPix').setAttribute('aria-pressed',m==='pix');$('tVou').setAttribute('aria-pressed',m==='vou');$('fVou').hidden=$('lVou').hidden=m!=='vou';$('next').textContent=m==='vou'?'Usar ticket e girar!':'Continuar para o Pix'};
 $('tPix').onclick=()=>setMode('pix');$('tVou').onclick=()=>setMode('vou');
 const showStep=n=>{$('step1').hidden=n!==1;$('step2').hidden=n!==2;$('sheet').querySelector('.panel').scrollTop=0};
 let busy=false;
@@ -354,7 +354,7 @@ const closeSheet=()=>{$('sheet').hidden=true};
 $('close1').onclick=closeSheet;$('back2').onclick=()=>showStep(1);
 function check(){
   const nick=$('fNick').value.trim(),srv=$('fSrv').value,wa=$('fWa').value.trim();
-  if(mode==='vou'){const v=$('fVou').value.trim().toUpperCase().replace(/\s/g,'');if(!/^PED[A-Z0-9]{5,}$/.test(v))return 'Digite o código do voucher (começa com PED, é o número do seu pedido).';if(store.get('roleta_vouchers',[]).includes(v))return 'Esse voucher já foi usado neste celular.'}
+  if(mode==='vou'){const v=$('fVou').value.trim().toUpperCase().replace(/\s/g,'');if(!/^PED[A-Z0-9]{5,}$/.test(v))return 'Digite o código do ticket (começa com PED, é o número do seu pedido).';if(store.get('roleta_vouchers',[]).includes(v))return 'Esse ticket já foi usado neste celular.'}
   if(!nick)return 'Digite seu nick no jogo.';if(!srv)return 'Escolha o servidor.';if(wa.replace(/\D/g,'').length<10)return 'Digite seu WhatsApp com DDD.';if(!selSlot)return 'Escolha o horário da entrega.';
   return '';
 }
@@ -375,7 +375,7 @@ async function commit(errEl){
   if(!pending.it)pending.it=draw(); // o resultado é sorteado uma vez e não muda
   const it=pending.it,T=TIERS[it[4]],[d,h]=selSlot.split(' ');
   const info={pedido:pending.txid,data:d,hora:h,nick:$('fNick').value.trim(),servidor:$('fSrv').value,whatsapp:$('fWa').value.trim(),hall:true,
-    itens:`ROLETA ${R.nome.toUpperCase()} ${vou?'(voucher '+vou+')':'(Pix '+brl(PRECO_GIRO)+')'}: ${it[1]} [${T.n}]`,total:vou?0:PRECO_GIRO};
+    itens:`ROLETA ${R.nome.toUpperCase()} ${vou?'(ticket '+vou+')':'(Pix '+brl(PRECO_GIRO)+')'}: ${it[1]} [${T.n}]`,total:vou?0:PRECO_GIRO};
   const btns=[$('next'),$('paid')];btns.forEach(b=>b.disabled=true);errEl.textContent='Registrando seu giro...';
   let res={ok:true};
   if(AGENDA_URL){try{const r=await fetch(AGENDA_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(info)});res=await r.json()}catch(x){res={ok:false}}}
@@ -420,10 +420,10 @@ function spin(it){
 function land(it,el){
   el.classList.remove('on');el.classList.add('won');$('ring').classList.add('dim');
   const T=TIERS[it[4]],o=order;
-  const msg=`Olá! Girei a roleta de ${R.nome} da LojARK (pedido ${o.pedido}) ${o.vou?'com o voucher '+o.vou:'e paguei '+brl(PRECO_GIRO)+' no Pix'}.\nPrêmio: ${it[1]} (${T.n})\nNick: ${o.nick}\nServidor: ${o.servidor}\nEntrega: ${o.quando}${o.vou?'':'\n(segue o comprovante)'}`;
+  const msg=`Olá! Girei a roleta de ${R.nome} da LojARK (pedido ${o.pedido}) ${o.vou?'com o ticket '+o.vou:'e paguei '+brl(PRECO_GIRO)+' no Pix'}.\nPrêmio: ${it[1]} (${T.n})\nNick: ${o.nick}\nServidor: ${o.servidor}\nEntrega: ${o.quando}${o.vou?'':'\n(segue o comprovante)'}`;
   setTimeout(()=>{
     $('card').style.setProperty('--tc',T.c);
-    $('card').innerHTML=`<div class="rays"></div><span class="rar">${esc(T.n.toUpperCase())}</span><div class="pic">${pic(it)}</div><h2>${esc(it[1])}</h2><p>Valor na loja: ${brl(it[2])} · chance deste item: ${pct(T.pct/byTier[it[4]].length)}</p><div class="ord">Pedido <b>${esc(o.pedido)}</b><br>Entrega: ${esc(o.quando)}<br>${o.vou?'Voucher '+esc(o.vou)+': o vendedor confere e entrega.':'O vendedor confere o Pix e entrega no horário.'}</div><a class="go" href="https://wa.me/${OWNER_WA}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${o.vou?'Avisar no WhatsApp':'Enviar comprovante no WhatsApp'}</a><button id="ok">Fechar</button><p style="margin:8px 0 0">WhatsApp do vendedor: +${OWNER_WA}</p>`;
+    $('card').innerHTML=`<div class="rays"></div><span class="rar">${esc(T.n.toUpperCase())}</span><div class="pic">${pic(it)}</div><h2>${esc(it[1])}</h2><p>Valor na loja: ${brl(it[2])} · chance deste item: ${pct(T.pct/byTier[it[4]].length)}</p><div class="ord">Pedido <b>${esc(o.pedido)}</b><br>Entrega: ${esc(o.quando)}<br>${o.vou?'Ticket '+esc(o.vou)+': o vendedor confere e entrega.':'O vendedor confere o Pix e entrega no horário.'}</div><a class="go" href="https://wa.me/${OWNER_WA}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${o.vou?'Avisar no WhatsApp':'Enviar comprovante no WhatsApp'}</a><button id="ok">Fechar</button><p style="margin:8px 0 0">WhatsApp do vendedor: +${OWNER_WA}</p>`;
     $('win').hidden=false;
     $('ok').onclick=()=>{$('win').hidden=true;el.classList.remove('won');$('ring').classList.remove('dim');busy=false;$('spin').disabled=false;$('spin').firstChild.textContent='GIRAR'};
     hist.unshift(it);if(hist.length>5)hist.pop();
@@ -432,7 +432,7 @@ function land(it,el){
 }
 renderDays();renderSlots();sync();
 const tixLeft=()=>{const u=store.get('roleta_vouchers',[]);return store.get('roleta_tickets',[]).filter(x=>!u.includes(x))};
-function updTix(){const t=tixLeft();$('hubtix').textContent=t.length?`🎟️ Você tem ${t.length} ${t.length>1?'giros grátis':'giro grátis'}`:'ou use seu voucher';if(t.length&&!$('fVou').value){$('fVou').value=t[0];setMode('vou')}}
+function updTix(){const t=tixLeft();$('hubtix').textContent=t.length?`🎟️ Você tem ${t.length} ${t.length>1?'giros grátis':'giro grátis'}`:'ou use seu ticket';if(t.length&&!$('fVou').value){$('fVou').value=t[0];setMode('vou')}}
 const vq=(location.hash.match(/^#voucher-(PED[A-Z0-9]+)$/i)||[])[1];if(vq){$('fVou').value=vq.toUpperCase();setMode('vou')}
 updTix();
 
