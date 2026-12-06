@@ -231,6 +231,10 @@ select#cServer{width:100%;font:16px Inter,sans-serif;padding:10px 12px;border-ra
 .hall .wrap{padding-block:36px 40px}
 .hall h2{font-size:clamp(26px,3.6vw,40px);text-transform:uppercase;text-align:center}
 .hall h2 em{font-style:normal;color:var(--amber)}
+[hidden]{display:none!important}
+.hsoon{display:grid;gap:6px;justify-items:center;text-align:center;max-width:460px;margin:14px auto 0;padding:22px 20px;border-radius:18px;border:1.5px dashed var(--amber);background:rgba(255,180,58,.08)}
+.hsoon b{font-family:"Exo 2";font-size:clamp(26px,4vw,36px);text-transform:uppercase;color:var(--amber)}
+.hsoon span{color:var(--soft)}
 .hall .sub{color:var(--soft);text-align:center;margin:6px 0 10px}
 .gifts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:760px;margin:0 auto 14px}
 .gift{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;text-align:center;display:flex;flex-direction:column;gap:6px;align-items:center}
@@ -469,7 +473,7 @@ const DEALS = ['p6','p29','p47','p88','p74','p84','p81','p48','p89','p59'];
 // Banner de destaques (slides que passam sozinhos)
 const HERO = [
   {en:{tag:'🎰 3 PRIZE WHEELS',t:'Spin the wheel',em:'from R$ 1.99',d:'Resources R$ 1.99, Amber R$ 2.99 and Dinos R$ 3.99. Every purchase gives you a free spin.',btn:'Spin now'},tag:'🎰 3 ROLETAS LOJARK',t:'Gire a roleta',em:'desde R$ 1,99',d:'Recursos R$ 1,99, Âmbar R$ 2,99 e Dinos R$ 3,99. Cada compra dá um giro grátis.',img:['roleta-rei'],free:1,btn:'Girar agora',href:'roleta/',g:['#be123c','#3b0764']},
-  {en:{tag:'🏆 HALL OF FAME',t:'Be the Top 1',em:'of the month',d:'The biggest buyers of the month win prizes: 1st gets 1 Billion amber + a 40% voucher, 2nd the Whale + 20% and 3rd the TEK Armor + 10%.',btn:'See ranking'},tag:'🏆 HALL DA FAMA',t:'Seja o Top 1',em:'do mês',d:'Quem mais compra no mês ganha prêmio: 1º leva 1 Bilhão de amber + voucher de 40%, 2º a Baleia + 20% e 3º a Armadura TEK + 10%.',img:['hall-rei-paisagem'],mob:'hall-rei-celular',free:1,wide:1,btn:'Ver ranking',go:'hall',g:['#b45309','#451a03']},
+  {en:{tag:'🏆 HALL OF FAME',t:'Hall of Fame',em:'coming soon',d:'A monthly ranking with prizes for the biggest buyers is on the way. Stay tuned!',btn:'Learn more'},tag:'🏆 HALL DA FAMA',t:'Hall da Fama',em:'em breve',d:'Um ranking mensal com prêmios para quem mais compra está chegando. Fique de olho!',img:['hall-rei-paisagem'],mob:'hall-rei-celular',free:1,wide:1,btn:'Saiba mais',go:'hall',g:['#b45309','#451a03']},
   {en:{tag:'BEST SELLER',t:'Ambers',em:'from R$ 2.99',d:'Delivered straight to your account, with every skin as a bonus in the bigger packs.',btn:'See ambers'},tag:'MAIS VENDIDO',t:'Ambers',em:'a partir de R$ 2,99',d:'Entrega direto na sua conta, com todas as skins de cortesia nos pacotes maiores.',img:['08eecda7-c39b-480f-beb4-c350a60ed77c'],btn:'Ver ambers',cat:0,g:['#6d28d9','#2e1065']},
   {en:{tag:'TOP DINO',t:'Griffin',em:'3000% imprint',d:'Customized in the color you choose. Also available as a pair.',btn:'See bugged dinos'},tag:'TOP DINO',t:'Griffin',em:'3000% de imprint',d:'Personalizado, na cor que você escolher. Também em casal.',img:['6e3dbeef-140b-463f-ac8e-b991ef865c99'],btn:'Ver dinos bugados',cat:6,g:['#0e7490','#082f49']},
   {en:{tag:'MOST POPULAR COLORS',t:'Your dino,',em:'your color',d:'Our 100% genetics pairs come in the color you ask for. See some we have already delivered.',btn:'See pairs'},tag:'CORES QUE MAIS SAEM',t:'Seu dino,',em:'sua cor',d:'Os casais de genética 100% vêm na cor que você pedir. Veja alguns que já entregamos.',img:['43ca2f6e-cf80-4e1b-974e-3ee05bba7db4','3b4567cb-1b45-4812-9de7-8cca10171556','6e3dbeef-140b-463f-ac8e-b991ef865c99'],btn:'Ver casais',cat:1,g:['#be185d','#3b0764']},
@@ -600,7 +604,15 @@ const HALL_PREMIOS = ['p5','p88','p74'];
 const HALL_VOUCHERS = [40,20,10];
 // Brinde que TODO cliente ganha em qualquer compra
 const BRINDE = 'p102';
+// Hall da Fama em breve: true = esconde ranking e prêmios e mostra só o aviso. false = volta tudo
+const HALL_EM_BREVE = true;
 function renderHall(){
+  if(HALL_EM_BREVE){
+    $('hallSub').textContent=L('Um ranking mensal com prêmios para quem mais compra na loja está chegando.','A monthly ranking with prizes for the biggest buyers in the store is on the way.');
+    ['hallPrize','hallGifts','hallBrinde'].forEach(id=>$(id).hidden=true);
+    $('hallBody').innerHTML=`<div class="hsoon"><b>⏳ ${L('Em breve','Coming soon')}</b><span>${L('Fique de olho! Logo mais você vai poder disputar o Top 1 do mês.','Stay tuned! Soon you will be able to compete for Top 1 of the month.')}</span></div>`;
+    return;
+  }
   const now=new Date(),fim=new Date(now.getFullYear(),now.getMonth()+1,1),dias=Math.ceil((fim-now)/864e5);
   const mes=now.toLocaleDateString(LOC(),{month:'long'});
   $('hallSub').textContent=L(`Ranking de ${mes}: quem mais compra no mês. Termina em ${dias} ${dias===1?'dia':'dias'} e zera no dia 1º.`,`${mes} ranking: the biggest buyers of the month. Ends in ${dias} ${dias===1?'day':'days'} and resets on the 1st.`);
