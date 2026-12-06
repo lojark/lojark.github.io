@@ -152,6 +152,8 @@ h1 b{color:#7dd3fc}
 .tpct{font-size:28px}
 </style>
 <style id="tabuleiro">
+.qty{position:absolute;top:5%;right:6%;z-index:2;background:#fbbf24;color:#1f1300;font:800 clamp(10px,2.8vw,13px)/1 Inter,sans-serif;padding:3px 6px;border-radius:5px;box-shadow:0 2px 6px #000a}
+.hub .qty{top:14%;right:8%;font-size:clamp(13px,3.6vw,18px);padding:4px 9px}
 .game{align-items:start}
 .board{max-width:520px;margin:0 auto;width:100%}
 .ring{aspect-ratio:1;padding:0;border-radius:14px;background:linear-gradient(160deg,#16324d,#0a1726);border:3px solid #4fb3e8;box-shadow:0 0 0 2px #0a1726,0 0 34px rgba(56,189,248,.45),inset 0 0 40px rgba(0,0,0,.5);margin-top:40px}
@@ -312,6 +314,8 @@ const pk=()=>'roleta_pity_'+RK;
 const rollUp=()=>{const top=Math.max(1,TIERS.length-2),tot=TIERS.slice(1,top+1).reduce((s,T)=>s+T.pct,0);let r=rnd()*tot,t=1;for(;t<top;t++){if(r<TIERS[t].pct)break;r-=TIERS[t].pct}return t};
 const roll=min=>{const tot=TIERS.slice(min).reduce((s,T)=>s+T.pct,0);let r=rnd()*tot,t=min;for(;t<TIERS.length-1;t++){if(r<TIERS[t].pct)break;r-=TIERS[t].pct}return t};
 // Não repete prêmio dentro da raridade sorteada
+// quantidade do prêmio (ex.: 10K) em destaque na caixa
+const qb=it=>{const m=/^(\d+K)\b/i.exec(it[1]);return m?`<b class="qty">${m[1].toUpperCase()}</b>`:''};
 const pickNew=(t,ex)=>{const L=byTier[t].filter(x=>!ex.has(x[0]));return pick(L.length?L:byTier[t])}; // se já ganhou todos da raridade, repete um dela (nunca sobe de raridade)
 function drawMany(n){let pc=store.get(pk(),0);const its=[],ex=new Set(store.get('roleta_won',[]));for(let i=0;i<n;i++){if(ITEMS.every(x=>ex.has(x[0])))ITEMS.forEach(x=>ex.delete(x[0])); // ganhou tudo: recomeça
   const f=pc>=PITY-1,it=pickNew(f?rollUp():roll(0),ex);ex.add(it[0]);pc=it[4]>=1?0:pc+1;its.push(it)}return {its,pc,ex:[...ex]}}
@@ -328,13 +332,13 @@ function fill(){
     const it=pick(tries.find(L=>L.length));taken.add(it[0]);return it});
   $('ring').querySelectorAll('.tile').forEach(e=>e.remove());
   $('ring').insertAdjacentHTML('beforeend',shown.map((it,i)=>{const [rw,cl]=CELL[i];const x=cl*25+12.5,y=rw*25+12.5;const T=TIERS[it[4]];
-    return `<div class="tile" style="left:${x}%;top:${y}%;--tc:${T.c}" title="${esc(it[1])}">${pic(it)}<i>${esc(T.n.toUpperCase())}</i></div>`}).join(''));
+    return `<div class="tile" style="left:${x}%;top:${y}%;--tc:${T.c}" title="${esc(it[1])}">${pic(it)}${qb(it)}<i>${esc(T.n.toUpperCase())}</i></div>`}).join(''));
 }
 function applyR(k){
 RK=k;R=ROLETAS[k];SLOTS=R.slots||SLOTS0;ITEMS=R.items;TIERS=R.tiers;PRECO_GIRO=R.preco;byTier=TIERS.map((_,t)=>ITEMS.filter(x=>x[4]===t));
 fill();
 {const won=store.get('roleta_won',[]),tl=byTier[TIERS.length-1].slice().sort((a,b)=>b[2]-a[2]),top=tl.find(x=>!won.includes(x[0]))||tl[0],T=TIERS[TIERS.length-1];
-$('hub').style.setProperty('--tc',T.c);$('hub').innerHTML=`${pic(top)}<span class="hl">PRÊMIO MÁXIMO</span><span class="hn">${esc(top[1])}</span><span class="hi">? Mais info</span>`;
+$('hub').style.setProperty('--tc',T.c);$('hub').innerHTML=`${pic(top)}${qb(top)}<span class="hl">PRÊMIO MÁXIMO</span><span class="hn">${esc(top[1])}</span><span class="hi">? Mais info</span>`;
 $('plate').textContent='ROLETA '+R.nome.toUpperCase();}
 $('rtabs').innerHTML=Object.entries(ROLETAS).map(([k,v])=>`<button type="button" data-r="${k}" aria-current="${k===RK}"><span>${v.ic}</span>${esc(v.nome)}</button>`).join('');$('rdesc').textContent=R.ic+' '+R.desc+' '+TIERS.map(T=>T.n).join(', ')+'.';document.title='Roleta '+R.nome+' · LojARK';
 $('legend').innerHTML=TIERS.map(T=>`<span style="--tc:${T.c}">${esc(T.n)} ${pct(T.pct)}</span>`).join('');
@@ -437,7 +441,7 @@ function spin(it){
   // coloca o item sorteado numa casa da mesma raridade
   const opts=SLOTS.map((t,i)=>t===it[4]?i:-1).filter(i=>i>=0);const slot=pick(opts);
   shown[slot]=it;const tiles=ring.querySelectorAll('.tile');
-  tiles[slot].innerHTML=pic(it)+`<i>${esc(TIERS[it[4]].n.toUpperCase())}</i>`;tiles[slot].title=it[1];
+  tiles[slot].innerHTML=pic(it)+qb(it)+`<i>${esc(TIERS[it[4]].n.toUpperCase())}</i>`;tiles[slot].title=it[1];
   const N=SLOTS.length;const steps=fast?((slot-pos+N)%N||N):N*3+((slot-pos+N)%N);
   let k=0;
   const tick=()=>{
