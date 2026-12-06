@@ -482,7 +482,9 @@ const RARITY = [
   {min:9.99,cls:'r-epic',label:'◆ ÉPICO',hint:'Escolha premium, acima da média.',en:['◆ EPIC','Premium pick, above average.']},
   {min:7.99,cls:'r-rare',label:'RARO',hint:'',en:['RARE','']}
 ];
-const rarity = p => RARITY.find(r=>p.p>=r.min);
+// Raridade definida pelo dono (vale mais que o preço). null = normal, sem selo
+const RAR_FIX = {p24:null,p17:null,p44:null,p38:null,p14:null, p28:'r-rare',p46:'r-rare',p41:'r-rare',p22:'r-rare',p30:'r-rare', p34:'r-leg',p48:'r-leg',p47:'r-leg',p56:'r-leg',p29:'r-leg'};
+const rarity = p => p.id in RAR_FIX ? (RAR_FIX[p.id]?RARITY.find(r=>r.cls===RAR_FIX[p.id]):undefined) : RARITY.find(r=>p.p>=r.min);
 const TAGS = ['Ambers','100% genética','Aquático','Premium','Tek','Recursos','Bugado','Boss','Decoração'];
 const TAGS_EN = ['Ambers','100% genetics','Aquatic','Premium','Tek','Resources','Bugged','Boss','Decoration'];
 
