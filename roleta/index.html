@@ -306,19 +306,25 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 // Sorteio: raridade pela chance, depois item da raridade
 const draw=()=>{let r=rnd()*100,t=0;for(;t<TIERS.length-1;t++){if(r<TIERS[t].pct)break;r-=TIERS[t].pct}return pick(byTier[t])};
 
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const pk=()=>'roleta_pity_'+RK;
 const roll=min=>{const tot=TIERS.slice(min).reduce((s,T)=>s+T.pct,0);let r=rnd()*tot,t=min;for(;t<TIERS.length-1;t++){if(r<TIERS[t].pct)break;r-=TIERS[t].pct}return t};
 // Não repete prêmio: tira os itens que o cliente já ganhou; se a raridade acabou, usa a mais próxima
 const pickNew=(t,ex,min)=>{const order=[t];for(let k=t-1;k>=min;k--)order.push(k);for(let k=t+1;k<TIERS.length;k++)order.push(k);
   for(const k of order){const L=byTier[k].filter(x=>!ex.has(x[0]));if(L.length)return pick(L)}return pick(byTier[t])};
-function drawMany(n){let pc=store.get(pk(),0);const its=[],ex=new Set(store.get('roleta_won',[]));for(let i=0;i<n;i++){const f=pc>=PITY-1,it=pickNew(roll(f?1:0),ex,f?1:0);ex.add(it[0]);pc=it[4]>=1?0:pc+1;its.push(it)}return {its,pc}}
+function drawMany(n){let pc=store.get(pk(),0);const its=[],ex=new Set(store.get('roleta_won',[]));for(let i=0;i<n;i++){if(ITEMS.every(x=>ex.has(x[0])))ITEMS.forEach(x=>ex.delete(x[0])); // ganhou tudo: recomeça
+  const f=pc>=PITY-1,it=pickNew(roll(f?1:0),ex,f?1:0);ex.add(it[0]);pc=it[4]>=1?0:pc+1;its.push(it)}return {its,pc,ex:[...ex]}}
 const packPrice=n=>(PACKS.find(x=>x.n===n)||PACKS[0]).v;
 // Monta o tabuleiro: 12 caixas em volta (sentido horário a partir do canto de cima)
 const CELL=[[0,0],[0,1],[0,2],[0,3],[1,3],[2,3],[3,3],[3,2],[3,1],[3,0],[2,0],[1,0]];
 let shown=[];
 function fill(){
   const used=new Set();
-  shown=SLOTS.map(t=>{let it,n=0;do{it=pick(byTier[t]);n++}while(used.has(it[0])&&n<20);used.add(it[0]);return it});
+  // itens que o cliente já ganhou saem do tabuleiro e entram outros no lugar
+  const won=store.get('roleta_won',[]);ITEMS.every(x=>won.includes(x[0]))||won.forEach(id=>used.add(id));
+  const free=ITEMS.filter(x=>!used.has(x[0])),pool=free.length?free:ITEMS,taken=new Set();
+  shown=SLOTS.map(t=>{const tries=[pool.filter(x=>x[4]===t&&!taken.has(x[0])),pool.filter(x=>!taken.has(x[0])),pool.filter(x=>x[4]===t),pool];
+    const it=pick(tries.find(L=>L.length));taken.add(it[0]);return it});
   $('ring').querySelectorAll('.tile').forEach(e=>e.remove());
   $('ring').insertAdjacentHTML('beforeend',shown.map((it,i)=>{const [rw,cl]=CELL[i];const x=cl*25+12.5,y=rw*25+12.5;const T=TIERS[it[4]];
     return `<div class="tile" style="left:${x}%;top:${y}%;--tc:${T.c}" title="${esc(it[1])}">${pic(it)}<i>${esc(T.n.toUpperCase())}</i></div>`}).join(''));
@@ -326,7 +332,7 @@ function fill(){
 function applyR(k){
 RK=k;R=ROLETAS[k];ITEMS=R.items;TIERS=R.tiers;PRECO_GIRO=R.preco;byTier=TIERS.map((_,t)=>ITEMS.filter(x=>x[4]===t));
 fill();
-{const top=byTier[TIERS.length-1].slice().sort((a,b)=>b[2]-a[2])[0],T=TIERS[TIERS.length-1];
+{const won=store.get('roleta_won',[]),tl=byTier[TIERS.length-1].slice().sort((a,b)=>b[2]-a[2]),top=tl.find(x=>!won.includes(x[0]))||tl[0],T=TIERS[TIERS.length-1];
 $('hub').style.setProperty('--tc',T.c);$('hub').innerHTML=`${pic(top)}<span class="hl">PRÊMIO MÁXIMO</span><span class="hn">${esc(top[1])}</span><span class="hi">? Mais info</span>`;
 $('plate').textContent='ROLETA '+R.nome.toUpperCase();}
 $('rtabs').innerHTML=Object.entries(ROLETAS).map(([k,v])=>`<button type="button" data-r="${k}" aria-current="${k===RK}"><span>${v.ic}</span>${esc(v.nome)}</button>`).join('');$('rdesc').textContent=R.ic+' '+R.desc+' '+TIERS.map(T=>T.n).join(', ')+'.';document.title='Roleta '+R.nome+' · LojARK';
@@ -346,7 +352,6 @@ const AGENDA_URL='https://script.google.com/macros/s/AKfycbyeRCzWfyFWba-SA761rnw
 const MANHA=['08:00','08:30','09:00','09:30','10:00','10:30'],TARDE=['14:30','15:00','15:30','16:00'],MADRUGADA=['23:30','00:00','00:30','01:00','01:30'];
 const hoursFor=dk=>{const w=new Date(dk+'T12:00').getDay();const h={'Manhã':MANHA};if(w!==0&&w!==6)h['Tarde']=TARDE;h['Madrugada (até 2h do dia seguinte)']=MADRUGADA;return h};
 // =================================
-const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const key=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const slotKey=(dk,h)=>{if(h>='06:00')return dk+' '+h;const d=new Date(dk+'T12:00');d.setDate(d.getDate()+1);return key(d)+' '+h};
 const DOW=['dom','seg','ter','qua','qui','sex','sáb'];
@@ -397,7 +402,7 @@ async function commit(errEl){
   const vou=mode==='vou'?$('fVou').value.trim().toUpperCase().replace(/\s/g,''):'';
   if(!pending)pending={txid:'GIRO'+Date.now().toString(36).toUpperCase(),its:null,n:1};
   if(vou)pending.n=1;
-  if(!pending.its){const x=drawMany(pending.n);pending.its=x.its;pending.pc=x.pc} // o resultado é sorteado uma vez e não muda
+  if(!pending.its){const x=drawMany(pending.n);pending.its=x.its;pending.pc=x.pc;pending.ex=x.ex} // o resultado é sorteado uma vez e não muda
   const its=pending.its,n=its.length,val=packPrice(n),it=its.slice().sort((a,b)=>b[4]-a[4]||b[2]-a[2])[0],[d,h]=selSlot.split(' ');
   const info={pedido:pending.txid,data:d,hora:h,nick:$('fNick').value.trim(),servidor:$('fSrv').value,whatsapp:$('fWa').value.trim(),hall:true,
     itens:`ROLETA ${R.nome.toUpperCase()} ${vou?'(ticket '+vou+')':'(Pix '+brl(val)+(n>1?' · '+n+' giros':'')+')'}: ${its.map(x=>x[1]+' ['+TIERS[x[4]].n+']').join('; ')}`,total:vou?0:val};
@@ -414,7 +419,7 @@ async function commit(errEl){
   if(vou){const u=store.get('roleta_vouchers',[]);u.push(vou);store.set('roleta_vouchers',u)}
   if(vou){$('fVou').value='';setMode('pix');updTix()}
   const dt=new Date(d+'T12:00');
-  store.set(pk(),pending.pc);store.set('roleta_won',[...store.get('roleta_won',[]),...its.map(x=>x[0])]);updPity();
+  store.set(pk(),pending.pc);store.set('roleta_won',pending.ex);updPity();
   order={...info,vou,its,val,quando:`${dt.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})}, às ${h}`};
   pending=null;closeSheet();spin(it);
 }
