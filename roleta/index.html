@@ -151,6 +151,19 @@ h1 b{color:#7dd3fc}
 .tname{font-size:24px}
 .tpct{font-size:28px}
 </style>
+<style id="tema-ambar">
+body[data-r=amber] .top{background:radial-gradient(120% 70% at 50% 45%,#5a3a08 0,#2a1a05 55%,#120b02 100%)}
+body[data-r=amber] .ring{background:linear-gradient(160deg,#4a3008,#1c1204);border-color:#fbbf24;box-shadow:0 0 0 2px #1c1204,0 0 34px rgba(251,191,36,.5),inset 0 0 40px rgba(0,0,0,.5)}
+body[data-r=amber] .plate{background:linear-gradient(180deg,#fff3c4,#fbbf24);color:#2a1a00;box-shadow:0 0 0 2px #fbbf24,0 4px 14px #0008;border-color:#1c1204}
+body[data-r=amber] .rtabs button[aria-current=true]{background:#fbbf24;border-color:#fbbf24;color:#2a1a00}
+body[data-r=amber] .rtabs button{border-color:#7a5a1a;background:#241806;color:#ffe9b0}
+body[data-r=amber] .rdesc,body[data-r=amber] .spinbar small{color:#fcd77a}
+body[data-r=amber] .pity{background:#241806;border-color:#7a5a1a;color:#ffe9b0}
+body[data-r=amber] .tile.on{border-color:#fde68a;box-shadow:0 0 0 3px #fde68a,0 0 28px #fbbf24}
+body[data-r=amber] h1 b{color:#fbbf24}
+body[data-r=amber] .how li::before{border-color:#fbbf24!important;color:#fbbf24!important}
+body[data-r=amber] .skip input{accent-color:#fbbf24}
+</style>
 <style id="tabuleiro">
 .qty{position:absolute;top:5%;right:6%;z-index:2;background:#fbbf24;color:#1f1300;font:800 clamp(10px,2.8vw,13px)/1 Inter,sans-serif;padding:3px 6px;border-radius:5px;box-shadow:0 2px 6px #000a}
 .hub .qty{top:14%;right:8%;font-size:clamp(13px,3.6vw,18px);padding:4px 9px}
@@ -335,7 +348,7 @@ function fill(){
     return `<div class="tile" style="left:${x}%;top:${y}%;--tc:${T.c}" title="${esc(it[1])}">${pic(it)}${qb(it)}<i>${esc(T.n.toUpperCase())}</i></div>`}).join(''));
 }
 function applyR(k){
-RK=k;R=ROLETAS[k];SLOTS=R.slots||SLOTS0;ITEMS=R.items;TIERS=R.tiers;PRECO_GIRO=R.preco;byTier=TIERS.map((_,t)=>ITEMS.filter(x=>x[4]===t));
+RK=k;R=ROLETAS[k];document.body.dataset.r=k;SLOTS=R.slots||SLOTS0;ITEMS=R.items;TIERS=R.tiers;PRECO_GIRO=R.preco;byTier=TIERS.map((_,t)=>ITEMS.filter(x=>x[4]===t));
 fill();
 {const won=store.get('roleta_won',[]),tl=byTier[TIERS.length-1].slice().sort((a,b)=>b[2]-a[2]),top=tl.find(x=>!won.includes(x[0]))||tl[0],T=TIERS[TIERS.length-1];
 $('hub').style.setProperty('--tc',T.c);$('hub').innerHTML=`${pic(top)}${qb(top)}<span class="hl">PRÊMIO MÁXIMO</span><span class="hn">${esc(top[1])}</span><span class="hi">? Mais info</span>`;
