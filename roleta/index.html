@@ -437,13 +437,14 @@ async function commit(errEl){
   if(!pending.its){const x=drawMany(pending.n);pending.its=x.its;pending.pc=x.pc;pending.ex=x.ex} // o resultado é sorteado uma vez e não muda
   const its=pending.its,n=its.length,val=packPrice(n),it=its.slice().sort((a,b)=>b[4]-a[4]||b[2]-a[2])[0],[d,h]=selSlot.split(' ');
   const info={pedido:pending.txid,data:d,hora:h,nick:$('fNick').value.trim(),servidor:$('fSrv').value,whatsapp:$('fWa').value.trim(),hall:true,
-    itens:`ROLETA ${R.nome.toUpperCase()} ${vou?'(ticket '+vou+')':'(Pix '+brl(val)+(n>1?' · '+n+' giros':'')+')'}: ${its.map(x=>x[1]+' ['+TIERS[x[4]].n+']').join('; ')}`,total:vou?0:val};
+    ticket:vou,itens:`ROLETA ${R.nome.toUpperCase()} ${vou?'(ticket '+vou+')':'(Pix '+brl(val)+(n>1?' · '+n+' giros':'')+')'}: ${its.map(x=>x[1]+' ['+TIERS[x[4]].n+']').join('; ')}`,total:vou?0:val};
   const btns=[$('next'),$('paid')];btns.forEach(b=>b.disabled=true);errEl.textContent='Registrando seu giro...';
   let res={ok:true};
   if(AGENDA_URL){try{const r=await fetch(AGENDA_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(info)});res=await r.json()}catch(x){res={ok:false}}}
   btns.forEach(b=>b.disabled=false);
   if(!res.ok){
-    if(res.erro==='ocupado'){remote.ocupados.add(selSlot);selSlot=null;showStep(1);renderSlots();$('err').textContent='Esse horário acabou de ser reservado. Escolha outro.'}
+    if(res.erro==='ticket_usado'){const u=store.get('roleta_vouchers',[]);if(!u.includes(vou)){u.push(vou);store.set('roleta_vouchers',u)}$('fVou').value='';updTix();showStep(1);$('err').textContent='Esse ticket já foi usado. Cada ticket vale só 1 giro.'}
+    else if(res.erro==='ocupado'){remote.ocupados.add(selSlot);selSlot=null;showStep(1);renderSlots();$('err').textContent='Esse horário acabou de ser reservado. Escolha outro.'}
     else errEl.textContent='Não deu para registrar agora. Verifique a internet e tente de novo.';
     return;
   }

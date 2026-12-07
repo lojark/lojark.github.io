@@ -7,6 +7,7 @@
  * Vira o mês, o ranking zera sozinho (os pedidos antigos continuam na planilha).
  * Na aba Pedidos, a coluna "Hall da Fama" fica "Sim" ou "Não" conforme o cliente escolheu.
  * O site mostra só o nick e a quantidade de compras, nunca valores.
+ * Tickets da roleta: cada código (PED...-A/R/D ou EVT...) só pode ser usado 1 vez, em qualquer celular.
  */
 
 const CAB_PEDIDOS_V2 = ['Recebido em', 'Pedido', 'Entrega (data)', 'Entrega (hora)', 'Nick', 'Servidor', 'WhatsApp', 'Itens', 'Total (R$)', 'Status', 'Hall da Fama'];
@@ -52,6 +53,16 @@ function doPost(e) {
     const p = JSON.parse(e.postData.contents);
     const data = String(p.data || ''), hora = String(p.hora || '');
     if (!/^\d{4}-\d{2}-\d{2}$/.test(data) || !/^\d{2}:\d{2}$/.test(hora)) return json_({ ok: false, erro: 'horario_invalido' });
+    // Ticket da roleta: cada código só vale 1 vez (pedido Cancelado libera o ticket de novo)
+    const tk = String(p.ticket || '').toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 30);
+    if (tk) {
+      const sh = abaPedidosV2_(), n = sh.getLastRow() - 1;
+      if (n > 0) {
+        const usado = sh.getRange(2, 8, n, 3).getValues().some(r =>
+          String(r[0]).toUpperCase().indexOf('(TICKET ' + tk + ')') >= 0 && String(r[2]).toLowerCase().indexOf('cancel') !== 0);
+        if (usado) return json_({ ok: false, erro: 'ticket_usado' });
+      }
+    }
     const o = ocupados_();
     if (o.ocupados.indexOf(data + ' ' + hora) >= 0 || o.diasFechados.indexOf(data) >= 0) return json_({ ok: false, erro: 'ocupado', ...o });
     const corta = (s, n) => String(s || '').slice(0, n).replace(/^[=+\-@]/, "'$&");
