@@ -245,6 +245,14 @@ select#cServer{width:100%;font:16px Inter,sans-serif;padding:10px 12px;border-ra
 .gift.g2{border-color:#cbd5e1}.gift.g2 b{color:#e2e8f0}.gift.g3{border-color:#d97706}.gift.g3 b{color:#f0a35e}
 .gift .vch{font-style:normal;font:800 13px Inter,sans-serif;background:var(--lime);color:var(--limeink);border-radius:8px;padding:4px 8px;margin-top:auto}
 .brinde{max-width:560px;margin:0 auto 26px;text-align:center;background:var(--pixbg);border:1px solid var(--pix);border-radius:12px;padding:10px 14px}
+.tixdlg .dlg{max-height:85vh;overflow:auto}
+.trow{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.trow .ti{font-size:26px;flex:none}
+.trow .tn{flex:1;display:grid}.trow .tn small{color:var(--soft);font-size:12px;line-height:1.3}
+.trow .tc{flex:none;min-width:34px;text-align:center;font-weight:800;font-size:18px;padding:4px 8px;border-radius:10px;background:rgba(255,255,255,.06);color:var(--soft)}
+.trow .tc.on{background:var(--lime);color:var(--limeink)}
+.trow .tg{flex:none;font-weight:800;font-size:13px;padding:8px 12px;border-radius:10px;text-decoration:none;background:linear-gradient(90deg,#be123c,#7c3aed);color:#fff}
+.trow .tg.off{background:transparent;border:1px solid var(--line);color:var(--soft)}
 .vchip{display:block;margin:10px 0;padding:10px 12px;border-radius:12px;background:linear-gradient(90deg,#be123c,#7c3aed);color:#fff;text-decoration:none;font-weight:600;font-size:14px;line-height:1.4}.vchip b{font-family:ui-monospace,monospace;letter-spacing:.03em}.vchip span{display:block;font-weight:800;color:#bef264;margin-top:2px}
 .cartgift{color:var(--pix);font-weight:700;font-size:14px;padding:8px 0;border-bottom:1px solid var(--line)}
 .prize{max-width:560px;margin:0 auto 26px;text-align:center;background:linear-gradient(90deg,#f59e0b,#f43f5e);color:#fff;font-weight:800;border-radius:12px;padding:10px 14px}
@@ -378,7 +386,7 @@ footer{border-top:3px solid #2f587a;background:#08111b}
 <header><div class="wrap">
   <img src="img/logo.jpg" alt="">
   <div class="t"><h1>Loj<em>ARK</em></h1><p data-en="Dinos, amber, TEK and resources for your server">Dinos, ambers, teks e recursos para o seu servidor</p></div>
-  <a class="tix" id="tixBtn" href="roleta/"></a>
+  <a class="tix" id="tixBtn" href="#"></a>
   <button class="lang" id="langBtn" type="button"></button>
   <button class="owner" id="ownerBtn" aria-pressed="false">Modo dono: editar horários</button>
 </div></header>
@@ -444,6 +452,7 @@ footer{border-top:3px solid #2f587a;background:#08111b}
 <a class="wa dc" id="dcBtn" target="_blank" rel="noopener" aria-label="Entrar no Discord" hidden><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.028C.533 9.046-.32 13.58.099 18.058a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.042-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .078-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .079.009c.12.099.246.198.373.292a.077.077 0 0 1-.007.128 12.3 12.3 0 0 1-1.873.891.077.077 0 0 0-.041.107c.36.698.772 1.363 1.225 1.993a.076.076 0 0 0 .084.029 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.055c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.029zM8.02 15.331c-1.183 0-2.157-1.086-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.095 2.157 2.42 0 1.332-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.086-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.095 2.157 2.42 0 1.332-.946 2.418-2.157 2.418z"/></svg><span>Discord</span></a>
 <a class="wa" id="waSupport" target="_blank" rel="noopener" aria-label="Suporte no WhatsApp"><svg viewBox="0 0 32 32" fill="currentColor"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.9 1 3.9.8a3.3 3.3 0 0 0 2.2-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4z"/></svg><span data-en="Support">Suporte</span></a>
 <div class="mobbar"><span id="mobTotal">0 itens · R$ 0,00</span><button id="mobGo" data-en="View cart">Ver carrinho</button></div>
+<dialog id="tixDlg" class="tixdlg"><div class="dlg"><h2 data-en="🎟️ My tickets">🎟️ Meus tickets</h2><p class="why" style="text-align:left" data-en="Every purchase gives you 1 free spin ticket for the wheel of the type of item you bought.">Cada compra dá 1 ticket de giro grátis na roleta do tipo de item que você comprou.</p><div id="tixList"></div><div class="btns"><a class="pay" href="roleta/" style="text-decoration:none" data-en="Go to the wheels">Ir para as roletas</a><button class="ghost" id="tixClose" type="button" data-en="Close">Fechar</button></div><p class="why" data-en="Tickets are saved on this phone." style="font-size:12px">Os tickets ficam salvos neste celular.</p></div></dialog>
 <dialog id="dlg"><div class="dlg" id="dlgBody"></div></dialog>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
@@ -501,7 +510,19 @@ const brl = v => v.toLocaleString(LOC(),{style:'currency',currency:'BRL'});
 const DOW = ['dom','seg','ter','qua','qui','sex','sáb'], DOW_EN = ['sun','mon','tue','wed','thu','fri','sat'];
 const store = {get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 // Tickets da roleta: cada compra dá 1 giro grátis (guardado neste celular)
-function renderTix(){const used=store.get('roleta_vouchers',[]);const t=store.get('roleta_tickets',[]).filter(x=>!used.includes(x));const a=$('tixBtn');if(!a)return;a.href=t.length?'roleta/#voucher-'+t[0]:'roleta/';a.innerHTML=t.length?`🎟️ <b>${t.length}</b> ${t.length>1?L('giros grátis','free spins'):L('giro grátis','free spin')}`:`🎰 ${L('Roleta','Prize wheel')}`}
+// Tickets da roleta: 3 tipos. Cada compra dá 1 ticket de cada tipo de item comprado (código = nº do pedido + -A/-R/-D)
+const TIX_TYPES=[
+ {k:'amber',s:'A',ic:'💎',n:'Âmbar',en:'Amber',cats:[0]},
+ {k:'recursos',s:'R',ic:'📦',n:'Recursos',en:'Resources',cats:[3,4,5,8]},
+ {k:'dinos',s:'D',ic:'🦖',n:'Dinos',en:'Dinos',cats:[1,2,6,7]}];
+const tixLeft=()=>{const used=store.get('roleta_vouchers',[]);return store.get('roleta_tickets',[]).filter(x=>!used.includes(x))};
+const tixOf=(t,list)=>list.filter(x=>x.endsWith('-'+t.s));
+function renderTix(){const all=tixLeft();const a=$('tixBtn');if(!a)return;a.href='#';
+  const n=TIX_TYPES.map(t=>tixOf(t,all).length),old=all.filter(x=>!/-[ARD]$/.test(x)).length,tot=n.reduce((x,y)=>x+y,0)+old;
+  a.innerHTML=tot?`🎟️ <b>${tot}</b> ${tot>1?L('tickets','tickets'):L('ticket','ticket')}`:`🎟️ ${L('Meus tickets','My tickets')}`;
+  if($('tixList'))$('tixList').innerHTML=TIX_TYPES.map((t,i)=>{const c=tixOf(t,all);return `<div class="trow"><span class="ti">${t.ic}</span><span class="tn"><b>${L('Ticket','Ticket')} ${L(t.n,t.en)}</b><small>${L('Ganha comprando','Earned by buying')} ${t.cats.map(c=>esc(catName(c))).join(', ')}</small></span><span class="tc ${c.length?'on':''}">${c.length}</span>${c.length?`<a class="tg" href="roleta/?r=${t.k}#voucher-${c[0]}">${L('Girar','Spin')}</a>`:`<a class="tg off" href="roleta/?r=${t.k}">${L('Ver','View')}</a>`}</div>`}).join('')+(old?`<div class="trow"><span class="ti">🎰</span><span class="tn"><b>${L('Ticket antigo','Old ticket')}</b><small>${L('Vale em qualquer roleta','Works on any wheel')}</small></span><span class="tc on">${old}</span><a class="tg" href="roleta/#voucher-${all.find(x=>!/-[ARD]$/.test(x))}">${L('Girar','Spin')}</a></div>`:'');
+}
+function openTix(){renderTix();$('tixDlg').showModal()}
 // Idioma: 'pt' (padrão) ou 'en'. Também aceita ?lang=en no link
 let LANG = (/[?&]lang=en/.test(location.search)||store.get('lang','pt')==='en')?'en':'pt';
 const L = (pt,en) => LANG==='en'?en:pt;
@@ -745,9 +766,10 @@ async function openPay(){
     const msg=`Olá! Fiz o pedido ${txid} e paguei ${tot.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})} no Pix.\n${lista}\nNick: ${nick}\nServidor: ${srv||'-'}\nEntrega: ${quando}${LANG==='en'?'\nIdioma do cliente: inglês':''}\n(segue o comprovante)`;
     $('dlgBody').innerHTML=`<div class="ok"><svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="40" fill="var(--pix)"/><path d="M42 20v24l14 8" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg><h2 style="margin:10px 0 6px">${L('Pedido reservado','Order booked')}</h2><p id="okMsg"></p><p class="why">${L((AGENDA_URL?'O vendedor confere o Pix e confirma sua entrega.':'O vendedor confere o Pix e confirma o horário da entrega pelo WhatsApp.')+' Envie o comprovante pelo WhatsApp para agilizar.','The seller checks the Pix payment and confirms your delivery. Send the receipt on WhatsApp to speed things up.')}</p><div class="btns"><a class="pay" id="wa" style="text-decoration:none" target="_blank" rel="noopener">${L('Enviar comprovante no WhatsApp','Send receipt on WhatsApp')}</a><button class="ghost" id="again">${L('Fazer outro pedido','Place another order')}</button></div><p class="why">${L('WhatsApp do vendedor','Seller\'s WhatsApp')}: +${OWNER_WA}</p></div>`;
     $('okMsg').textContent=L(`Valeu, ${nick}! Entrega ${quando}. Fique online nesse horário.`,`Thanks, ${nick}! Delivery ${quandoEn} (Brasília time). Be online at that time.`);
-    {const tk=store.get('roleta_tickets',[]);if(!tk.includes(txid)){tk.push(txid);store.set('roleta_tickets',tk)}renderTix()}
-    $('okMsg').insertAdjacentHTML('afterend',`<a class="vchip" href="roleta/#voucher-${txid}">🎰 ${L('Você ganhou 1 giro grátis na roleta! Seu ticket','You won 1 free spin on the prize wheel! Your ticket')}: <b>${txid}</b><span>${L('Toque para girar','Tap to spin')}</span></a>`);
-    $('wa').href='https://wa.me/'+OWNER_WA+'?text='+encodeURIComponent(msg+`\nTicket da roleta: ${txid}`);
+    const won=TIX_TYPES.filter(t=>ids.some(k=>t.cats.includes(byId(k).c))).map(t=>({t,code:txid+'-'+t.s}));
+    {const tk=store.get('roleta_tickets',[]);won.forEach(w=>{if(!tk.includes(w.code))tk.push(w.code)});store.set('roleta_tickets',tk);renderTix()}
+    $('okMsg').insertAdjacentHTML('afterend',won.map(w=>`<a class="vchip" href="roleta/?r=${w.t.k}#voucher-${w.code}">${w.t.ic} ${L('Você ganhou 1 ticket da roleta de','You won 1 ticket for the')} ${L(w.t.n,w.t.en)}${L('',' wheel')}: <b>${w.code}</b><span>${L('Toque para girar','Tap to spin')}</span></a>`).join(''));
+    $('wa').href='https://wa.me/'+OWNER_WA+'?text='+encodeURIComponent(msg+(won.length?`\nTickets da roleta: ${won.map(w=>w.code+' ('+w.t.n+')').join(', ')}`:''));
     $('again').onclick=()=>{Object.keys(cart).forEach(k=>delete cart[k]);selSlot=null;myRes=null;$('dlg').close();all()};
   };
   $('dlg').showModal();
@@ -777,6 +799,7 @@ $('cName').oninput=()=>{nickHint();renderCart();store.set('nick',$('cName').valu
 $('cNickOk').onchange=renderCart;
 {const sv=store.get('nick','');if(sv&&!$('cName').value)$('cName').value=sv}
 renderHero();renderHall();renderTix();
+$('tixBtn').onclick=e=>{e.preventDefault();openTix()};$('tixClose').onclick=()=>$('tixDlg').close();$('tixDlg').onclick=e=>{if(e.target===$('tixDlg'))$('tixDlg').close()};
 {const t=$('htrack');let cur=0,deb;const go=d=>{const n=HERO.length;cur=(cur+d+n)%n;t.scrollTo({left:cur*t.clientWidth,behavior:'smooth'})};
 let hold=false,last=Date.now(),auto=false;
 $('hPrev').onclick=()=>{last=Date.now();go(-1)};$('hNext').onclick=()=>{last=Date.now();go(1)};

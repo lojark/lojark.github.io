@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Tickets de evento · LojARK</title>
+<link rel="icon" href="../img/logo.jpg">
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--card:#131c2e;--line:#26324a;--ink:#eef4ff;--soft:#9fb0cc;--lime:#a3e635;--limeink:#142200}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,sans-serif}
+main{max-width:520px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:24px;margin:0 0 4px}
+p{color:var(--soft);margin:0 0 16px}
+.lbl{font-weight:700;margin:18px 0 8px;display:block}
+.types{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.types button,.qty button{font:inherit;font-weight:700;padding:14px 6px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.types button span{display:block;font-size:26px}
+.types button[aria-pressed=true],.qty button[aria-pressed=true]{border-color:var(--lime);background:rgba(163,230,53,.12)}
+.qty{display:flex;gap:8px}.qty button{flex:1;padding:10px}
+input{width:100%;font:inherit;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.go{width:100%;margin-top:18px;font:inherit;font-weight:800;font-size:17px;padding:15px;border:0;border-radius:14px;background:var(--lime);color:var(--limeink);cursor:pointer}
+.out{margin-top:20px;display:grid;gap:10px}
+.tk{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.tk b{font-size:18px;letter-spacing:.04em}
+.tk small{display:block;color:var(--soft);word-break:break-all;margin:4px 0 8px}
+.tk .row{display:flex;gap:8px}
+.tk a,.tk button{flex:1;text-align:center;font:inherit;font-weight:700;font-size:14px;padding:10px;border-radius:10px;border:0;cursor:pointer;text-decoration:none}
+.tk .wa{background:#25d366;color:#062b14}.tk .cp{background:#26324a;color:#fff}
+.note{font-size:13px;margin-top:22px}
+</style>
+<main>
+  <h1>🎟️ Tickets de evento</h1>
+  <p>Gere tickets de giro grátis para premiar os ganhadores dos eventos do servidor. Mande o link pro ganhador: ao abrir, o ticket já fica salvo no celular dele.</p>
+  <span class="lbl">1. Qual roleta?</span>
+  <div class="types" id="types">
+    <button type="button" data-s="A" data-k="amber" aria-pressed="false"><span>💎</span>Âmbar</button>
+    <button type="button" data-s="R" data-k="recursos" aria-pressed="true"><span>📦</span>Recursos</button>
+    <button type="button" data-s="D" data-k="dinos" aria-pressed="false"><span>🦖</span>Dinos</button>
+  </div>
+  <span class="lbl">2. Quantos tickets?</span>
+  <div class="qty" id="qty"><button type="button" aria-pressed="true">1</button><button type="button">2</button><button type="button">3</button><button type="button">5</button></div>
+  <label class="lbl" for="ev">3. Nome do evento (opcional, vai na mensagem)</label>
+  <input id="ev" placeholder="Ex.: Corrida de Raptor">
+  <button class="go" id="go" type="button">Gerar tickets</button>
+  <div class="out" id="out"></div>
+  <p class="note">Cada ticket vale 1 giro e só pode ser usado uma vez em cada celular. Quando o ganhador girar, o pedido chega na sua planilha com "ticket EVT...". Confira se o código é um dos que você gerou antes de entregar.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let S='R',K='recursos',N=1;
+const NOME={A:'Âmbar',R:'Recursos',D:'Dinos'};
+$('types').onclick=e=>{const b=e.target.closest('button');if(!b)return;S=b.dataset.s;K=b.dataset.k;[...$('types').children].forEach(x=>x.setAttribute('aria-pressed',x===b))};
+$('qty').onclick=e=>{const b=e.target.closest('button');if(!b)return;N=+b.textContent;[...$('qty').children].forEach(x=>x.setAttribute('aria-pressed',x===b))};
+const rnd=()=>{const c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',a=new Uint32Array(6);crypto.getRandomValues(a);return [...a].map(x=>c[x%c.length]).join('')};
+const base=location.href.replace(/gerar\.html.*$/,'');
+$('go').onclick=()=>{
+  const ev=$('ev').value.trim();
+  $('out').innerHTML='';
+  for(let i=0;i<N;i++){
+    const code='EVT'+rnd()+'-'+S, link=base+'?r='+K+'#voucher-'+code;
+    const msg=`🏆 Parabéns${ev?' pelo evento '+ev:''}! Você ganhou 1 giro grátis na Roleta de ${NOME[S]} da LojARK.\nToque no link para girar: ${link}\nSeu ticket: ${code}`;
+    const d=document.createElement('div');d.className='tk';
+    d.innerHTML=`<b></b><small></small><div class="row"><a class="wa" target="_blank" rel="noopener">Enviar no WhatsApp</a><button class="cp" type="button">Copiar mensagem</button></div>`;
+    d.querySelector('b').textContent=code+' · '+NOME[S];d.querySelector('small').textContent=link;
+    d.querySelector('.wa').href='https://wa.me/?text='+encodeURIComponent(msg);
+    const cp=d.querySelector('.cp');cp.onclick=async()=>{try{await navigator.clipboard.writeText(msg);cp.textContent='Copiado ✓'}catch(e){cp.textContent='Não deu, use o WhatsApp'}};
+    $('out').appendChild(d);
+  }
+};
+</script>

@@ -119,6 +119,7 @@ h2.sec{font-size:clamp(26px,4vw,34px)}
 footer{color:var(--soft);font-size:13px;text-align:center}
 @media(max-width:720px){.game{grid-template-columns:minmax(0,1fr)}.tile i{font-size:7px}}
 @media(prefers-reduced-motion:reduce){.tile.won,.card,.rays{animation:none}}
+#hubtix .tsum{font-size:11px;opacity:.85}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style id="tema-azul">
@@ -237,7 +238,7 @@ body[data-r=dinos] .skip input{accent-color:#4ade80}
     </div></div>
     <div class="side">
       <ol class="how">
-        <li><span><b>Pague <span class="pr">R$ 1,99</span> no Pix</b> ou use o ticket que vem em cada compra da loja.</span></li>
+        <li><span><b>Pague <span class="pr">R$ 1,99</span> no Pix</b> ou use um ticket. Cada compra na loja dá 1 ticket da roleta do tipo de item comprado (Âmbar, Recursos ou Dinos).</span></li>
         <li><span><b>Gire a roleta</b> e veja o prêmio na hora.</span></li>
         <li><span><b>Receba no jogo</b> no dia e horário que você escolher.</span></li>
       </ol>
@@ -263,7 +264,7 @@ body[data-r=dinos] .skip input{accent-color:#4ade80}
       </div>
       <div class="packs" id="packs"></div>
       <label for="fVou" id="lVou" hidden>Código do ticket (o número do seu pedido na loja)</label>
-      <input id="fVou" hidden placeholder="Ex.: PEDM9X2K4QZ" autocapitalize="characters" autocomplete="off">
+      <input id="fVou" hidden placeholder="Ex.: PEDM9X2K4QZ-D ou EVTAB12CD-D" autocapitalize="characters" autocomplete="off">
       <label for="fNick">Seu nick no jogo</label>
       <input id="fNick" autocomplete="nickname" maxlength="40">
       <label for="fSrv">Servidor</label>
@@ -373,7 +374,7 @@ $('hubprice').textContent=brl(PRECO_GIRO);
 $('sim').innerHTML='';renderTable();
 }
 applyR(RK);
-$('rtabs').onclick=e=>{const b=e.target.closest('[data-r]');if(!b||busy||b.dataset.r===RK)return;applyR(b.dataset.r);updPity();renderPacks();try{history.replaceState(null,'','?r='+RK+location.hash)}catch(x){}};
+$('rtabs').onclick=e=>{const b=e.target.closest('[data-r]');if(!b||busy||b.dataset.r===RK)return;applyR(b.dataset.r);if(typeof updTix==='function')updTix();updPity();renderPacks();try{history.replaceState(null,'','?r='+RK+location.hash)}catch(x){}};
 
 // ===== CONFIGURAÇÃO DO GIRO =====
 const PIX={key:'+5542998756173',name:'BR SERV PVE',city:'SAO PAULO'};
@@ -413,7 +414,7 @@ const closeSheet=()=>{$('sheet').hidden=true};
 $('close1').onclick=closeSheet;$('back2').onclick=()=>showStep(1);
 function check(){
   const nick=$('fNick').value.trim(),srv=$('fSrv').value,wa=$('fWa').value.trim();
-  if(mode==='vou'){const v=$('fVou').value.trim().toUpperCase().replace(/\s/g,'');if(!/^PED[A-Z0-9]{5,}$/.test(v))return 'Digite o código do ticket (começa com PED, é o número do seu pedido).';if(store.get('roleta_vouchers',[]).includes(v))return 'Esse ticket já foi usado neste celular.'}
+  if(mode==='vou'){const v=$('fVou').value.trim().toUpperCase().replace(/\s/g,'');if(!/^(PED[A-Z0-9]{5,}(-[ARD])?|EVT[A-Z0-9]{6}-[ARD])$/.test(v))return 'Digite o código do ticket (começa com PED ou EVT).';{const m=v.match(/-([ARD])$/);if(m&&m[1]!==TSUF[RK])return 'Esse ticket é da roleta de '+TNOME[m[1]]+'. Troque de roleta lá em cima para usar.'}if(store.get('roleta_vouchers',[]).includes(v))return 'Esse ticket já foi usado neste celular.'}
   if(!nick)return 'Digite seu nick no jogo.';if(!srv)return 'Escolha o servidor.';if(wa.replace(/\D/g,'').length<10)return 'Digite seu WhatsApp com DDD.';if(!selSlot)return 'Escolha o horário da entrega.';
   return '';
 }
@@ -493,9 +494,21 @@ function land(it,el){
   },reduce?100:900);
 }
 renderDays();renderSlots();sync();
+// 3 tipos de ticket: -A Âmbar, -R Recursos, -D Dinos (ticket sem letra = antigo, vale em qualquer roleta)
+const TSUF={amber:'A',recursos:'R',dinos:'D'},TNOME={A:'Âmbar',R:'Recursos',D:'Dinos'};
 const tixLeft=()=>{const u=store.get('roleta_vouchers',[]);return store.get('roleta_tickets',[]).filter(x=>!u.includes(x))};
-function updTix(){const t=tixLeft();$('hubtix').textContent=t.length?`🎟️ Você tem ${t.length} ${t.length>1?'giros grátis':'giro grátis'}`:'ou use seu ticket';if(t.length&&!$('fVou').value){$('fVou').value=t[0];setMode('vou')}}
-const vq=(location.hash.match(/^#voucher-(PED[A-Z0-9]+)$/i)||[])[1];if(vq){$('fVou').value=vq.toUpperCase();setMode('vou')}
+const tixHere=()=>tixLeft().filter(x=>{const m=x.match(/-([ARD])$/);return !m||m[1]===TSUF[RK]});
+function updTix(){const all=tixLeft(),t=tixHere();
+  const cnt=Object.entries(TNOME).map(([s,n])=>({s,n,c:all.filter(x=>x.endsWith('-'+s)).length}));
+  $('hubtix').innerHTML=(t.length?`🎟️ Você tem ${t.length} ${t.length>1?'tickets':'ticket'} desta roleta`:'ou use seu ticket')+(all.length?`<br><span class="tsum">${cnt.map(x=>`${x.n}: <b>${x.c}</b>`).join(' · ')}</span>`:'');
+  const cur=$('fVou').value.trim().toUpperCase(),bad=cur&&/-[ARD]$/.test(cur)&&!cur.endsWith('-'+TSUF[RK]);
+  if(t.length&&(!cur||bad)){$('fVou').value=t[0];setMode('vou')}else if(bad){$('fVou').value='';setMode('pix')}}
+const vq=((location.hash.match(/^#voucher-((?:PED[A-Z0-9]+|EVT[A-Z0-9]{6})(?:-[ARD])?)$/i)||[])[1]||'').toUpperCase();
+if(vq){ // link de ticket: guarda no celular (aparece em Meus tickets) e já abre na roleta certa
+  if(!store.get('roleta_vouchers',[]).includes(vq)){const tk=store.get('roleta_tickets',[]);if(!tk.includes(vq)){tk.push(vq);store.set('roleta_tickets',tk)}}
+  const m=vq.match(/-([ARD])$/),want=m&&Object.keys(TSUF).find(k=>TSUF[k]===m[1]);
+  if(want&&want!==RK&&ROLETAS[want]){applyR(want);try{history.replaceState(null,"","?r="+want+location.hash)}catch(x){}}
+  $('fVou').value=vq;setMode('vou')}
 updTix();
 function updPity(){const pc=Math.min(store.get(pk(),0),PITY-1),left=PITY-pc;
   $('pity').innerHTML=`<span>🍀 <b>${esc(TIERS[1].n)} ou melhor garantido</b> em até ${left} ${left>1?'giros':'giro'}</span><i><b style="width:${pc/(PITY-1)*100}%"></b></i>`}
