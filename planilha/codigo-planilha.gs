@@ -5,18 +5,18 @@
  * Depois: Implantar > Gerenciar implantações > lápis > Versão: Nova versão > Implantar.
  *
  * O que ele faz:
- * - "Aguardando Pix" segura o horário por 2 horas. Depois disso o horário volta a ficar livre no site
+ * - "Aguardando Pix" segura o horário por 24 horas. Depois disso o horário volta a ficar livre no site
  *   (o pedido continua na planilha). "Confirmado" segura para sempre; "Cancelado" libera na hora.
  * - O total é calculado aqui, pela aba "Preços". Mudou preço no site? Mude também nessa aba.
  * - Se o cliente trocar os itens ou o horário antes de pagar, a mesma linha do pedido é atualizada.
  * - Coluna "Alerta": tudo que você precisa conferir antes de entregar.
  */
 
-const HORAS_SEM_PAGAR = 2;      // por quantas horas um pedido sem Pix confirmado segura o horário
+const HORAS_SEM_PAGAR = 24;     // por quantas horas um pedido sem Pix confirmado segura o horário
 const PEDIDO_MINIMO = 1.99;     // igual ao PEDIDO_MIN do site
 const MAX_SEM_PAGAR = 3;        // pedidos sem pagar ao mesmo tempo, por WhatsApp ou nick
 const DIAS_A_FRENTE = 16;       // o site mostra 14 dias
-const ABA_PRECOS = 'Preços';    // colunas: Código, Item, Preço, Roleta (A = Âmbar, R = Recursos, D = Dinos)
+const ABA_PRECOS = 'Preços';    // colunas: Código, Item, Preço, Roleta (A = Âmbar, R = Recursos, D = Dinos: dá 1 giro grátis; G5 = pacote de 5 giros)
 const CAB_PEDIDOS_V3 = ['Recebido em', 'Pedido', 'Entrega (data)', 'Entrega (hora)', 'Nick', 'Servidor', 'WhatsApp', 'Itens', 'Total (R$)', 'Status', 'Hall da Fama', 'Roleta', 'Giros', 'Prêmios da roleta', 'Alerta'];
 
 function abaPedidosV3_() {
@@ -81,19 +81,21 @@ function calcula_(p) {
   if (!tab) return falha('aba Preços não encontrada');
   const ids = Object.keys(p.carrinho);
   if (!ids.length || ids.length > 110) return { erro: 'carrinho_invalido' };
-  let cent = 0, letras = ''; const nomes = [];
+  let cent = 0, letras = '', giros = 0, soGiros = true; const nomes = [];
   for (let i = 0; i < ids.length; i++) {
     const q = Number(p.carrinho[ids[i]]);
     if (!(q >= 1 && q <= 99 && Math.floor(q) === q)) return { erro: 'carrinho_invalido' };
     if (!Object.prototype.hasOwnProperty.call(tab, ids[i])) return falha('item ' + String(ids[i]).slice(0, 10) + ' não está na aba Preços');
     cent += Math.round(tab[ids[i]].preco * 100) * q;
     if (/^[ARD]$/.test(tab[ids[i]].roleta) && letras.indexOf(tab[ids[i]].roleta) < 0) letras += tab[ids[i]].roleta;
+    const pac = /^G(\d{1,2})$/.exec(tab[ids[i]].roleta);
+    if (pac) giros += Number(pac[1]) * q; else soGiros = false;
     nomes.push(q + 'x ' + tab[ids[i]].nome);
   }
   const total = cent / 100;
   const brinde = tab[String(p.brinde || '')];
   if (total < PEDIDO_MINIMO) return { erro: 'minimo', minimo: PEDIDO_MINIMO };
-  return { itens: nomes.join('; ') + (brinde ? ' + BRINDE: ' + brinde.nome : ''), total: total, letras: letras, alerta: '' };
+  return { itens: nomes.join('; ') + (brinde ? ' + BRINDE: ' + brinde.nome : ''), total: total, letras: letras, giros: giros, soGiros: soGiros, alerta: '' };
 }
 
 function dataValida_(data, hora) {
@@ -104,7 +106,8 @@ function dataValida_(data, hora) {
 
 function pedidoPost_(p) {
   const data = String(p.data || ''), hora = String(p.hora || ''), slot = data + ' ' + hora;
-  if (!dataValida_(data, hora)) return { ok: false, erro: 'horario_invalido' };
+  const semHora = !data && !hora; // só vale para pedido que tem apenas giros
+  if (!semHora && !dataValida_(data, hora)) return { ok: false, erro: 'horario_invalido' };
   const id = String(p.pedido || '').toUpperCase();
   if (!/^PED[A-Z0-9]{5,20}$/.test(id)) return { ok: false, erro: 'pedido_invalido' };
   const nick = limpaNick_(p.nick), fone = soDigitos_(p.whatsapp);
@@ -113,30 +116,31 @@ function pedidoPost_(p) {
 
   const c = calcula_(p);
   if (c.erro) return Object.assign({ ok: false }, c);
+  if (semHora && !c.soGiros) return { ok: false, erro: 'horario_invalido' };
 
   const peds = pedidos_(), meu = peds.filter(x => x.pedido === id)[0], outros = peds.filter(x => x !== meu);
   if (meu && !meu.aguardando) return { ok: false, erro: 'pedido_fechado' };
   const ag = agenda_(outros);
-  if (ag.ocupados.indexOf(slot) >= 0 || ag.diasFechados.indexOf(data) >= 0) return Object.assign({ ok: false, erro: 'ocupado' }, ag);
+  if (!semHora && (ag.ocupados.indexOf(slot) >= 0 || ag.diasFechados.indexOf(data) >= 0)) return Object.assign({ ok: false, erro: 'ocupado' }, ag);
   if (!meu || meu.venceu) {
     const abertos = outros.filter(x => x.aguardando && !x.venceu && x.pedido.indexOf('PED') === 0 && ((fone && x.fone === fone) || x.nick === nick));
     if (abertos.length >= MAX_SEM_PAGAR) return { ok: false, erro: 'muitos_sem_pagar' };
   }
 
   const alertas = c.alerta ? [c.alerta] : [];
-  const antigo = outros.filter(x => x.venceu && x.slot === slot)[0];
+  const antigo = !semHora && outros.filter(x => x.venceu && x.slot === slot)[0];
   if (antigo) alertas.push('⚠️ Este horário era do pedido ' + antigo.pedido + ' (sem Pix confirmado em ' + HORAS_SEM_PAGAR + 'h). Confira se ele pagou');
 
   // Giros grátis: só os tipos que o carrinho dá direito E que o site pediu (com a roleta desligada ele não pede nenhum)
-  const tickets = (c.letras || '').split('').filter(x => String(p.tickets || '').indexOf(x) >= 0).join('');
+  const tickets = (c.letras || '').split('').filter(x => String(p.tickets || '').indexOf(x) >= 0).join('') + (c.giros ? 'G' : ''); // G = giros comprados, valem em qualquer roleta
   const sh = abaPedidosV3_();
-  const dados = [id, data, "'" + hora, corta_(p.nick, 60), corta_(p.servidor, 80), corta_(p.whatsapp, 30), corta_(c.itens, 2000), c.total, 'Aguardando Pix', p.hall === false ? 'Não' : 'Sim', tickets];
+  const dados = [id, data, semHora ? '' : "'" + hora, corta_(p.nick, 60), corta_(p.servidor, 80), corta_(p.whatsapp, 30), corta_(c.itens, 2000), c.total, 'Aguardando Pix', p.hall === false ? 'Não' : 'Sim', tickets, c.giros || ''];
   const alerta = alertas.join(' | ');
   if (meu) {
     if (meu.venceu) sh.getRange(meu.n, 1).setValue(new Date());
     sh.getRange(meu.n, 2, 1, dados.length).setValues([dados]);
     sh.getRange(meu.n, 15).setValue(alerta);
-  } else sh.appendRow([new Date()].concat(dados, ['', '', alerta]));
+  } else sh.appendRow([new Date()].concat(dados, ['', alerta]));
   return { ok: true, total: c.total };
 }
 
