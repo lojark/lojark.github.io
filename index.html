@@ -484,6 +484,8 @@ const CATS_EN = ['Ambers','100% Genetics (no leveling needed)','AQUATIC 100% Gen
 // Itens da faixa Melhores ofertas (troque os códigos para mudar)
 const DEALS = ['p6','p29','p47','p88','p74','p84','p81','p48','p89','p59'];
 // Banner de destaques (slides que passam sozinhos)
+// Roleta ligada/desligada: false esconde o slide, o botão Meus tickets e os tickets das compras (true reativa)
+const ROLETA_ATIVA = false;
 const HERO = [
   {en:{tag:'🎰 3 PRIZE WHEELS',t:'Spin the wheel',em:'from R$ 1.99',d:'Resources R$ 1.99, Amber R$ 2.99 and Dinos R$ 3.99. Every purchase gives you a free spin.',btn:'Spin now'},tag:'🎰 3 ROLETAS LOJARK',t:'Gire a roleta',em:'desde R$ 1,99',d:'Recursos R$ 1,99, Âmbar R$ 2,99 e Dinos R$ 3,99. Cada compra dá um giro grátis.',img:['roleta-rei'],free:1,btn:'Girar agora',href:'roleta/',g:['#be123c','#3b0764']},
   {en:{tag:'🏆 HALL OF FAME',t:'Hall of Fame',em:'coming soon',d:'A monthly ranking with prizes for the biggest buyers is on the way. Stay tuned!',btn:'Learn more'},tag:'🏆 HALL DA FAMA',t:'Hall da Fama',em:'em breve',d:'Um ranking mensal com prêmios para quem mais compra está chegando. Fique de olho!',img:['hall-rei-paisagem'],mob:'hall-rei-celular',free:1,wide:1,btn:'Saiba mais',go:'hall',g:['#b45309','#451a03']},
@@ -492,6 +494,7 @@ const HERO = [
   {en:{tag:'MOST POPULAR COLORS',t:'Your dino,',em:'your color',d:'Our 100% genetics pairs come in the color you ask for. See some we have already delivered.',btn:'See pairs'},tag:'CORES QUE MAIS SAEM',t:'Seu dino,',em:'sua cor',d:'Os casais de genética 100% vêm na cor que você pedir. Veja alguns que já entregamos.',img:['43ca2f6e-cf80-4e1b-974e-3ee05bba7db4','3b4567cb-1b45-4812-9de7-8cca10171556','6e3dbeef-140b-463f-ac8e-b991ef865c99'],btn:'Ver casais',cat:1,g:['#be185d','#3b0764']},
   {en:{tag:'GIANT',t:'LVL 600 Whale',em:'rideable',d:'Pick the color. Drops a lot of meat.',btn:'Buy for R$ 9.99'},tag:'GIGANTE',t:'Baleia LVL 600',em:'montável',d:'Escolha a cor. Dropa muita carne.',img:['76bd4bb4-c664-4635-a801-d0570825c14e'],btn:'Comprar por R$ 9,99',add:'p88',g:['#1d4ed8','#172554']}
 ];
+if(!ROLETA_ATIVA){const i=HERO.findIndex(h=>h.href==='roleta/');if(i>=0)HERO.splice(i,1)}
 // Raridade pelo preço: quanto mais caro, mais raro
 const RARITY = [
   {min:29.99,cls:'r-myth',label:'★ MÍTICO',hint:'Topo absoluto da loja. O melhor que existe.',en:['★ MYTHIC','The very top of the store. The best there is.']},
@@ -517,7 +520,7 @@ const TIX_TYPES=[
  {k:'dinos',s:'D',ic:'🦖',n:'Dinos',en:'Dinos',cats:[1,2,6,7]}];
 const tixLeft=()=>{const used=store.get('roleta_vouchers',[]);return store.get('roleta_tickets',[]).filter(x=>!used.includes(x))};
 const tixOf=(t,list)=>list.filter(x=>x.endsWith('-'+t.s));
-function renderTix(){const all=tixLeft();const a=$('tixBtn');if(!a)return;a.href='#';
+function renderTix(){const all=tixLeft();const a=$('tixBtn');if(!a)return;if(!ROLETA_ATIVA){a.style.display='none';return}a.href='#';
   const n=TIX_TYPES.map(t=>tixOf(t,all).length),old=all.filter(x=>!/-[ARD]$/.test(x)).length,tot=n.reduce((x,y)=>x+y,0)+old;
   a.innerHTML=tot?`🎟️ <b>${tot}</b> ${tot>1?L('tickets','tickets'):L('ticket','ticket')}`:`🎟️ ${L('Meus tickets','My tickets')}`;
   if($('tixList'))$('tixList').innerHTML=TIX_TYPES.map((t,i)=>{const c=tixOf(t,all);return `<div class="trow"><span class="ti">${t.ic}</span><span class="tn"><b>${L('Ticket','Ticket')} ${L(t.n,t.en)}</b><small>${L('Ganha comprando','Earned by buying')} ${t.cats.map(c=>esc(catName(c))).join(', ')}</small></span><span class="tc ${c.length?'on':''}">${c.length}</span>${c.length?`<a class="tg" href="roleta/?r=${t.k}#voucher-${c[0]}">${L('Girar','Spin')}</a>`:`<a class="tg off" href="roleta/?r=${t.k}">${L('Ver','View')}</a>`}</div>`}).join('')+(old?`<div class="trow"><span class="ti">🎰</span><span class="tn"><b>${L('Ticket antigo','Old ticket')}</b><small>${L('Vale em qualquer roleta','Works on any wheel')}</small></span><span class="tc on">${old}</span><a class="tg" href="roleta/#voucher-${all.find(x=>!/-[ARD]$/.test(x))}">${L('Girar','Spin')}</a></div>`:'');
@@ -766,7 +769,7 @@ async function openPay(){
     const msg=`Olá! Fiz o pedido ${txid} e paguei ${tot.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})} no Pix.\n${lista}\nNick: ${nick}\nServidor: ${srv||'-'}\nEntrega: ${quando}${LANG==='en'?'\nIdioma do cliente: inglês':''}\n(segue o comprovante)`;
     $('dlgBody').innerHTML=`<div class="ok"><svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="40" fill="var(--pix)"/><path d="M42 20v24l14 8" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg><h2 style="margin:10px 0 6px">${L('Pedido reservado','Order booked')}</h2><p id="okMsg"></p><p class="why">${L((AGENDA_URL?'O vendedor confere o Pix e confirma sua entrega.':'O vendedor confere o Pix e confirma o horário da entrega pelo WhatsApp.')+' Envie o comprovante pelo WhatsApp para agilizar.','The seller checks the Pix payment and confirms your delivery. Send the receipt on WhatsApp to speed things up.')}</p><div class="btns"><a class="pay" id="wa" style="text-decoration:none" target="_blank" rel="noopener">${L('Enviar comprovante no WhatsApp','Send receipt on WhatsApp')}</a><button class="ghost" id="again">${L('Fazer outro pedido','Place another order')}</button></div><p class="why">${L('WhatsApp do vendedor','Seller\'s WhatsApp')}: +${OWNER_WA}</p></div>`;
     $('okMsg').textContent=L(`Valeu, ${nick}! Entrega ${quando}. Fique online nesse horário.`,`Thanks, ${nick}! Delivery ${quandoEn} (Brasília time). Be online at that time.`);
-    const won=TIX_TYPES.filter(t=>ids.some(k=>t.cats.includes(byId(k).c))).map(t=>({t,code:txid+'-'+t.s}));
+    const won=!ROLETA_ATIVA?[]:TIX_TYPES.filter(t=>ids.some(k=>t.cats.includes(byId(k).c))).map(t=>({t,code:txid+'-'+t.s}));
     {const tk=store.get('roleta_tickets',[]);won.forEach(w=>{if(!tk.includes(w.code))tk.push(w.code)});store.set('roleta_tickets',tk);renderTix()}
     $('okMsg').insertAdjacentHTML('afterend',won.map(w=>`<a class="vchip" href="roleta/?r=${w.t.k}#voucher-${w.code}">${w.t.ic} ${L('Você ganhou 1 ticket da roleta de','You won 1 ticket for the')} ${L(w.t.n,w.t.en)}${L('',' wheel')}: <b>${w.code}</b><span>${L('Toque para girar','Tap to spin')}</span></a>`).join(''));
     $('wa').href='https://wa.me/'+OWNER_WA+'?text='+encodeURIComponent(msg+(won.length?`\nTickets da roleta: ${won.map(w=>w.code+' ('+w.t.n+')').join(', ')}`:''));

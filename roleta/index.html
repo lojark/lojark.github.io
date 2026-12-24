@@ -218,6 +218,10 @@ body[data-r=dinos] .skip input{accent-color:#4ade80}
 </style>
 </head>
 <body>
+<!-- Roleta ligada/desligada: troque false por true para reativar -->
+<script>const ROLETA_ATIVA=false;if(!ROLETA_ATIVA)document.documentElement.classList.add('roff')</script>
+<style>#roff{display:none}.roff body>*:not(#roff){display:none!important}.roff #roff{display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center;padding:24px;font-family:Inter,system-ui,sans-serif;color:#e5e7eb;background:#0b1220}#roff h1{font-size:28px;margin:0 0 10px}#roff p{margin:0 0 22px;color:#9ca3af}#roff a{display:inline-block;padding:14px 22px;border-radius:12px;background:#7dd3fc;color:#082f49;font-weight:800;text-decoration:none}</style>
+<div id="roff"><div><h1>🎰 Roleta desativada</h1><p>A roleta não está disponível no momento.</p><a href="../">Voltar para a loja</a></div></div>
 <section class="band top"><div class="wrap">
   <a class="back" href="../">← Voltar para a loja</a>
   <h1>Roleta <b>LojARK</b></h1>
