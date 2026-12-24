@@ -119,7 +119,13 @@ h2.sec{font-size:clamp(26px,4vw,34px)}
 footer{color:var(--soft);font-size:13px;text-align:center}
 @media(max-width:720px){.game{grid-template-columns:minmax(0,1fr)}.tile i{font-size:7px}}
 @media(prefers-reduced-motion:reduce){.tile.won,.card,.rays{animation:none}}
-#hubtix .tsum{font-size:11px;opacity:.85}
+.creds{grid-column:1/-1;display:flex;flex-direction:column;gap:6px}
+.creds h3{margin:4px 0 0;font-size:14px;color:var(--soft)}
+.cred{display:flex;align-items:center;gap:10px;background:#0f2133;border:1px solid #2f587a;border-radius:10px;padding:8px 10px;font-size:13px;color:#cfe9fb}
+.cred span{flex:1;min-width:0}.cred b{display:block;font-size:14px;color:#fff}.cred small{display:block;opacity:.8;overflow-wrap:anywhere;text-align:left;grid-column:auto}
+.cred button{flex:none;border:0;border-radius:9px;padding:9px 14px;font:800 15px Teko,"Exo 2",sans-serif;letter-spacing:.03em;background:var(--lime,#a3e635);color:#111;cursor:pointer}
+.cred.wait{opacity:.85}.cred.done{opacity:.55}
+.creds .rf{align-self:center;background:none;border:0;color:#9fd8f7;text-decoration:underline;font-size:13px;cursor:pointer}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style id="tema-azul">
@@ -218,7 +224,7 @@ body[data-r=dinos] .skip input{accent-color:#4ade80}
 </style>
 </head>
 <body>
-<!-- Roleta ligada/desligada: troque false por true para reativar -->
+<!-- Roleta ligada/desligada: troque false por true para reativar (desligada em 24/12/2026) -->
 <script>const ROLETA_ATIVA=false;if(!ROLETA_ATIVA)document.documentElement.classList.add('roff')</script>
 <style>#roff{display:none}.roff body>*:not(#roff){display:none!important}.roff #roff{display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center;padding:24px;font-family:Inter,system-ui,sans-serif;color:#e5e7eb;background:#0b1220}#roff h1{font-size:28px;margin:0 0 10px}#roff p{margin:0 0 22px;color:#9ca3af}#roff a{display:inline-block;padding:14px 22px;border-radius:12px;background:#7dd3fc;color:#082f49;font-weight:800;text-decoration:none}</style>
 <div id="roff"><div><h1>🎰 Roleta desativada</h1><p>A roleta não está disponível no momento.</p><a href="../">Voltar para a loja</a></div></div>
@@ -228,7 +234,7 @@ body[data-r=dinos] .skip input{accent-color:#4ade80}
   <p class="lead">Toque em girar: a luz corre pelos itens e para no seu prêmio. Quanto mais raro, mais difícil de sair.</p>
   <nav class="rtabs" id="rtabs"></nav>
   <p class="rdesc" id="rdesc"></p>
-  <span class="note" id="note" hidden>Prévia de teste: nada é salvo na planilha e o Pix não precisa ser pago.</span>
+  <span class="note" id="note" hidden>Prévia de teste: nada é salvo na planilha e o Pix não precisa ser pago. A compra libera sozinha em 15 segundos, como se o vendedor tivesse confirmado o Pix.</span>
   <div class="game">
     <div class="board"><div class="ring" id="ring">
       <div class="plate" id="plate">ROLETA</div>
@@ -237,12 +243,13 @@ body[data-r=dinos] .skip input{accent-color:#4ade80}
     <div class="spinbar">
       <button class="spin" id="spin"><span>GIRAR</span><em id="hubprice">R$ 1,99</em></button>
       <label class="skip"><input type="checkbox" id="skip"> Pular animação</label>
-      <small id="hubtix">ou use seu ticket</small>
+      <div class="creds" id="creds"></div>
       <div class="pity" id="pity"></div>
     </div></div>
     <div class="side">
       <ol class="how">
-        <li><span><b>Pague <span class="pr">R$ 1,99</span> no Pix</b> ou use um ticket. Cada compra na loja dá 1 ticket da roleta do tipo de item comprado (Âmbar, Recursos ou Dinos).</span></li>
+        <li><span><b>Compre giros no Pix</b> (<span class="pr">R$ 1,99</span> cada) ou use um ticket. Cada compra na loja dá 1 ticket da roleta do tipo de item comprado (Âmbar, Recursos ou Dinos).</span></li>
+        <li><span><b>Espere o vendedor confirmar o Pix.</b> Aí o botão Girar libera aqui em "Meus giros".</span></li>
         <li><span><b>Gire a roleta</b> e veja o prêmio na hora.</span></li>
         <li><span><b>Receba no jogo</b> no dia e horário que você escolher.</span></li>
       </ol>
@@ -261,14 +268,15 @@ body[data-r=dinos] .skip input{accent-color:#4ade80}
 <div class="win" id="sheet" hidden>
   <div class="panel" role="dialog" aria-modal="true" aria-labelledby="shTitle">
     <div id="step1">
-      <h2 id="shTitle">Antes de girar</h2>
+      <h2 id="shTitle">Comprar giros</h2>
       <div class="tabs" role="tablist">
-        <button type="button" id="tPix" aria-pressed="true">Pagar <span class="pr">R$ 1,99</span></button>
-        <button type="button" id="tVou" aria-pressed="false">Tenho ticket</button>
+        <button type="button" id="tPix" aria-pressed="true">Comprar <span class="pr">R$ 1,99</span></button>
+        <button type="button" id="tVou" aria-pressed="false">Tenho código</button>
       </div>
       <div class="packs" id="packs"></div>
-      <label for="fVou" id="lVou" hidden>Código do ticket (o número do seu pedido na loja)</label>
-      <input id="fVou" hidden placeholder="Ex.: PEDM9X2K4QZ-D ou EVTAB12CD-D" autocapitalize="characters" autocomplete="off">
+      <label for="fVou" id="lVou" hidden>Código do giro, ticket ou evento</label>
+      <input id="fVou" hidden placeholder="Ex.: GIROM9X2K4QZ, PEDM9X2K4QZ-D ou EVTAB12CD-D" autocapitalize="characters" autocomplete="off">
+      <div id="who">
       <label for="fNick">Seu nick no jogo</label>
       <input id="fNick" autocomplete="nickname" maxlength="40">
       <label for="fSrv">Servidor</label>
@@ -279,6 +287,7 @@ body[data-r=dinos] .skip input{accent-color:#4ade80}
       <div class="chips" id="fDays"></div>
       <label>Horário</label>
       <div id="fSlots"></div>
+      </div>
       <p class="err" id="err" aria-live="polite"></p>
       <button class="go" id="next">Continuar</button>
       <button class="ghost" id="close1">Cancelar</button>
@@ -289,10 +298,16 @@ body[data-r=dinos] .skip input{accent-color:#4ade80}
       <div class="qr" id="qr"></div>
       <div class="code" id="code"></div>
       <button class="ghost" id="copy">Copiar código Pix</button>
-      <p class="hint">Cada giro fica registrado com o seu nick. O prêmio só é entregue depois que o Pix cair; giros sem pagamento são cancelados.</p>
+      <p class="hint">Depois de pagar, toque em "Já paguei". Assim que o vendedor confirmar o Pix, seus giros liberam aqui na roleta.</p>
       <p class="err" id="err2" aria-live="polite"></p>
-      <button class="go" id="paid">Já paguei, girar!</button>
+      <button class="go" id="paid">Já paguei</button>
       <button class="ghost" id="back2">Voltar</button>
+    </div>
+    <div id="step3" hidden>
+      <h2>Pedido enviado ✅</h2>
+      <p class="hint">Seu pedido <b id="s3code"></b> foi registrado. Mande o comprovante no WhatsApp. Assim que o vendedor confirmar o Pix, o botão <b>Girar</b> libera em "Meus giros", aqui nesta página.</p>
+      <a class="go" id="s3wa" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">Enviar comprovante no WhatsApp</a>
+      <button class="ghost" id="s3ok">Fechar</button>
     </div>
   </div>
 </div>
@@ -378,7 +393,7 @@ $('hubprice').textContent=brl(PRECO_GIRO);
 $('sim').innerHTML='';renderTable();
 }
 applyR(RK);
-$('rtabs').onclick=e=>{const b=e.target.closest('[data-r]');if(!b||busy||b.dataset.r===RK)return;applyR(b.dataset.r);if(typeof updTix==='function')updTix();updPity();renderPacks();try{history.replaceState(null,'','?r='+RK+location.hash)}catch(x){}};
+$('rtabs').onclick=e=>{const b=e.target.closest('[data-r]');if(!b||busy||b.dataset.r===RK)return;applyR(b.dataset.r);if(typeof renderCreds==='function')renderCreds();updPity();renderPacks();try{history.replaceState(null,'','?r='+RK+location.hash)}catch(x){}};
 
 // ===== CONFIGURAÇÃO DO GIRO =====
 const PIX={key:'+5542998756173',name:'BR SERV PVE',city:'SAO PAULO'};
@@ -409,57 +424,112 @@ function renderSlots(){
 }
 $('fDays').onclick=e=>{const b=e.target.closest('[data-day]');if(!b)return;selDay=b.dataset.day;selSlot=null;renderDays();renderSlots()};
 $('fSlots').onclick=e=>{const b=e.target.closest('[data-slot]');if(!b)return;selSlot=b.dataset.slot;renderSlots()};
-const setMode=m=>{mode=m;$('tPix').setAttribute('aria-pressed',m==='pix');$('tVou').setAttribute('aria-pressed',m==='vou');$('fVou').hidden=$('lVou').hidden=m!=='vou';$('packs').hidden=m!=='pix';$('next').textContent=m==='vou'?'Usar ticket e girar!':'Continuar para o Pix'};
+const setMode=m=>{mode=m;$('tPix').setAttribute('aria-pressed',m==='pix');$('tVou').setAttribute('aria-pressed',m==='vou');$('fVou').hidden=$('lVou').hidden=m!=='vou';$('who').hidden=m==='vou';$('packs').hidden=m!=='pix';$('shTitle').textContent=m==='vou'?'Usar código':'Comprar giros';$('next').textContent=m==='vou'?'Usar código e girar':'Continuar para o Pix · '+brl(packPrice(qty))};
 $('tPix').onclick=()=>{setMode('pix');renderPacks()};$('tVou').onclick=()=>setMode('vou');
-const showStep=n=>{$('step1').hidden=n!==1;$('step2').hidden=n!==2;$('sheet').querySelector('.panel').scrollTop=0};
+const showStep=n=>{[1,2,3].forEach(k=>$('step'+k).hidden=n!==k);$('sheet').querySelector('.panel').scrollTop=0};
 let busy=false;
-$('spin').onclick=()=>{if(busy)return;$('err').textContent='';$('err2').textContent='';pending=null;setMode(mode);renderPacks();renderDays();renderSlots();showStep(1);$('sheet').hidden=false;sync()};
+const openSheet=m=>{$('err').textContent='';$('err2').textContent='';pending=null;setMode(m||mode);renderPacks();renderDays();renderSlots();showStep(1);$('sheet').hidden=false;sync()};
+// Girar: usa um giro já liberado desta roleta; se não tiver, abre a compra
+$('spin').onclick=()=>{if(busy)return;const c=credsReady(RK)[0];if(c)return spinCode(c);openSheet()};
 const closeSheet=()=>{$('sheet').hidden=true};
-$('close1').onclick=closeSheet;$('back2').onclick=()=>showStep(1);
+$('close1').onclick=closeSheet;$('back2').onclick=()=>showStep(1);$('s3ok').onclick=closeSheet;
+const CODE_RE=/^(GIRO[A-Z0-9]{5,}|PED[A-Z0-9]{5,}-[ARD]|PED[A-Z0-9]{5,}|EVT[A-Z0-9]{6}-[ARD])$/;
 function check(){
+  if(mode==='vou'){const v=$('fVou').value.trim().toUpperCase().replace(/\s/g,'');if(!CODE_RE.test(v))return 'Digite o código (começa com GIRO, PED ou EVT).';return ''}
   const nick=$('fNick').value.trim(),srv=$('fSrv').value,wa=$('fWa').value.trim();
-  if(mode==='vou'){const v=$('fVou').value.trim().toUpperCase().replace(/\s/g,'');if(!/^(PED[A-Z0-9]{5,}(-[ARD])?|EVT[A-Z0-9]{6}-[ARD])$/.test(v))return 'Digite o código do ticket (começa com PED ou EVT).';{const m=v.match(/-([ARD])$/);if(m&&m[1]!==TSUF[RK])return 'Esse ticket é da roleta de '+TNOME[m[1]]+'. Troque de roleta lá em cima para usar.'}if(store.get('roleta_vouchers',[]).includes(v))return 'Esse ticket já foi usado neste celular.'}
-  if(!nick)return 'Digite seu nick no jogo.';if(!srv)return 'Escolha o servidor.';if(wa.replace(/\D/g,'').length<10)return 'Digite seu WhatsApp com DDD.';if(!selSlot)return 'Escolha o horário da entrega.';
+  if(nick.length<3)return 'Digite seu nick no jogo.';if(!srv)return 'Escolha o servidor.';if(wa.replace(/\D/g,'').length<10)return 'Digite seu WhatsApp com DDD.';if(!selSlot)return 'Escolha o horário da entrega.';
   return '';
 }
-$('next').onclick=()=>{
+$('next').onclick=async()=>{
   const e=check();$('err').textContent=e;if(e)return;
+  if(mode==='vou'){const v=$('fVou').value.trim().toUpperCase().replace(/\s/g,'');addCred(v);$('err').textContent='Conferindo o código...';$('next').disabled=true;
+    const r=await srvSaldo(v);$('next').disabled=false;CRED[v]=r;renderCreds();
+    if(!r.ok){$('err').textContent=r.erro==='rede'?'Não deu para conferir agora. Verifique a internet e tente de novo.':'Código não encontrado. Confira se digitou certo.';return}
+    $('err').textContent=credMsg(r);if(r.status!=='confirmado'||r.restam<1)return;
+    $('fVou').value='';closeSheet();return spinCode(v)}
   store.set('roleta_me',{nick:$('fNick').value.trim(),srv:$('fSrv').value,wa:$('fWa').value.trim()});
-  if(mode==='vou')return commit($('err'));
-  const txid='GIRO'+Date.now().toString(36).toUpperCase();pending={txid,its:null,n:qty};const val=packPrice(qty);
+  const txid='GIRO'+Date.now().toString(36).toUpperCase();pending={txid,n:qty,rk:RK};const val=packPrice(qty);
   $('step2').querySelectorAll('.pr').forEach(e=>e.textContent=brl(val));
   const code=pixPayload(val,txid);$('code').textContent=code;
   try{const q=qrcode(0,'M');q.addData(code);q.make();$('qr').innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true})}catch(x){$('qr').innerHTML='<p style="color:#333;margin:0">Use o copia e cola abaixo.</p>'}
   $('copy').textContent='Copiar código Pix';showStep(2);
 };
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('code').textContent);$('copy').textContent='Código copiado!'}catch(e){const r=document.createRange();r.selectNodeContents($('code'));getSelection().removeAllRanges();getSelection().addRange(r);$('copy').textContent='Selecionado: copie manualmente'}};
-$('paid').onclick=()=>commit($('err2'));
-async function commit(errEl){
-  const vou=mode==='vou'?$('fVou').value.trim().toUpperCase().replace(/\s/g,''):'';
-  if(!pending)pending={txid:'GIRO'+Date.now().toString(36).toUpperCase(),its:null,n:1};
-  if(vou)pending.n=1;
-  if(!pending.its){const x=drawMany(pending.n);pending.its=x.its;pending.pc=x.pc;pending.ex=x.ex} // o resultado é sorteado uma vez e não muda
-  const its=pending.its,n=its.length,val=packPrice(n),it=its.slice().sort((a,b)=>b[4]-a[4]||b[2]-a[2])[0],[d,h]=selSlot.split(' ');
-  const info={pedido:pending.txid,data:d,hora:h,nick:$('fNick').value.trim(),servidor:$('fSrv').value,whatsapp:$('fWa').value.trim(),hall:true,
-    ticket:vou,itens:`ROLETA ${R.nome.toUpperCase()} ${vou?'(ticket '+vou+')':'(Pix '+brl(val)+(n>1?' · '+n+' giros':'')+')'}: ${its.map(x=>x[1]+' ['+TIERS[x[4]].n+']').join('; ')}`,total:vou?0:val};
-  const btns=[$('next'),$('paid')];btns.forEach(b=>b.disabled=true);errEl.textContent='Registrando seu giro...';
-  let res={ok:true};
-  if(AGENDA_URL){try{const r=await fetch(AGENDA_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(info)});res=await r.json()}catch(x){res={ok:false}}}
-  btns.forEach(b=>b.disabled=false);
+$('paid').onclick=async()=>{
+  if(!pending)return showStep(1);
+  const [d,h]=selSlot.split(' '),nick=$('fNick').value.trim(),srv=$('fSrv').value,wa=$('fWa').value.trim(),val=packPrice(pending.n);
+  const info={acao:'roleta_comprar',pedido:pending.txid,letra:TSUF[pending.rk],giros:pending.n,data:d,hora:h,nick,servidor:srv,whatsapp:wa,hall:true,total:val};
+  $('paid').disabled=true;$('err2').textContent='Registrando seu pedido...';
+  const res=await srvPost(info);$('paid').disabled=false;
   if(!res.ok){
-    if(res.erro==='ticket_usado'){const u=store.get('roleta_vouchers',[]);if(!u.includes(vou)){u.push(vou);store.set('roleta_vouchers',u)}$('fVou').value='';updTix();showStep(1);$('err').textContent='Esse ticket já foi usado. Cada ticket vale só 1 giro.'}
-    else if(res.erro==='ocupado'){remote.ocupados.add(selSlot);selSlot=null;showStep(1);renderSlots();$('err').textContent='Esse horário acabou de ser reservado. Escolha outro.'}
-    else errEl.textContent='Não deu para registrar agora. Verifique a internet e tente de novo.';
+    if(res.erro==='ocupado'){(res.ocupados||[]).forEach(x=>remote.ocupados.add(x));remote.ocupados.add(selSlot);selSlot=null;showStep(1);renderSlots();$('err').textContent='Esse horário acabou de ser reservado. Escolha outro.'}
+    else if(res.erro==='muitos_sem_pagar')$('err2').textContent='Você já tem pedidos esperando o Pix ser confirmado. Aguarde a confirmação antes de comprar mais.';
+    else if(res.erro==='horario_invalido'){showStep(1);$('err').textContent='Escolha outro horário de entrega.'}
+    else $('err2').textContent='Não deu para registrar agora. Verifique a internet e tente de novo.';
     return;
   }
-  errEl.textContent='';
-  if(vou){const u=store.get('roleta_vouchers',[]);u.push(vou);store.set('roleta_vouchers',u)}
-  if(vou){$('fVou').value='';setMode('pix');updTix()}
-  const dt=new Date(d+'T12:00');
-  store.set(pk(),pending.pc);store.set('roleta_won',pending.ex);updPity();
-  order={...info,vou,its,val,quando:`${dt.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})}, às ${h}`};
-  pending=null;closeSheet();spin(it);
+  $('err2').textContent='';const code=pending.txid,tot=res.total||val;
+  addCred(code);CRED[code]={ok:true,status:'aguardando',letra:TSUF[pending.rk],giros:pending.n,usados:0,restam:pending.n,premios:[],nick,data:d,hora:h};renderCreds();
+  const dt=new Date(d+'T12:00'),quando=`${dt.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})}, às ${h}`;
+  const msg=`Olá! Comprei ${pending.n} ${pending.n>1?'giros':'giro'} na roleta de ${ROLETAS[pending.rk].nome} da LojARK (pedido ${code}) e paguei ${brl(tot)} no Pix.\nNick: ${nick}\nServidor: ${srv}\nEntrega: ${quando}\n(segue o comprovante)`;
+  $('s3code').textContent=code;$('s3wa').href=`https://wa.me/${OWNER_WA}?text=${encodeURIComponent(msg)}`;
+  pending=null;showStep(3);
+};
+
+// ---- Meus giros: códigos guardados neste celular; quem libera é a planilha ----
+const CRED={};
+const credList=()=>store.get('roleta_creditos',[]);
+const addCred=c=>{const l=credList();if(!l.includes(c)){l.unshift(c);store.set('roleta_creditos',l.slice(0,40))}};
+const rkOf=L=>Object.keys(TSUF).find(k=>TSUF[k]===L);
+const credsReady=rk=>credList().filter(c=>{const r=CRED[c];return r&&r.ok&&r.status==='confirmado'&&r.restam>0&&rkOf(r.letra)===rk});
+const credMsg=r=>r.status==='aguardando'?'Esperando o vendedor confirmar o pagamento. Assim que confirmar, o Girar libera aqui.':r.status==='cancelado'?'Esse pedido foi cancelado.':r.restam<1?'Esse código já foi usado.':'';
+function renderCreds(){
+  const rows=credList().map(c=>[c,CRED[c]]).filter(([c,r])=>r&&r.ok&&!(r.status==='cancelado')&&(r.restam>0||r.status==='aguardando'));
+  $('creds').innerHTML=rows.length?`<h3>🎟️ Meus giros</h3>${rows.map(([c,r])=>{const rk=rkOf(r.letra),nm=ROLETAS[rk]?ROLETAS[rk].nome:'';const ok=r.status==='confirmado';
+    return `<div class="cred ${ok?'':'wait'}"><span><b>${esc(nm)} · ${ok?r.restam+' de '+r.giros+(r.giros>1?' giros':' giro'):'aguardando confirmação do Pix'}</b><small>${esc(c)}</small></span>${ok?`<button type="button" data-spin="${esc(c)}">GIRAR</button>`:''}</div>`}).join('')}<button type="button" class="rf" id="rf">Atualizar</button>`:`<small>Tem um código de giro, ticket ou evento? <a href="#" id="usecode">Usar código</a></small>`;
+  const n=credsReady(RK).reduce((s,c)=>s+CRED[c].restam,0);
+  $('spin').firstChild.textContent=busy?'...':n?'GIRAR ('+n+')':'GIRAR';$('hubprice').hidden=!!n;
 }
+$('creds').onclick=e=>{const b=e.target.closest('[data-spin]');if(b){if(!busy)spinCode(b.dataset.spin);return}
+  if(e.target.id==='rf'){e.target.textContent='Atualizando...';refreshCreds()}
+  if(e.target.id==='usecode'){e.preventDefault();openSheet('vou')}};
+async function refreshCreds(){await Promise.all(credList().slice(0,15).map(async c=>{const r=await srvSaldo(c);if(r.ok||r.erro==='nao_achado')CRED[c]=r}));renderCreds()}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshCreds()});
+setInterval(()=>{if(!document.hidden&&!busy&&credList().some(c=>CRED[c]&&CRED[c].status==='aguardando'))refreshCreds()},30000);
+
+async function spinCode(code){
+  const r0=CRED[code],rk=r0&&rkOf(r0.letra);
+  if(rk&&rk!==RK){applyR(rk);try{history.replaceState(null,'','?r='+rk)}catch(x){}}
+  busy=true;$('spin').disabled=true;renderCreds();
+  const res=await srvPost({acao:'roleta_girar',codigo:code});
+  if(!res.ok){busy=false;$('spin').disabled=false;const s=await srvSaldo(code);if(s.ok)CRED[code]=s;renderCreds();
+    alert0(res.erro==='rede'?'Não deu para girar agora. Verifique a internet e tente de novo.':credMsg(s.ok?s:res)||'Esse código não está liberado.');return}
+  const it=ITEMS.find(x=>x[0]===res.item)||ITEMS.find(x=>x[1]===res.nome);
+  CRED[code]=Object.assign({},r0||{},{ok:true,status:'confirmado',letra:res.letra,giros:res.giros,restam:res.restam});
+  store.set(pk(),res.pity||0);{const w=store.get('roleta_won',[]);if(!w.includes(it[0]))w.push(it[0]);store.set('roleta_won',w)}updPity();
+  const dt=res.data?new Date(res.data+'T12:00'):null;
+  order={pedido:code,nick:res.nick,quando:dt?`${dt.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})}, às ${res.hora}`:'o vendedor combina com você',its:[it],restam:res.restam};
+  spin(it);
+}
+const alert0=t=>{const b=$('creds');b.insertAdjacentHTML('afterbegin',`<p class="err">${esc(t)}</p>`);setTimeout(()=>{const p=b.querySelector('.err');p&&p.remove()},6000)};
+
+// ---- Conversa com a planilha (sem AGENDA_URL: prévia de teste que finge ser a planilha) ----
+async function srvSaldo(c){
+  if(!AGENDA_URL)return fakeSrv({acao:'roleta_saldo',codigo:c});
+  try{const r=await fetch(AGENDA_URL+'?acao=roleta_saldo&codigo='+encodeURIComponent(c));return await r.json()}catch(e){return {ok:false,erro:'rede'}}}
+async function srvPost(o){
+  if(!AGENDA_URL)return fakeSrv(o);
+  try{const r=await fetch(AGENDA_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)});return await r.json()}catch(e){return {ok:false,erro:'rede'}}}
+function fakeSrv(o){ // prévia: compra fica "aguardando" por 15 s (como se o vendedor estivesse conferindo) e depois libera
+  const db=store.get('fake_srv',{}),now=Date.now();
+  const get=c=>{let r=db[c];if(!r&&/^(PED|EVT)/.test(c)){const m=c.match(/-([ARD])$/);r=db[c]={letra:m?m[1]:'R',giros:1,premios:[],t:now-99999,nick:'Teste'}}
+    if(!r)return null;return {ok:true,status:now-r.t>15000?'confirmado':'aguardando',letra:r.letra,giros:r.giros,usados:r.premios.length,restam:r.giros-r.premios.length,premios:r.premios,nick:r.nick,data:r.data||'',hora:r.hora||'',pity:store.get('roleta_pity_'+rkOf(r.letra),0)}};
+  let out;
+  if(o.acao==='roleta_comprar'){db[o.pedido]={letra:o.letra,giros:o.giros,premios:[],t:now,nick:o.nick,data:o.data,hora:o.hora};out={ok:true,total:packPrice(o.giros)}}
+  else if(o.acao==='roleta_saldo')out=get(o.codigo)||{ok:false,erro:'nao_achado'};
+  else if(o.acao==='roleta_girar'){const r=get(o.codigo);if(!r)out={ok:false,erro:'nao_achado'};else if(r.status!=='confirmado')out=Object.assign(r,{ok:false,erro:'aguardando'});else if(r.restam<1)out=Object.assign(r,{ok:false,erro:'sem_giros'});
+    else{const x=drawMany(1),it=x.its[0];db[o.codigo].premios.push(it[1]);out={ok:true,item:it[0],nome:it[1],rar:it[4],letra:r.letra,giros:r.giros,restam:r.restam-1,pity:x.pc,nick:r.nick,data:r.data,hora:r.hora}}}
+  store.set('fake_srv',db);return out}
 const f=(id,v)=>id+String(v.length).padStart(2,'0')+v;
 const ascii=s=>s.normalize('NFD').replace(/[^\x20-\x7E]/g,'');
 function crc16(s){let c=0xFFFF;for(let i=0;i<s.length;i++){c^=s.charCodeAt(i)<<8;for(let j=0;j<8;j++)c=(c&0x8000)?((c<<1)^0x1021):(c<<1);c&=0xFFFF}return c.toString(16).toUpperCase().padStart(4,'0')}
@@ -488,12 +558,12 @@ function spin(it){
 function land(it,el){
   el.classList.remove('on');el.classList.add('won');$('ring').classList.add('dim');
   const T=TIERS[it[4]],o=order,many=o.its.length>1;
-  const msg=`Olá! Girei a roleta de ${R.nome} da LojARK (pedido ${o.pedido}) ${o.vou?'com o ticket '+o.vou:'e paguei '+brl(o.val)+' no Pix'+(many?' ('+o.its.length+' giros)':'')}.\n${many?'Prêmios:\n'+o.its.map(x=>'- '+x[1]+' ('+TIERS[x[4]].n+')').join('\n'):'Prêmio: '+it[1]+' ('+T.n+')'}\nNick: ${o.nick}\nServidor: ${o.servidor}\nEntrega: ${o.quando}${o.vou?'':'\n(segue o comprovante)'}`;
+  const msg=`Olá! Girei a roleta de ${R.nome} da LojARK com o código ${o.pedido}.\nPrêmio: ${it[1]} (${T.n})\nNick: ${o.nick}\nEntrega: ${o.quando}`;
   setTimeout(()=>{
     $('card').style.setProperty('--tc',T.c);
-    $('card').innerHTML=`<div class="rays"></div><span class="rar">${esc(T.n.toUpperCase())}</span><div class="pic">${pic(it)}</div><h2>${esc(it[1])}</h2>${many?`<p>Seus ${o.its.length} prêmios:</p><div class="many">${o.its.map(x=>`<div style="--tc:${TIERS[x[4]].c}">${pic(x)}<span><em>${esc(TIERS[x[4]].n)}</em>${esc(x[1])}</span></div>`).join('')}</div>`:`<p>${it[2]?'Valor na loja: '+brl(it[2])+' · ':''}chance deste item: ${pct(T.pct/byTier[it[4]].length)}</p>`}<div class="ord">Pedido <b>${esc(o.pedido)}</b><br>Entrega: ${esc(o.quando)}<br>${o.vou?'Ticket '+esc(o.vou)+': o vendedor confere e entrega.':'O vendedor confere o Pix e entrega no horário.'}</div><a class="go" href="https://wa.me/${OWNER_WA}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${o.vou?'Avisar no WhatsApp':'Enviar comprovante no WhatsApp'}</a><button id="ok">Fechar</button><p style="margin:8px 0 0">WhatsApp do vendedor: +${OWNER_WA}</p>`;
+    $('card').innerHTML=`<div class="rays"></div><span class="rar">${esc(T.n.toUpperCase())}</span><div class="pic">${pic(it)}</div><h2>${esc(it[1])}</h2>${many?`<p>Seus ${o.its.length} prêmios:</p><div class="many">${o.its.map(x=>`<div style="--tc:${TIERS[x[4]].c}">${pic(x)}<span><em>${esc(TIERS[x[4]].n)}</em>${esc(x[1])}</span></div>`).join('')}</div>`:`<p>${it[2]?'Valor na loja: '+brl(it[2])+' · ':''}chance deste item: ${pct(T.pct/byTier[it[4]].length)}</p>`}<div class="ord">Código <b>${esc(o.pedido)}</b><br>Entrega: ${esc(o.quando)}<br>O prêmio ficou registrado no seu pedido.${o.restam>0?'<br>Você ainda tem <b>'+o.restam+(o.restam>1?' giros':' giro')+'</b>.':''}</div><a class="go" href="https://wa.me/${OWNER_WA}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Avisar no WhatsApp</a><button id="ok">${o.restam>0?'Girar de novo':'Fechar'}</button><p style="margin:8px 0 0">WhatsApp do vendedor: +${OWNER_WA}</p>`;
     $('win').hidden=false;
-    $('ok').onclick=()=>{$('win').hidden=true;el.classList.remove('won');$('ring').classList.remove('dim');busy=false;$('spin').disabled=false;$('spin').firstChild.textContent='GIRAR'};
+    $('ok').onclick=()=>{$('win').hidden=true;el.classList.remove('won');$('ring').classList.remove('dim');busy=false;$('spin').disabled=false;renderCreds();if(o.restam>0)spinCode(o.pedido)};
     hist.unshift(...o.its);hist.length=Math.min(hist.length,5);
     $('hist').innerHTML=hist.map(h=>`<div style="--tc:${TIERS[h[4]].c}">${pic(h)}<span><em>${esc(TIERS[h[4]].n)}</em>${esc(h[1])}</span></div>`).join('');
   },reduce?100:900);
@@ -501,25 +571,18 @@ function land(it,el){
 renderDays();renderSlots();sync();
 // 3 tipos de ticket: -A Âmbar, -R Recursos, -D Dinos (ticket sem letra = antigo, vale em qualquer roleta)
 const TSUF={amber:'A',recursos:'R',dinos:'D'},TNOME={A:'Âmbar',R:'Recursos',D:'Dinos'};
-const tixLeft=()=>{const u=store.get('roleta_vouchers',[]);return store.get('roleta_tickets',[]).filter(x=>!u.includes(x))};
-const tixHere=()=>tixLeft().filter(x=>{const m=x.match(/-([ARD])$/);return !m||m[1]===TSUF[RK]});
-function updTix(){const all=tixLeft(),t=tixHere();
-  const cnt=Object.entries(TNOME).map(([s,n])=>({s,n,c:all.filter(x=>x.endsWith('-'+s)).length}));
-  $('hubtix').innerHTML=(t.length?`🎟️ Você tem ${t.length} ${t.length>1?'tickets':'ticket'} desta roleta`:'ou use seu ticket')+(all.length?`<br><span class="tsum">${cnt.map(x=>`${x.n}: <b>${x.c}</b>`).join(' · ')}</span>`:'');
-  const cur=$('fVou').value.trim().toUpperCase(),bad=cur&&/-[ARD]$/.test(cur)&&!cur.endsWith('-'+TSUF[RK]);
-  if(t.length&&(!cur||bad)){$('fVou').value=t[0];setMode('vou')}else if(bad){$('fVou').value='';setMode('pix')}}
-const vq=((location.hash.match(/^#voucher-((?:PED[A-Z0-9]+|EVT[A-Z0-9]{6})(?:-[ARD])?)$/i)||[])[1]||'').toUpperCase();
-if(vq){ // link de ticket: guarda no celular (aparece em Meus tickets) e já abre na roleta certa
-  if(!store.get('roleta_vouchers',[]).includes(vq)){const tk=store.get('roleta_tickets',[]);if(!tk.includes(vq)){tk.push(vq);store.set('roleta_tickets',tk)}}
-  const m=vq.match(/-([ARD])$/),want=m&&Object.keys(TSUF).find(k=>TSUF[k]===m[1]);
-  if(want&&want!==RK&&ROLETAS[want]){applyR(want);try{history.replaceState(null,"","?r="+want+location.hash)}catch(x){}}
-  $('fVou').value=vq;setMode('vou')}
-updTix();
+// tickets guardados pelo sistema antigo / pela loja: entram em "Meus giros"
+{const u=store.get('roleta_vouchers',[]);store.get('roleta_tickets',[]).filter(x=>!u.includes(x)).reverse().forEach(addCred)}
+const vq=((location.hash.match(/^#voucher-((?:PED[A-Z0-9]+|EVT[A-Z0-9]{6}|GIRO[A-Z0-9]+)(?:-[ARD])?)$/i)||[])[1]||'').toUpperCase();
+if(vq){ // link de ticket: guarda no celular (aparece em Meus giros) e já abre na roleta certa
+  addCred(vq);const m=vq.match(/-([ARD])$/),want=m&&rkOf(m[1]);
+  if(want&&want!==RK&&ROLETAS[want])applyR(want);try{history.replaceState(null,"","?r="+(want||RK))}catch(x){}}
+renderCreds();refreshCreds();
 function updPity(){const pc=Math.min(store.get(pk(),0),PITY-1),left=PITY-pc;
   $('pity').innerHTML=`<span>🍀 <b>${esc(TIERS[1].n)} ou melhor garantido</b> em até ${left} ${left>1?'giros':'giro'}</span><i><b style="width:${pc/(PITY-1)*100}%"></b></i>`}
 let qty=1;
 function renderPacks(){$('packs').innerHTML=PACKS.map(x=>`<button type="button" data-n="${x.n}" aria-pressed="${x.n===qty}"><b>${x.n} ${x.n>1?'giros':'giro'}</b><span>${brl(packPrice(x.n))}</span><small>${x.n>1?brl(packPrice(x.n)/x.n)+' cada':'avulso'}${x.n>=PITY?' · '+esc(TIERS[1].n)+'+ garantido':''}</small></button>`).join('');
-  $('tPix').querySelector('.pr').textContent=brl(packPrice(qty));$('next').textContent=mode==='vou'?'Usar ticket e girar!':'Continuar para o Pix · '+brl(packPrice(qty))}
+  $('tPix').querySelector('.pr').textContent=brl(packPrice(qty));$('next').textContent=mode==='vou'?'Usar código e girar':'Continuar para o Pix · '+brl(packPrice(qty))}
 $('packs').onclick=e=>{const b=e.target.closest('[data-n]');if(!b)return;qty=+b.dataset.n;renderPacks()};
 renderPacks();updPity();
 
