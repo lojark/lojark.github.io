@@ -234,24 +234,24 @@ body[data-r=dinos] .skip input{accent-color:#4ade80}
   <p class="lead">Toque em girar: a luz corre pelos itens e para no seu prêmio. Quanto mais raro, mais difícil de sair.</p>
   <nav class="rtabs" id="rtabs"></nav>
   <p class="rdesc" id="rdesc"></p>
-  <span class="note" id="note" hidden>Prévia de teste: nada é salvo na planilha e o Pix não precisa ser pago. A compra libera sozinha em 15 segundos, como se o vendedor tivesse confirmado o Pix.</span>
+  <span class="note" id="note" hidden>Prévia de teste: nada é salvo na planilha. Qualquer código PED...-G vale 5 giros e libera sozinho em 15 segundos, como se o vendedor tivesse confirmado o Pix.</span>
   <div class="game">
     <div class="board"><div class="ring" id="ring">
       <div class="plate" id="plate">ROLETA</div>
       <a class="hub" id="hub" href="#tiers"></a>
     </div>
     <div class="spinbar">
-      <button class="spin" id="spin"><span>GIRAR</span><em id="hubprice">R$ 1,99</em></button>
+      <button class="spin" id="spin"><span>GIRAR</span><em id="hubprice">1 giro</em></button>
       <label class="skip"><input type="checkbox" id="skip"> Pular animação</label>
       <div class="creds" id="creds"></div>
       <div class="pity" id="pity"></div>
     </div></div>
     <div class="side">
       <ol class="how">
-        <li><span><b>Compre giros no Pix</b> (<span class="pr">R$ 1,99</span> cada) ou use um ticket. Cada compra na loja dá 1 ticket da roleta do tipo de item comprado (Âmbar, Recursos ou Dinos).</span></li>
-        <li><span><b>Espere o vendedor confirmar o Pix.</b> Aí o botão Girar libera aqui em "Meus giros".</span></li>
+        <li><span><b>Compre giros na loja</b> (1, 5 ou 10). Cada compra de itens também dá 1 ticket da roleta do tipo de item comprado (Âmbar, Recursos ou Dinos).</span></li>
+        <li><span><b>Espere o vendedor confirmar o Pix.</b> Aí o botão Girar libera aqui em "Meus giros". Recursos gasta 1 giro; Âmbar e Dinos gastam 2.</span></li>
         <li><span><b>Gire a roleta</b> e veja o prêmio na hora.</span></li>
-        <li><span><b>Receba no jogo</b> no dia e horário que você escolher.</span></li>
+        <li><span><b>Marque a entrega</b> em "Meus giros" e receba o prêmio no jogo.</span></li>
       </ol>
       <h2>Raridades</h2>
       <div class="legend" id="legend"></div>
@@ -268,21 +268,12 @@ body[data-r=dinos] .skip input{accent-color:#4ade80}
 <div class="win" id="sheet" hidden>
   <div class="panel" role="dialog" aria-modal="true" aria-labelledby="shTitle">
     <div id="step1">
-      <h2 id="shTitle">Comprar giros</h2>
-      <div class="tabs" role="tablist">
-        <button type="button" id="tPix" aria-pressed="true">Comprar <span class="pr">R$ 1,99</span></button>
-        <button type="button" id="tVou" aria-pressed="false">Tenho código</button>
-      </div>
-      <div class="packs" id="packs"></div>
-      <label for="fVou" id="lVou" hidden>Código do giro, ticket ou evento</label>
-      <input id="fVou" hidden placeholder="Ex.: GIROM9X2K4QZ, PEDM9X2K4QZ-D ou EVTAB12CD-D" autocapitalize="characters" autocomplete="off">
-      <div id="who">
-      <label for="fNick">Seu nick no jogo</label>
-      <input id="fNick" autocomplete="nickname" maxlength="40">
-      <label for="fSrv">Servidor</label>
-      <select id="fSrv"><option value="">Selecione...</option></select>
-      <label for="fWa">WhatsApp</label>
-      <input id="fWa" type="tel" inputmode="tel" placeholder="(42) 90000-0000" maxlength="20">
+      <h2 id="shTitle">Usar código</h2>
+      <div id="buy"><p class="hint">Os giros são vendidos na loja, como um produto: <b>1, 5 ou 10 giros</b>. Depois que o vendedor confirmar seu Pix, eles aparecem sozinhos aqui em "Meus giros" (no mesmo celular da compra). Valem em qualquer roleta: Recursos gasta 1 giro, Âmbar e Dinos gastam 2.</p>
+      <a class="go" href="../" style="display:block;text-align:center;text-decoration:none;margin-bottom:14px">🛒 Comprar giros na loja</a></div>
+      <label for="fVou" id="lVou">Já tem um código? Digite aqui</label>
+      <input id="fVou" placeholder="Ex.: PEDM9X2K4QZ-G ou EVTAB12CD-D" autocapitalize="characters" autocomplete="off">
+      <div id="who" hidden>
       <label>Dia da entrega do prêmio</label>
       <div class="chips" id="fDays"></div>
       <label>Horário</label>
@@ -291,23 +282,6 @@ body[data-r=dinos] .skip input{accent-color:#4ade80}
       <p class="err" id="err" aria-live="polite"></p>
       <button class="go" id="next">Continuar</button>
       <button class="ghost" id="close1">Cancelar</button>
-    </div>
-    <div id="step2" hidden>
-      <h2>Pague <span class="pr">R$ 1,99</span> no Pix</h2>
-      <p class="hint">Abra o app do banco, escolha Pix e escaneie o código, ou copie e cole.</p>
-      <div class="qr" id="qr"></div>
-      <div class="code" id="code"></div>
-      <button class="ghost" id="copy">Copiar código Pix</button>
-      <p class="hint">Depois de pagar, toque em "Já paguei". Assim que o vendedor confirmar o Pix, seus giros liberam aqui na roleta.</p>
-      <p class="err" id="err2" aria-live="polite"></p>
-      <button class="go" id="paid">Já paguei</button>
-      <button class="ghost" id="back2">Voltar</button>
-    </div>
-    <div id="step3" hidden>
-      <h2>Pedido enviado ✅</h2>
-      <p class="hint">Seu pedido <b id="s3code"></b> foi registrado. Mande o comprovante no WhatsApp. Assim que o vendedor confirmar o Pix, o botão <b>Girar</b> libera em "Meus giros", aqui nesta página.</p>
-      <a class="go" id="s3wa" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">Enviar comprovante no WhatsApp</a>
-      <button class="ghost" id="s3ok">Fechar</button>
     </div>
   </div>
 </div>
@@ -333,7 +307,6 @@ const IMG='../img/';
 // Para mudar: preço, chances (pct soma 100) e itens de cada roleta. Item: [id, nome, preço na loja, foto, raridade 0..2]
 const ROLETAS={"recursos": {"nome": "Recursos", "ic": "📦", "desc": "Recursos para construir e criar.", "preco": 1.99, "tiers": [{"n": "Básico", "pct": 75, "c": "#94a3b8"}, {"n": "Normal", "pct": 20, "c": "#60a5fa"}, {"n": "Raro", "pct": 4, "c": "#c084fc"}, {"n": "Lendário", "pct": 1, "c": "#f59e0b"}], "items": [["r1", "10K de Madeira", 0, "rec/madeira", 0], ["r2", "10K de Pedra", 0, "rec/pedra", 0], ["r3", "10K de Palha", 0, "rec/palha", 0], ["r4", "10K de Fibra", 0, "rec/fibra", 0], ["r5", "10K de Metal", 0, "rec/metal", 1], ["r6", "10K de Biotoxina", 0, "rec/toxina", 1], ["r7", "10K de Obsidiana", 0, "rec/obsidiana", 1], ["r8", "10K de Sílex", 0, "rec/silex", 1], ["p77", "10K de Pérola Negra", 1.99, "rec/perola", 2], ["p79", "10K de Barra de Metal", 0.99, "rec/barra", 2], ["p78", "10K de Polímero", 1.99, "rec/polimero", 2], ["p80", "10K de Pasta de Cimentação", 0.99, "rec/cimento", 2], ["e50", "50K de Elemento Eire", 0, "71d89c52-efb7-4f31-9f3e-f495605691a7", 3]], "slots": [3, 0, 1, 0, 2, 0, 1, 0, 0, 2, 0, 1]}, "amber": {"nome": "Âmbar", "ic": "💎", "desc": "Âmbar direto na sua conta.", "preco": 2.99, "tiers": [{"n": "Básico", "pct": 90, "c": "#94a3b8"}, {"n": "Normal", "pct": 8.5, "c": "#60a5fa"}, {"n": "Raro", "pct": 1.2, "c": "#c084fc"}, {"n": "Lendário", "pct": 0.3, "c": "#f59e0b"}], "slots": [3, 0, 1, 0, 2, 0, 1, 0, 0, 2, 0, 1], "items": [["a3", "3K de Âmbar", 0, "96827a39-c8cc-4ea5-8714-ba4ea6138f90", 0], ["a5", "5K de Âmbar", 2.99, "96827a39-c8cc-4ea5-8714-ba4ea6138f90", 0], ["a10", "10K de Âmbar", 4.99, "96827a39-c8cc-4ea5-8714-ba4ea6138f90", 1], ["a50", "50K de Âmbar", 9.99, "96827a39-c8cc-4ea5-8714-ba4ea6138f90", 1], ["a100", "100K de Âmbar", 14.99, "08eecda7-c39b-480f-beb4-c350a60ed77c", 2], ["a1m", "1 Milhão de Âmbar", 19.99, "08eecda7-c39b-480f-beb4-c350a60ed77c", 2], ["a1b", "1 Bilhão de Âmbar", 29.99, "08eecda7-c39b-480f-beb4-c350a60ed77c", 2], ["a20b", "20 Bilhões de Âmbar", 49.99, "08eecda7-c39b-480f-beb4-c350a60ed77c", 3]]}, "dinos": {"nome": "Dinos", "ic": "🦖", "desc": "Casais de dinos e o Casal de Tusoteuthis como prêmio principal.", "preco": 3.99, "tiers": [{"n": "Normal", "pct": 88, "c": "#94a3b8"}, {"n": "Raro", "pct": 10, "c": "#60a5fa"}, {"n": "Lendário", "pct": 1.8, "c": "#c084fc"}, {"n": "Mítico", "pct": 0.2, "c": "#f59e0b"}], "items": [["p24", "Casal de Triceratops", 4.99, "dino/fc6d3e97-c479-489c-9a9c-f7d1d411119f", 0], ["p17", "Casal de Raptor", 7.99, "dino/a1c59534-f268-4522-b766-8cfb6ece4211", 0], ["p44", "Casal de Pteranodon", 7.99, "dino/f2040b04-daa8-444a-98ae-8f16fbd9696e", 0], ["p38", "Casal de Stegosaurus", 7.99, "dino/f7a9bde7-64b2-4fad-8719-da4c5517fde6", 0], ["p14", "Casal de Parasaur", 4.99, "dino/9d475697-c9f4-4f40-a40e-0d520b5c8d25", 0], ["p28", "Casal de Spinosaurus", 7.99, "dino/30ff79df-e27b-4f63-9791-679bd5284689", 1], ["p46", "Casal de Argentavis", 9.99, "dino/b35a5110-2538-4184-a2bf-fd0843b3f6d4", 1], ["p41", "Casal de Therizinosaurus", 7.99, "dino/16ff7ad4-1683-4e57-90ab-bf9861beb7e2", 1], ["p22", "Casal de Baryonyx", 7.99, "dino/3eca28cd-0ec4-404e-a0b7-0ac470b971c7", 1], ["p30", "Casal de Allosaurus", 7.99, "dino/9bb1326c-06c5-493a-bd91-2b86828bfbd9", 1], ["p34", "Casal de Giganotosaurus", 13.99, "dino/dd1cdf91-3659-4a39-afc6-d2a340af07ce", 2], ["p48", "Casal de Quetzal", 11.99, "dino/f5240a8d-2c55-44ea-8851-1df272b10f60", 2], ["p47", "Casal de Griffin Real", 11.99, "dino/6e3dbeef-140b-463f-ac8e-b991ef865c99", 2], ["p56", "Casal de Unicorn", 11.99, "dino/d47ae07b-c2fe-465a-84a2-b6cd105f3db6", 2], ["p29", "Casal de Rex", 9.99, "dino/43ca2f6e-cf80-4e1b-974e-3ee05bba7db4", 2], ["p57", "Casal de Tusoteuthis", 14.99, "dino/d0f72b93-e642-4847-ba3e-e272ec80cb5d", 3]], "slots": [3, 0, 1, 0, 2, 0, 1, 0, 0, 2, 0, 1]}};
 // Pacotes de giros (preço do pacote no Pix) e sorte garantida
-const PACKS=[{n:1,off:0},{n:5,off:.10},{n:10,off:.15}]; // desconto do pacote sobre o preço do giro
 const PITY=10; // a cada 10 giros sem nada da 2ª raridade pra cima, o 10º vem garantido
 let RK=(location.search.match(/[?&]r=(recursos|amber|dinos)/)||[])[1]||'recursos';
 let R=ROLETAS[RK],ITEMS=R.items,PRECO_GIRO=R.preco;
@@ -365,7 +338,6 @@ const qb=it=>{const m=/^(\d+)\s*(K|Milh|Bilh)/i.exec(it[1]);return m?`<b class="
 const pickNew=(t,ex)=>{const L=byTier[t].filter(x=>!ex.has(x[0]));return pick(L.length?L:byTier[t])}; // se já ganhou todos da raridade, repete um dela (nunca sobe de raridade)
 function drawMany(n){let pc=store.get(pk(),0);const its=[],ex=new Set(store.get('roleta_won',[]));for(let i=0;i<n;i++){if(ITEMS.every(x=>ex.has(x[0])))ITEMS.forEach(x=>ex.delete(x[0])); // ganhou tudo: recomeça
   const f=pc>=PITY-1,it=pickNew(f?rollUp():roll(0),ex);ex.add(it[0]);pc=it[4]>=1?0:pc+1;its.push(it)}return {its,pc,ex:[...ex]}}
-const packPrice=n=>{const o=(PACKS.find(x=>x.n===n)||PACKS[0]).off;return n===1?PRECO_GIRO:Math.ceil(n*PRECO_GIRO*(1-o))-0.01};
 // Monta o tabuleiro: 12 caixas em volta (sentido horário a partir do canto de cima)
 const CELL=[[0,0],[0,1],[0,2],[0,3],[1,3],[2,3],[3,3],[3,2],[3,1],[3,0],[2,0],[1,0]];
 let shown=[];
@@ -388,15 +360,13 @@ $('hub').style.setProperty('--tc',T.c);$('hub').innerHTML=`${pic(top)}${qb(top)}
 $('plate').textContent='ROLETA '+R.nome.toUpperCase();}
 $('rtabs').innerHTML=Object.entries(ROLETAS).map(([k,v])=>`<button type="button" data-r="${k}" aria-current="${k===RK}"><span>${v.ic}</span>${esc(v.nome)}</button>`).join('');$('rdesc').textContent=R.ic+' '+R.desc+' '+TIERS.map(T=>T.n).join(', ')+'.';document.title='Roleta '+R.nome+' · LojARK';
 $('legend').innerHTML=TIERS.map(T=>`<span style="--tc:${T.c}">${esc(T.n)} ${pct(T.pct)}</span>`).join('');
-document.querySelectorAll('.pr').forEach(e=>e.textContent=brl(PRECO_GIRO));
-$('hubprice').textContent=brl(PRECO_GIRO);
+$('hubprice').textContent=custoTxt(RK);
 $('sim').innerHTML='';renderTable();
 }
 applyR(RK);
-$('rtabs').onclick=e=>{const b=e.target.closest('[data-r]');if(!b||busy||b.dataset.r===RK)return;applyR(b.dataset.r);if(typeof renderCreds==='function')renderCreds();updPity();renderPacks();try{history.replaceState(null,'','?r='+RK+location.hash)}catch(x){}};
+$('rtabs').onclick=e=>{const b=e.target.closest('[data-r]');if(!b||busy||b.dataset.r===RK)return;applyR(b.dataset.r);if(typeof renderCreds==='function')renderCreds();updPity();try{history.replaceState(null,'','?r='+RK+location.hash)}catch(x){}};
 
 // ===== CONFIGURAÇÃO DO GIRO =====
-const PIX={key:'+5542998756173',name:'BR SERV PVE',city:'SAO PAULO'};
 const OWNER_WA='5542998756173';
 const SERVERS=['Amber Brazil Full PvE','Amber Brazil PVX-Clock 24h'];
 const AGENDA_URL='https://script.google.com/macros/s/AKfycbyeRCzWfyFWba-SA761rnwx6_dUiUwpJKiHB-d1amIyIrmSzxnXaEmpCL5bgQ4VpJbn/exec'; // vazio = prévia de teste (não salva nada)
@@ -408,12 +378,9 @@ const slotKey=(dk,h)=>{if(h>='06:00')return dk+' '+h;const d=new Date(dk+'T12:00
 const DOW=['dom','seg','ter','qua','qui','sex','sáb'];
 const today=new Date();today.setHours(0,0,0,0);
 const days=Array.from({length:10},(_,i)=>{const d=new Date(today);d.setDate(d.getDate()+i+1);return d});
-let remote={ocupados:new Set(),dias:new Set()},selDay=null,selSlot=null,mode='pix',pending=null,order=null;
+let remote={ocupados:new Set(),dias:new Set()},selDay=null,selSlot=null,mode='vou',order=null;
 if(!AGENDA_URL)$('note').hidden=false;
-document.querySelectorAll('.pr').forEach(e=>e.textContent=brl(PRECO_GIRO));
-$('hubprice').textContent=brl(PRECO_GIRO);
-$('fSrv').insertAdjacentHTML('beforeend',SERVERS.map(s=>`<option>${esc(s)}</option>`).join(''));
-const me=store.get('roleta_me',{});$('fNick').value=me.nick||'';$('fSrv').value=me.srv||'';$('fWa').value=me.wa||'';
+$('hubprice').textContent=custoTxt(RK);
 async function sync(){if(!AGENDA_URL)return;try{const r=await fetch(AGENDA_URL);const j=await r.json();remote={ocupados:new Set(j.ocupados||[]),dias:new Set(j.diasFechados||[])};renderDays();renderSlots()}catch(e){}}
 function renderDays(){
   const open=d=>!remote.dias.has(key(d));if(!selDay||remote.dias.has(selDay))selDay=key(days.find(open)||days[0]);
@@ -424,91 +391,78 @@ function renderSlots(){
 }
 $('fDays').onclick=e=>{const b=e.target.closest('[data-day]');if(!b)return;selDay=b.dataset.day;selSlot=null;renderDays();renderSlots()};
 $('fSlots').onclick=e=>{const b=e.target.closest('[data-slot]');if(!b)return;selSlot=b.dataset.slot;renderSlots()};
-const setMode=m=>{mode=m;$('tPix').setAttribute('aria-pressed',m==='pix');$('tVou').setAttribute('aria-pressed',m==='vou');$('fVou').hidden=$('lVou').hidden=m!=='vou';$('who').hidden=m==='vou';$('packs').hidden=m!=='pix';$('shTitle').textContent=m==='vou'?'Usar código':'Comprar giros';$('next').textContent=m==='vou'?'Usar código e girar':'Continuar para o Pix · '+brl(packPrice(qty))};
-$('tPix').onclick=()=>{setMode('pix');renderPacks()};$('tVou').onclick=()=>setMode('vou');
-const showStep=n=>{[1,2,3].forEach(k=>$('step'+k).hidden=n!==k);$('sheet').querySelector('.panel').scrollTop=0};
+// A folha serve para 2 coisas: digitar um código (mode 'vou') ou marcar a entrega de um prêmio (mode 'ag')
+let agCode='';
+const setMode=m=>{mode=m;const ag=m==='ag';$('buy').hidden=$('fVou').hidden=$('lVou').hidden=ag;$('who').hidden=!ag;
+  $('shTitle').textContent=ag?'Marcar entrega do prêmio':'Girar a roleta';$('next').textContent=ag?'Marcar entrega':'Usar código e girar'};
+const showStep=()=>{$('sheet').querySelector('.panel').scrollTop=0};
 let busy=false;
-const openSheet=m=>{$('err').textContent='';$('err2').textContent='';pending=null;setMode(m||mode);renderPacks();renderDays();renderSlots();showStep(1);$('sheet').hidden=false;sync()};
-// Girar: usa um giro já liberado desta roleta; se não tiver, abre a compra
-$('spin').onclick=()=>{if(busy)return;const c=credsReady(RK)[0];if(c)return spinCode(c);openSheet()};
+const openSheet=(m,code)=>{$('err').textContent='';agCode=code||'';setMode(m||'vou');if(m==='ag'){selSlot=null;renderDays();renderSlots();sync()}showStep();$('sheet').hidden=false};
+// Girar: usa um giro já liberado nesta roleta; se não tiver, mostra onde comprar
+$('spin').onclick=()=>{if(busy)return;const c=credsReady(RK)[0];if(c)return spinCode(c);openSheet('vou')};
 const closeSheet=()=>{$('sheet').hidden=true};
-$('close1').onclick=closeSheet;$('back2').onclick=()=>showStep(1);$('s3ok').onclick=closeSheet;
-const CODE_RE=/^(GIRO[A-Z0-9]{5,}|PED[A-Z0-9]{5,}-[ARD]|PED[A-Z0-9]{5,}|EVT[A-Z0-9]{6}-[ARD])$/;
+$('close1').onclick=closeSheet;
+const CODE_RE=/^(GIRO[A-Z0-9]{5,}|PED[A-Z0-9]{5,}-[ARDG]|PED[A-Z0-9]{5,}|EVT[A-Z0-9]{6}-[ARD])$/;
 function check(){
-  if(mode==='vou'){const v=$('fVou').value.trim().toUpperCase().replace(/\s/g,'');if(!CODE_RE.test(v))return 'Digite o código (começa com GIRO, PED ou EVT).';return ''}
-  const nick=$('fNick').value.trim(),srv=$('fSrv').value,wa=$('fWa').value.trim();
-  if(nick.length<3)return 'Digite seu nick no jogo.';if(!srv)return 'Escolha o servidor.';if(wa.replace(/\D/g,'').length<10)return 'Digite seu WhatsApp com DDD.';if(!selSlot)return 'Escolha o horário da entrega.';
-  return '';
+  if(mode==='ag')return selSlot?'':'Escolha o dia e o horário da entrega.';
+  const v=$('fVou').value.trim().toUpperCase().replace(/\s/g,'');if(!CODE_RE.test(v))return 'Digite o código (começa com PED ou EVT).';return '';
 }
 $('next').onclick=async()=>{
   const e=check();$('err').textContent=e;if(e)return;
-  if(mode==='vou'){const v=$('fVou').value.trim().toUpperCase().replace(/\s/g,'');addCred(v);$('err').textContent='Conferindo o código...';$('next').disabled=true;
-    const r=await srvSaldo(v);$('next').disabled=false;CRED[v]=r;renderCreds();
-    if(!r.ok){$('err').textContent=r.erro==='rede'?'Não deu para conferir agora. Verifique a internet e tente de novo.':'Código não encontrado. Confira se digitou certo.';return}
-    $('err').textContent=credMsg(r);if(r.status!=='confirmado'||r.restam<1)return;
-    $('fVou').value='';closeSheet();return spinCode(v)}
-  store.set('roleta_me',{nick:$('fNick').value.trim(),srv:$('fSrv').value,wa:$('fWa').value.trim()});
-  const txid='GIRO'+Date.now().toString(36).toUpperCase();pending={txid,n:qty,rk:RK};const val=packPrice(qty);
-  $('step2').querySelectorAll('.pr').forEach(e=>e.textContent=brl(val));
-  const code=pixPayload(val,txid);$('code').textContent=code;
-  try{const q=qrcode(0,'M');q.addData(code);q.make();$('qr').innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true})}catch(x){$('qr').innerHTML='<p style="color:#333;margin:0">Use o copia e cola abaixo.</p>'}
-  $('copy').textContent='Copiar código Pix';showStep(2);
-};
-$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('code').textContent);$('copy').textContent='Código copiado!'}catch(e){const r=document.createRange();r.selectNodeContents($('code'));getSelection().removeAllRanges();getSelection().addRange(r);$('copy').textContent='Selecionado: copie manualmente'}};
-$('paid').onclick=async()=>{
-  if(!pending)return showStep(1);
-  const [d,h]=selSlot.split(' '),nick=$('fNick').value.trim(),srv=$('fSrv').value,wa=$('fWa').value.trim(),val=packPrice(pending.n);
-  const info={acao:'roleta_comprar',pedido:pending.txid,letra:TSUF[pending.rk],giros:pending.n,data:d,hora:h,nick,servidor:srv,whatsapp:wa,hall:true,total:val};
-  $('paid').disabled=true;$('err2').textContent='Registrando seu pedido...';
-  const res=await srvPost(info);$('paid').disabled=false;
-  if(!res.ok){
-    if(res.erro==='ocupado'){(res.ocupados||[]).forEach(x=>remote.ocupados.add(x));remote.ocupados.add(selSlot);selSlot=null;showStep(1);renderSlots();$('err').textContent='Esse horário acabou de ser reservado. Escolha outro.'}
-    else if(res.erro==='muitos_sem_pagar')$('err2').textContent='Você já tem pedidos esperando o Pix ser confirmado. Aguarde a confirmação antes de comprar mais.';
-    else if(res.erro==='horario_invalido'){showStep(1);$('err').textContent='Escolha outro horário de entrega.'}
-    else $('err2').textContent='Não deu para registrar agora. Verifique a internet e tente de novo.';
-    return;
-  }
-  $('err2').textContent='';const code=pending.txid,tot=res.total||val;
-  addCred(code);CRED[code]={ok:true,status:'aguardando',letra:TSUF[pending.rk],giros:pending.n,usados:0,restam:pending.n,premios:[],nick,data:d,hora:h};renderCreds();
-  const dt=new Date(d+'T12:00'),quando=`${dt.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})}, às ${h}`;
-  const msg=`Olá! Comprei ${pending.n} ${pending.n>1?'giros':'giro'} na roleta de ${ROLETAS[pending.rk].nome} da LojARK (pedido ${code}) e paguei ${brl(tot)} no Pix.\nNick: ${nick}\nServidor: ${srv}\nEntrega: ${quando}\n(segue o comprovante)`;
-  $('s3code').textContent=code;$('s3wa').href=`https://wa.me/${OWNER_WA}?text=${encodeURIComponent(msg)}`;
-  pending=null;showStep(3);
-};
-
+  if(mode==='ag'){const [d,h]=selSlot.split(' ');$('next').disabled=true;$('err').textContent='Marcando...';
+    const r=await srvPost({acao:'roleta_agendar',codigo:agCode,data:d,hora:h});$('next').disabled=false;
+    if(r.ok||r.erro==='ja_agendado'){CRED[agCode]=Object.assign({},CRED[agCode],{data:r.data,hora:r.hora});renderCreds();closeSheet();alert0('Entrega marcada: '+quandoTxt(r.data,r.hora)+'.');return}
+    if(r.erro==='ocupado'){(r.ocupados||[]).forEach(x=>remote.ocupados.add(x));remote.ocupados.add(selSlot);selSlot=null;renderSlots();$('err').textContent='Esse horário acabou de ser reservado. Escolha outro.';return}
+    $('err').textContent=r.erro==='rede'?'Não deu para marcar agora. Verifique a internet e tente de novo.':'Não deu para marcar. Escolha outro horário.';return}
+  const v=$('fVou').value.trim().toUpperCase().replace(/\s/g,'');addCred(v);$('err').textContent='Conferindo o código...';$('next').disabled=true;
+  const r=await srvSaldo(v);$('next').disabled=false;
+  if(!r.ok){$('err').textContent=r.erro==='rede'?'Não deu para conferir agora. Verifique a internet e tente de novo.':'Código não encontrado. Confira se digitou certo.';return}
+  CRED[v]=r;renderCreds();
+  const msg=credMsg(r,RK);$('err').textContent=msg;if(msg)return;
+  $('fVou').value='';closeSheet();return spinCode(v)};
 // ---- Meus giros: códigos guardados neste celular; quem libera é a planilha ----
 const CRED={};
+var CUSTO={R:1,A:2,D:2}; // giros do pacote que cada roleta gasta (a planilha manda o valor certo)
+function custoTxt(rk){const c=(CUSTO||{R:1,A:2,D:2})[{amber:'A',recursos:'R',dinos:'D'}[rk]]||1;return c+(c>1?' giros':' giro')}
 const credList=()=>store.get('roleta_creditos',[]);
 const addCred=c=>{const l=credList();if(!l.includes(c)){l.unshift(c);store.set('roleta_creditos',l.slice(0,40))}};
 const rkOf=L=>Object.keys(TSUF).find(k=>TSUF[k]===L);
-const credsReady=rk=>credList().filter(c=>{const r=CRED[c];return r&&r.ok&&r.status==='confirmado'&&r.restam>0&&rkOf(r.letra)===rk});
-const credMsg=r=>r.status==='aguardando'?'Esperando o vendedor confirmar o pagamento. Assim que confirmar, o Girar libera aqui.':r.status==='cancelado'?'Esse pedido foi cancelado.':r.restam<1?'Esse código já foi usado.':'';
+const quandoTxt=(d,h)=>{if(!d)return '';const dt=new Date(d+'T12:00');return `${dt.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})}, às ${h}`};
+// quantos giros desta roleta o crédito dá
+const vezes=(r,rk)=>!r||!r.ok||r.status!=='confirmado'?0:r.letra==='G'?Math.floor(r.restam/(CUSTO[TSUF[rk]]||1)):rkOf(r.letra)===rk?r.restam:0;
+const credsReady=rk=>credList().filter(c=>vezes(CRED[c],rk)>0);
+const credMsg=(r,rk)=>r.status==='aguardando'?'Esperando o vendedor confirmar o pagamento. Assim que confirmar, o Girar libera aqui.':r.status==='cancelado'?'Esse pedido foi cancelado.':r.restam<1?'Esse código já foi usado.':
+  r.letra==='G'&&vezes(r,rk)<1?`Esta roleta gasta ${custoTxt(rk)} e você tem ${r.restam}. Tente a roleta de Recursos.`:r.letra!=='G'&&rkOf(r.letra)!==rk?'Esse ticket é da roleta de '+ROLETAS[rkOf(r.letra)].nome+'.':'';
 function renderCreds(){
-  const rows=credList().map(c=>[c,CRED[c]]).filter(([c,r])=>r&&r.ok&&!(r.status==='cancelado')&&(r.restam>0||r.status==='aguardando'));
-  $('creds').innerHTML=rows.length?`<h3>🎟️ Meus giros</h3>${rows.map(([c,r])=>{const rk=rkOf(r.letra),nm=ROLETAS[rk]?ROLETAS[rk].nome:'';const ok=r.status==='confirmado';
-    return `<div class="cred ${ok?'':'wait'}"><span><b>${esc(nm)} · ${ok?r.restam+' de '+r.giros+(r.giros>1?' giros':' giro'):'aguardando confirmação do Pix'}</b><small>${esc(c)}</small></span>${ok?`<button type="button" data-spin="${esc(c)}">GIRAR</button>`:''}</div>`}).join('')}<button type="button" class="rf" id="rf">Atualizar</button>`:`<small>Tem um código de giro, ticket ou evento? <a href="#" id="usecode">Usar código</a></small>`;
-  const n=credsReady(RK).reduce((s,c)=>s+CRED[c].restam,0);
-  $('spin').firstChild.textContent=busy?'...':n?'GIRAR ('+n+')':'GIRAR';$('hubprice').hidden=!!n;
+  const rows=credList().map(c=>[c,CRED[c]]).filter(([c,r])=>r&&r.ok&&r.status!=='cancelado'&&(r.restam>0||r.status==='aguardando'||(r.usados>0&&!r.data)));
+  $('creds').innerHTML=rows.length?`<h3>🎟️ Meus giros</h3>${rows.map(([c,r])=>{const ok=r.status==='confirmado',G=r.letra==='G',rk=G?RK:rkOf(r.letra),nm=G?'Giros da loja':(ROLETAS[rk]?ROLETAS[rk].nome:''),n=vezes(r,RK);
+    const sub=!ok?'aguardando confirmação do Pix':r.restam>0?`${r.restam} de ${r.giros} ${r.giros>1?'giros':'giro'}${G?' · qualquer roleta':''}`:'giros usados';
+    const ent=r.usados>0?(r.data?`<small>Entrega: ${esc(quandoTxt(r.data,r.hora))}</small>`:`<button type="button" class="ag" data-ag="${esc(c)}">MARCAR ENTREGA</button>`):'';
+    const btn=ok&&r.restam>0?(n?`<button type="button" data-spin="${esc(c)}">GIRAR${G?' (−'+custoTxt(RK)+')':''}</button>`:G?`<small>faltam giros para ${esc(R.nome)}</small>`:`<button type="button" data-spin="${esc(c)}">GIRAR</button>`):'';
+    return `<div class="cred ${ok?'':'wait'}"><span><b>${esc(nm)} · ${sub}</b><small>${esc(c)}</small>${ent.startsWith('<small')?ent:''}</span>${btn}${ent.startsWith('<button')?ent:''}</div>`}).join('')}<button type="button" class="rf" id="rf">Atualizar</button>`:
+    `<small>Ainda sem giros. <a href="../">Compre giros na loja</a> ou <a href="#" id="usecode">use um código</a>.</small>`;
+  const n=credsReady(RK).reduce((s,c)=>s+vezes(CRED[c],RK),0);
+  $('spin').firstChild.textContent=busy?'...':n?'GIRAR ('+n+')':'GIRAR';$('hubprice').textContent=custoTxt(RK);
 }
 $('creds').onclick=e=>{const b=e.target.closest('[data-spin]');if(b){if(!busy)spinCode(b.dataset.spin);return}
+  const a=e.target.closest('[data-ag]');if(a){openSheet('ag',a.dataset.ag);return}
   if(e.target.id==='rf'){e.target.textContent='Atualizando...';refreshCreds()}
   if(e.target.id==='usecode'){e.preventDefault();openSheet('vou')}};
-async function refreshCreds(){await Promise.all(credList().slice(0,15).map(async c=>{const r=await srvSaldo(c);if(r.ok||r.erro==='nao_achado')CRED[c]=r}));renderCreds()}
+async function refreshCreds(){await Promise.all(credList().slice(0,15).map(async c=>{const r=await srvSaldo(c);if(r.ok||r.erro==='nao_achado')CRED[c]=r;if(r.custo)CUSTO=r.custo}));renderCreds()}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshCreds()});
 setInterval(()=>{if(!document.hidden&&!busy&&credList().some(c=>CRED[c]&&CRED[c].status==='aguardando'))refreshCreds()},30000);
 
 async function spinCode(code){
-  const r0=CRED[code],rk=r0&&rkOf(r0.letra);
-  if(rk&&rk!==RK){applyR(rk);try{history.replaceState(null,'','?r='+rk)}catch(x){}}
+  const r0=CRED[code];
+  if(r0&&r0.letra!=='G'){const rk=rkOf(r0.letra);if(rk&&rk!==RK){applyR(rk);try{history.replaceState(null,'','?r='+rk)}catch(x){}}}
   busy=true;$('spin').disabled=true;renderCreds();
-  const res=await srvPost({acao:'roleta_girar',codigo:code});
+  const res=await srvPost({acao:'roleta_girar',codigo:code,roleta:TSUF[RK]});
   if(!res.ok){busy=false;$('spin').disabled=false;const s=await srvSaldo(code);if(s.ok)CRED[code]=s;renderCreds();
-    alert0(res.erro==='rede'?'Não deu para girar agora. Verifique a internet e tente de novo.':credMsg(s.ok?s:res)||'Esse código não está liberado.');return}
+    alert0(res.erro==='rede'?'Não deu para girar agora. Verifique a internet e tente de novo.':(s.ok&&credMsg(s,RK))||'Esse código não está liberado.');return}
   const it=ITEMS.find(x=>x[0]===res.item)||ITEMS.find(x=>x[1]===res.nome);
-  CRED[code]=Object.assign({},r0||{},{ok:true,status:'confirmado',letra:res.letra,giros:res.giros,restam:res.restam});
+  CRED[code]=Object.assign({},r0||{},{ok:true,status:'confirmado',letra:res.letra,giros:res.giros,restam:res.restam,usados:(r0&&r0.usados||0)+1,data:res.data,hora:res.hora});
   store.set(pk(),res.pity||0);{const w=store.get('roleta_won',[]);if(!w.includes(it[0]))w.push(it[0]);store.set('roleta_won',w)}updPity();
-  const dt=res.data?new Date(res.data+'T12:00'):null;
-  order={pedido:code,nick:res.nick,quando:dt?`${dt.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})}, às ${res.hora}`:'o vendedor combina com você',its:[it],restam:res.restam};
+  order={pedido:code,nick:res.nick,quando:res.data?quandoTxt(res.data,res.hora):'',its:[it],restam:vezes(CRED[code],RK)};
   spin(it);
 }
 const alert0=t=>{const b=$('creds');b.insertAdjacentHTML('afterbegin',`<p class="err">${esc(t)}</p>`);setTimeout(()=>{const p=b.querySelector('.err');p&&p.remove()},6000)};
@@ -520,20 +474,16 @@ async function srvSaldo(c){
 async function srvPost(o){
   if(!AGENDA_URL)return fakeSrv(o);
   try{const r=await fetch(AGENDA_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)});return await r.json()}catch(e){return {ok:false,erro:'rede'}}}
-function fakeSrv(o){ // prévia: compra fica "aguardando" por 15 s (como se o vendedor estivesse conferindo) e depois libera
+function fakeSrv(o){ // prévia: qualquer código PED/EVT vale (PED...-G = pacote de 5 giros); fica "aguardando" 15 s e depois libera
   const db=store.get('fake_srv',{}),now=Date.now();
-  const get=c=>{let r=db[c];if(!r&&/^(PED|EVT)/.test(c)){const m=c.match(/-([ARD])$/);r=db[c]={letra:m?m[1]:'R',giros:1,premios:[],t:now-99999,nick:'Teste'}}
-    if(!r)return null;return {ok:true,status:now-r.t>15000?'confirmado':'aguardando',letra:r.letra,giros:r.giros,usados:r.premios.length,restam:r.giros-r.premios.length,premios:r.premios,nick:r.nick,data:r.data||'',hora:r.hora||'',pity:store.get('roleta_pity_'+rkOf(r.letra),0)}};
+  const get=c=>{let r=db[c];if(!r&&/^(PED|EVT)/.test(c)){const m=c.match(/-([ARDG])$/);r=db[c]={letra:m?m[1]:'R',giros:m&&m[1]==='G'?5:1,usados:0,premios:[],t:now,nick:'Teste'}}
+    if(!r)return null;return {ok:true,status:now-r.t>15000?'confirmado':'aguardando',letra:r.letra,giros:r.giros,usados:r.usados,restam:r.giros-r.usados,premios:r.premios,nick:r.nick,data:r.data||'',hora:r.hora||'',custo:CUSTO}};
   let out;
-  if(o.acao==='roleta_comprar'){db[o.pedido]={letra:o.letra,giros:o.giros,premios:[],t:now,nick:o.nick,data:o.data,hora:o.hora};out={ok:true,total:packPrice(o.giros)}}
-  else if(o.acao==='roleta_saldo')out=get(o.codigo)||{ok:false,erro:'nao_achado'};
-  else if(o.acao==='roleta_girar'){const r=get(o.codigo);if(!r)out={ok:false,erro:'nao_achado'};else if(r.status!=='confirmado')out=Object.assign(r,{ok:false,erro:'aguardando'});else if(r.restam<1)out=Object.assign(r,{ok:false,erro:'sem_giros'});
-    else{const x=drawMany(1),it=x.its[0];db[o.codigo].premios.push(it[1]);out={ok:true,item:it[0],nome:it[1],rar:it[4],letra:r.letra,giros:r.giros,restam:r.restam-1,pity:x.pc,nick:r.nick,data:r.data,hora:r.hora}}}
+  if(o.acao==='roleta_saldo')out=get(o.codigo)||{ok:false,erro:'nao_achado'};
+  else if(o.acao==='roleta_agendar'){const r=db[o.codigo];if(r.data)out={ok:false,erro:'ja_agendado',data:r.data,hora:r.hora};else{r.data=o.data;r.hora=o.hora;out={ok:true,data:o.data,hora:o.hora}}}
+  else if(o.acao==='roleta_girar'){const r=get(o.codigo),cus=r&&r.letra==='G'?CUSTO[o.roleta]:1;if(!r)out={ok:false,erro:'nao_achado'};else if(r.status!=='confirmado')out=Object.assign(r,{ok:false,erro:'aguardando'});else if(r.restam<cus)out=Object.assign(r,{ok:false,erro:'sem_giros'});
+    else{const x=drawMany(1),it=x.its[0];db[o.codigo].usados+=cus;db[o.codigo].premios.push(it[1]);out={ok:true,item:it[0],nome:it[1],rar:it[4],letra:r.letra,roleta:o.roleta,custo:cus,giros:r.giros,restam:r.restam-cus,pity:x.pc,nick:r.nick,data:r.data,hora:r.hora}}}
   store.set('fake_srv',db);return out}
-const f=(id,v)=>id+String(v.length).padStart(2,'0')+v;
-const ascii=s=>s.normalize('NFD').replace(/[^\x20-\x7E]/g,'');
-function crc16(s){let c=0xFFFF;for(let i=0;i<s.length;i++){c^=s.charCodeAt(i)<<8;for(let j=0;j<8;j++)c=(c&0x8000)?((c<<1)^0x1021):(c<<1);c&=0xFFFF}return c.toString(16).toUpperCase().padStart(4,'0')}
-function pixPayload(valor,txid){const p=f('00','01')+f('26',f('00','br.gov.bcb.pix')+f('01',PIX.key))+f('52','0000')+f('53','986')+f('54',valor.toFixed(2))+f('58','BR')+f('59',ascii(PIX.name).slice(0,25))+f('60',ascii(PIX.city).slice(0,15))+f('62',f('05',txid))+'6304';return p+crc16(p)}
 
 let pos=0;const hist=[];
 function spin(it){
@@ -558,10 +508,10 @@ function spin(it){
 function land(it,el){
   el.classList.remove('on');el.classList.add('won');$('ring').classList.add('dim');
   const T=TIERS[it[4]],o=order,many=o.its.length>1;
-  const msg=`Olá! Girei a roleta de ${R.nome} da LojARK com o código ${o.pedido}.\nPrêmio: ${it[1]} (${T.n})\nNick: ${o.nick}\nEntrega: ${o.quando}`;
+  const msg=`Olá! Girei a roleta de ${R.nome} da LojARK com o código ${o.pedido}.\nPrêmio: ${it[1]} (${T.n})\nNick: ${o.nick}${o.quando?'\nEntrega: '+o.quando:''}`;
   setTimeout(()=>{
     $('card').style.setProperty('--tc',T.c);
-    $('card').innerHTML=`<div class="rays"></div><span class="rar">${esc(T.n.toUpperCase())}</span><div class="pic">${pic(it)}</div><h2>${esc(it[1])}</h2>${many?`<p>Seus ${o.its.length} prêmios:</p><div class="many">${o.its.map(x=>`<div style="--tc:${TIERS[x[4]].c}">${pic(x)}<span><em>${esc(TIERS[x[4]].n)}</em>${esc(x[1])}</span></div>`).join('')}</div>`:`<p>${it[2]?'Valor na loja: '+brl(it[2])+' · ':''}chance deste item: ${pct(T.pct/byTier[it[4]].length)}</p>`}<div class="ord">Código <b>${esc(o.pedido)}</b><br>Entrega: ${esc(o.quando)}<br>O prêmio ficou registrado no seu pedido.${o.restam>0?'<br>Você ainda tem <b>'+o.restam+(o.restam>1?' giros':' giro')+'</b>.':''}</div><a class="go" href="https://wa.me/${OWNER_WA}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Avisar no WhatsApp</a><button id="ok">${o.restam>0?'Girar de novo':'Fechar'}</button><p style="margin:8px 0 0">WhatsApp do vendedor: +${OWNER_WA}</p>`;
+    $('card').innerHTML=`<div class="rays"></div><span class="rar">${esc(T.n.toUpperCase())}</span><div class="pic">${pic(it)}</div><h2>${esc(it[1])}</h2>${many?`<p>Seus ${o.its.length} prêmios:</p><div class="many">${o.its.map(x=>`<div style="--tc:${TIERS[x[4]].c}">${pic(x)}<span><em>${esc(TIERS[x[4]].n)}</em>${esc(x[1])}</span></div>`).join('')}</div>`:`<p>${it[2]?'Valor na loja: '+brl(it[2])+' · ':''}chance deste item: ${pct(T.pct/byTier[it[4]].length)}</p>`}<div class="ord">Código <b>${esc(o.pedido)}</b><br>${o.quando?'Entrega: '+esc(o.quando):'Marque o dia da entrega em "Meus giros".'}<br>O prêmio ficou registrado no seu pedido.${o.restam>0?'<br>Você ainda tem <b>'+o.restam+(o.restam>1?' giros':' giro')+'</b>.':''}</div><a class="go" href="https://wa.me/${OWNER_WA}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Avisar no WhatsApp</a><button id="ok">${o.restam>0?'Girar de novo':'Fechar'}</button><p style="margin:8px 0 0">WhatsApp do vendedor: +${OWNER_WA}</p>`;
     $('win').hidden=false;
     $('ok').onclick=()=>{$('win').hidden=true;el.classList.remove('won');$('ring').classList.remove('dim');busy=false;$('spin').disabled=false;renderCreds();if(o.restam>0)spinCode(o.pedido)};
     hist.unshift(...o.its);hist.length=Math.min(hist.length,5);
@@ -580,11 +530,7 @@ if(vq){ // link de ticket: guarda no celular (aparece em Meus giros) e já abre 
 renderCreds();refreshCreds();
 function updPity(){const pc=Math.min(store.get(pk(),0),PITY-1),left=PITY-pc;
   $('pity').innerHTML=`<span>🍀 <b>${esc(TIERS[1].n)} ou melhor garantido</b> em até ${left} ${left>1?'giros':'giro'}</span><i><b style="width:${pc/(PITY-1)*100}%"></b></i>`}
-let qty=1;
-function renderPacks(){$('packs').innerHTML=PACKS.map(x=>`<button type="button" data-n="${x.n}" aria-pressed="${x.n===qty}"><b>${x.n} ${x.n>1?'giros':'giro'}</b><span>${brl(packPrice(x.n))}</span><small>${x.n>1?brl(packPrice(x.n)/x.n)+' cada':'avulso'}${x.n>=PITY?' · '+esc(TIERS[1].n)+'+ garantido':''}</small></button>`).join('');
-  $('tPix').querySelector('.pr').textContent=brl(packPrice(qty));$('next').textContent=mode==='vou'?'Usar código e girar':'Continuar para o Pix · '+brl(packPrice(qty))}
-$('packs').onclick=e=>{const b=e.target.closest('[data-n]');if(!b)return;qty=+b.dataset.n;renderPacks()};
-renderPacks();updPity();
+updPity();
 
 // Tabela
 function renderTable(){$('tiers').innerHTML=TIERS.map((T,k)=>{const L=byTier[k];const each=T.pct/L.length;
