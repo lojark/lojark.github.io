@@ -164,7 +164,7 @@ function ranking_() {
 
 function doGet(e) {
   const acao = String((e && e.parameter && e.parameter.acao) || '');
-  if (acao.indexOf('roleta') === 0) return typeof roletaGet_ === 'function' ? roletaGet_(e) : json_({ ok: false, erro: 'roleta_desativada' });
+  if (acao.indexOf('roleta') === 0) return json_(typeof roletaGet_ === 'function' ? roletaGet_(e) : { ok: false, erro: 'roleta_desativada' });
   const o = agenda_(pedidos_());
   o.ranking = ranking_();
   o.v = 3;
@@ -176,7 +176,7 @@ function doPost(e) {
   lock.waitLock(20000);
   try {
     const p = JSON.parse(e.postData.contents);
-    if (String(p.acao || '').indexOf('roleta') === 0) return typeof roletaPost_ === 'function' ? roletaPost_(p) : json_({ ok: false, erro: 'roleta_desativada' });
+    if (String(p.acao || '').indexOf('roleta') === 0) return json_(typeof roletaPost_ === 'function' ? roletaPost_(p) : { ok: false, erro: 'roleta_desativada' });
     if (/^GIRO/i.test(String(p.pedido || '')) || p.ticket) return json_({ ok: false, erro: 'roleta_desativada' });
     return json_(pedidoPost_(p));
   } finally {
